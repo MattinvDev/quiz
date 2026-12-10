@@ -13,12 +13,34 @@
     "host-cta-signed-in": "Je quizzen"
   },
   "join": {
-    "title": "Doe mee met de quiz",
-    "team-name": "Teamnaam",
-    "language": "Taal",
-    "submit": "Doe mee",
-    "required": "Dit veld is verplicht",
-    "not-found": "Er is geen actief spel met deze code."
+    "name-title": "Hoe heet je team?",
+    "name-placeholder": "Teamnaam",
+    "name-hint": "Je teamnaam staat op het grote scherm.",
+    "suggest-name": "Bedenk een teamnaam",
+    "next": "Volgende",
+    "back": "Terug",
+    "other-code": "Andere code",
+    "language-title": "Kies je taal",
+    "play": "Spelen maar",
+    "step": "Stap {current} van {total}",
+    "not-found-title": "Geen spel gevonden",
+    "not-found-body": "Er loopt geen spel met code <b>{code}</b>. Kijk nog even op het grote scherm.",
+    "try-again": "Probeer een andere code",
+    "join": "Meedoen",
+    "team-names": [
+      "De Slimmeriken",
+      "Quizzen & Zuipen",
+      "De Weetjesweters",
+      "Team Gokje",
+      "De Bolleboosjes",
+      "Hersenkrakers",
+      "De Gouden Gokkers",
+      "Feestbeesten",
+      "Wie Weet Het",
+      "De Antwoordapen",
+      "Kakelende Kennis",
+      "Team Toevalstreffer"
+    ]
   },
   "auth": {
     "sign-in": "Inloggen",

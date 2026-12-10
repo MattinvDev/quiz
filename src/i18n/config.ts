@@ -11,26 +11,33 @@ export const LOCALE_COOKIE = 'QUIZ_LOCALE';
 export const isLocale = (value: string | undefined | null): value is Locale =>
   !!value && (locales as readonly string[]).includes(value);
 
-const languageLabels: Record<string, string> = {
-  en: '🇬🇧 English',
-  nl: '🇳🇱 Nederlands',
-  zh: '🇨🇳 中文',
-  de: '🇩🇪 Deutsch',
-  fr: '🇫🇷 Français',
-  es: '🇪🇸 Español',
-  it: '🇮🇹 Italiano',
-  pt: '🇵🇹 Português',
-  pl: '🇵🇱 Polski',
-  tr: '🇹🇷 Türkçe',
-  ja: '🇯🇵 日本語',
-  ko: '🇰🇷 한국어',
+const languages: Record<string, { flag: string; name: string }> = {
+  en: { flag: '🇬🇧', name: 'English' },
+  nl: { flag: '🇳🇱', name: 'Nederlands' },
+  zh: { flag: '🇨🇳', name: '中文' },
+  de: { flag: '🇩🇪', name: 'Deutsch' },
+  fr: { flag: '🇫🇷', name: 'Français' },
+  es: { flag: '🇪🇸', name: 'Español' },
+  it: { flag: '🇮🇹', name: 'Italiano' },
+  pt: { flag: '🇵🇹', name: 'Português' },
+  pl: { flag: '🇵🇱', name: 'Polski' },
+  tr: { flag: '🇹🇷', name: 'Türkçe' },
+  ja: { flag: '🇯🇵', name: '日本語' },
+  ko: { flag: '🇰🇷', name: '한국어' },
 };
 
 /** Content languages offered in the quiz editor; any other code can be typed in. */
-export const commonLanguages = Object.keys(languageLabels);
+export const commonLanguages = Object.keys(languages);
 
-/** Label for a quiz content language, in that language itself. */
-export const languageLabel = (code: string) => languageLabels[code] ?? code.toUpperCase();
+/** Flag and name of a quiz content language, the name in that language itself. */
+export const languageParts = (code: string) => languages[code] ?? { flag: '🌐', name: code.toUpperCase() };
+
+/** `🇬🇧 English`: flag and name in one label. */
+export const languageLabel = (code: string) => {
+  const { flag, name } = languageParts(code);
+
+  return `${flag} ${name}`;
+};
 
 /** Remembers the UI language for a year; read by `src/i18n/request.ts` on the next server render. */
 export const saveLocale = (language: string) => {

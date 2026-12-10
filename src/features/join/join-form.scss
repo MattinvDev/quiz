@@ -1,0 +1,177 @@
+$card-width: 400px; // same as the card in player-layout.scss
+
+.join {
+  &__steps {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__step {
+    inline-size: 28px;
+    block-size: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: background 250ms;
+
+    &--done {
+      background: #fff;
+    }
+  }
+
+  // One step of the flow; keyed per step in the markup, so each new step fades in.
+  &__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    inline-size: 100%;
+    animation: join-step-in 280ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &__name {
+    position: relative;
+  }
+
+  &__name-input {
+    inline-size: 100%;
+    padding: 16px 60px 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    // 16px or more, so iOS does not zoom in on focus.
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+
+    &::placeholder {
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    &:focus {
+      border-color: #c3c6ff;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(157, 162, 255, 0.35);
+    }
+  }
+
+  &__dice {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 8px;
+    display: grid;
+    place-items: center;
+    inline-size: 42px;
+    block-size: 42px;
+    margin-block: auto;
+    border-radius: 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    transition:
+      background 150ms,
+      transform 300ms;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    &:active {
+      transform: rotate(90deg);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #c3c6ff;
+      outline-offset: 2px;
+    }
+
+    svg {
+      inline-size: 22px;
+      block-size: 22px;
+    }
+  }
+
+  &__languages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    inline-size: min(100%, $card-width);
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  &__language {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    background: rgba(20, 22, 52, 0.36);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition:
+      background 150ms,
+      color 150ms,
+      transform 150ms;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid #c3c6ff;
+      outline-offset: 3px;
+    }
+
+    &--active {
+      border-color: transparent;
+      color: #2a2b55;
+      background: #fff;
+    }
+  }
+
+  &__flag {
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  &__play {
+    inline-size: min(100%, $card-width);
+  }
+
+  &__not-found-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border-radius: 18px;
+    color: #ffc2cd;
+    background: rgba(255, 110, 135, 0.2);
+
+    svg {
+      inline-size: 28px;
+      block-size: 28px;
+    }
+  }
+}
+
+@keyframes join-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

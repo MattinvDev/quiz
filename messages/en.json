@@ -13,12 +13,34 @@
     "host-cta-signed-in": "Your quizzes"
   },
   "join": {
-    "title": "Join the quiz",
-    "team-name": "Team name",
-    "language": "Language",
-    "submit": "Join game",
-    "required": "This is a mandatory field",
-    "not-found": "There is no active game with this code."
+    "name-title": "What's your team called?",
+    "name-placeholder": "Team name",
+    "name-hint": "Your team name shows on the big screen.",
+    "suggest-name": "Suggest a team name",
+    "next": "Next",
+    "back": "Back",
+    "other-code": "Other code",
+    "language-title": "Pick your language",
+    "play": "Let's play",
+    "step": "Step {current} of {total}",
+    "not-found-title": "No game found",
+    "not-found-body": "There's no game running with code <b>{code}</b>. Check the code on the big screen.",
+    "try-again": "Try another code",
+    "join": "Join game",
+    "team-names": [
+      "The Quizzly Bears",
+      "Quiz Khalifa",
+      "Les Quizerables",
+      "Agatha Quiztie",
+      "Trivia Newton-John",
+      "Quizteama Aguilera",
+      "The Know-It-Ales",
+      "Smarty Pants",
+      "Big Brain Energy",
+      "Lucky Guessers",
+      "The Answer Squad",
+      "Pun Intended"
+    ]
   },
   "auth": {
     "sign-in": "Sign in",

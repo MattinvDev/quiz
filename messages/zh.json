@@ -13,12 +13,34 @@
     "host-cta-signed-in": "你的测验"
   },
   "join": {
-    "title": "加入问答",
-    "team-name": "队伍名称",
-    "language": "语言",
-    "submit": "加入游戏",
-    "required": "此字段为必填项",
-    "not-found": "没有使用此代码的进行中的游戏。"
+    "name-title": "你们的队名是什么？",
+    "name-placeholder": "队名",
+    "name-hint": "队名会显示在大屏幕上。",
+    "suggest-name": "推荐一个队名",
+    "next": "下一步",
+    "back": "返回",
+    "other-code": "其他代码",
+    "language-title": "选择语言",
+    "play": "开始游戏",
+    "step": "第 {current} 步，共 {total} 步",
+    "not-found-title": "没有找到游戏",
+    "not-found-body": "没有代码为 <b>{code}</b> 的进行中游戏。请再看看大屏幕上的代码。",
+    "try-again": "换一个代码试试",
+    "join": "加入游戏",
+    "team-names": [
+      "学霸联盟",
+      "答题小分队",
+      "脑洞大开",
+      "知识就是力量",
+      "蒙对也算",
+      "最强大脑",
+      "快乐答题王",
+      "运气王",
+      "天才小熊猫",
+      "火锅爱好者",
+      "一猜就中",
+      "智慧担当"
+    ]
   },
   "auth": {
     "sign-in": "登录",
