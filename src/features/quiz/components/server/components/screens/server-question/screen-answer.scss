@@ -75,7 +75,8 @@
   &--correct {
     border-color: #5fe0ab;
     background: #1f9d6b;
-    box-shadow: 0 0 calc(var(--u) * 4) rgba(95, 224, 171, 0.35);
+    // A soft glow under the card; small enough that the screen's edge never cuts it off.
+    box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 2.4) calc(var(--u) * -0.8) rgba(95, 224, 171, 0.5);
     animation: screen-answer-pop 500ms ease-out;
 
     .screen-answer__letter {

@@ -77,16 +77,19 @@ const HostShell = ({ eyebrow, title, children, actions }: HostShellProps) => {
           {eyebrow && <p className={bemClassName('eyebrow')}>{eyebrow}</p>}
           <h1 className={bemClassName('title')}>{title}</h1>
           {children}
-          {actions && <div className={bemClassName('actions')}>{actions}</div>}
-          <div className={bemClassName('sheet-buttons')}>
-            <button type="button" className="host__secondary" onClick={() => teamsRef.current?.showModal()}>
-              <Users aria-hidden="true" />
-              {t('teams-count', { count: clientSessions?.length ?? 0 })}
-            </button>
-            <button type="button" className="host__secondary" onClick={() => runSheetRef.current?.showModal()}>
-              <ListOrdered aria-hidden="true" />
-              {t('run-sheet')}
-            </button>
+          {/* Pinned to the bottom on a phone: the step's buttons and the sheet buttons in one bar, so nothing overlaps. */}
+          <div className={bemClassName('dock')}>
+            {actions && <div className={bemClassName('actions')}>{actions}</div>}
+            <div className={bemClassName('sheet-buttons')}>
+              <button type="button" className="host__secondary" onClick={() => teamsRef.current?.showModal()}>
+                <Users aria-hidden="true" />
+                {t('teams-count', { count: clientSessions?.length ?? 0 })}
+              </button>
+              <button type="button" className="host__secondary" onClick={() => runSheetRef.current?.showModal()}>
+                <ListOrdered aria-hidden="true" />
+                {t('run-sheet')}
+              </button>
+            </div>
           </div>
         </main>
         <aside className={bemClassName('side')}>
