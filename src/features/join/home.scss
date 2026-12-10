@@ -1,0 +1,214 @@
+$card-width: 400px;
+
+.home {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: calc(100dvh - 2 * var(--gap-spacing));
+  padding-inline: 16px;
+  color: #fff;
+
+  // The site-wide typography colours and sizes these tags; here they follow their container.
+  :where(p, span, label, a, strong, button) {
+    font-size: inherit;
+    color: inherit;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: min(100%, 1100px);
+    margin-inline: auto;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &__logo-mark {
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9da2ff, #666cbf);
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+  }
+
+  &__top-link {
+    padding: 7px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    transition: background 150ms;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-block: 32px;
+    text-align: center;
+  }
+
+  &__title {
+    max-inline-size: 14ch;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  &__intro {
+    max-inline-size: 36ch;
+    margin-block-end: 12px;
+    font-size: 1.05rem;
+    opacity: 0.8;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    inline-size: min(100%, $card-width);
+    padding: 24px clamp(16px, 5vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    background: rgba(20, 22, 52, 0.42);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  &__join {
+    inline-size: 100%;
+    padding: 14px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2a2b55;
+    background: #fff;
+    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    transition:
+      transform 150ms,
+      box-shadow 150ms,
+      opacity 150ms;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #c3c6ff;
+      outline-offset: 3px;
+    }
+  }
+
+  &__hint {
+    font-size: 0.85rem;
+    opacity: 0.65;
+  }
+
+  &__host {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    inline-size: min(100%, $card-width);
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    font-size: 0.95rem;
+    text-align: start;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.07);
+    transition: background 150ms;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    &:hover .home__host-cta svg {
+      transform: translateX(2px);
+    }
+  }
+
+  &__host-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 10px;
+    background: rgba(157, 162, 255, 0.25);
+
+    svg {
+      inline-size: 17px;
+      block-size: 17px;
+    }
+  }
+
+  &__host-text {
+    flex: 1;
+    opacity: 0.9;
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  &__host-cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    svg {
+      inline-size: 15px;
+      block-size: 15px;
+      transition: transform 150ms;
+    }
+  }
+}

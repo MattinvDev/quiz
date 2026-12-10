@@ -1,10 +1,16 @@
 {
   "home": {
-    "title": "Quiz",
-    "intro": "Join a live quiz with your phone, or host your own.",
-    "code-label": "Game code",
-    "join": "Join",
-    "host": "Host a quiz"
+    "title": "Live quizzes for your party",
+    "intro": "Play along on your phone while the questions appear on the big screen.",
+    "code-label": "Enter the game code",
+    "code-hint": "You'll find it on the big screen.",
+    "join": "Join game",
+    "sign-in": "Sign in",
+    "dashboard": "Dashboard",
+    "host-title": "Hosting a party?",
+    "host-text": "Make your own quiz.",
+    "host-cta": "Start free",
+    "host-cta-signed-in": "Your quizzes"
   },
   "join": {
     "title": "Join the quiz",

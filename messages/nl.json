@@ -1,10 +1,16 @@
 {
   "home": {
-    "title": "Quiz",
-    "intro": "Doe mee aan een live quiz met je telefoon, of host je eigen quiz.",
-    "code-label": "Spelcode",
-    "join": "Doe mee",
-    "host": "Host een quiz"
+    "title": "Live quizzen voor je feest",
+    "intro": "Speel mee op je telefoon terwijl de vragen op het grote scherm verschijnen.",
+    "code-label": "Vul de spelcode in",
+    "code-hint": "Je vindt hem op het grote scherm.",
+    "join": "Meedoen",
+    "sign-in": "Inloggen",
+    "dashboard": "Dashboard",
+    "host-title": "Geef je een feest?",
+    "host-text": "Maak je eigen quiz.",
+    "host-cta": "Gratis starten",
+    "host-cta-signed-in": "Je quizzen"
   },
   "join": {
     "title": "Doe mee met de quiz",

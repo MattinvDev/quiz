@@ -1,10 +1,16 @@
 {
   "home": {
-    "title": "问答",
-    "intro": "用手机参加现场问答，或主持你自己的问答。",
-    "code-label": "游戏代码",
-    "join": "加入",
-    "host": "主持问答"
+    "title": "为你的聚会举办实时测验",
+    "intro": "问题显示在大屏幕上，用手机一起参与。",
+    "code-label": "输入游戏代码",
+    "code-hint": "代码显示在大屏幕上。",
+    "join": "加入游戏",
+    "sign-in": "登录",
+    "dashboard": "控制台",
+    "host-title": "要办聚会？",
+    "host-text": "创建你自己的测验。",
+    "host-cta": "免费开始",
+    "host-cta-signed-in": "你的测验"
   },
   "join": {
     "title": "加入问答",

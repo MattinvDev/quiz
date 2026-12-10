@@ -1,0 +1,65 @@
+.code-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  &__label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  &__field {
+    position: relative;
+  }
+
+  // The real input lies over the boxes, invisible: it takes the taps, the keyboard and the paste.
+  &__control {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    inline-size: 100%;
+    padding: 0;
+    border: none;
+    // 16px or more, so iOS does not zoom in on focus.
+    font-size: 16px;
+    color: transparent;
+    background: transparent;
+    caret-color: transparent;
+    opacity: 0;
+    cursor: text;
+  }
+
+  // Size and colour sit on the row (a div), so the boxes inherit them even where a page resets span styles.
+  &__boxes {
+    display: flex;
+    gap: clamp(6px, 1.6vw, 10px);
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    font-weight: 700;
+    color: #fff;
+  }
+
+  &__box {
+    display: grid;
+    place-items: center;
+    inline-size: clamp(40px, 11vw, 52px);
+    block-size: clamp(52px, 14vw, 64px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    transition:
+      border-color 150ms,
+      box-shadow 150ms,
+      background 150ms;
+
+    &--filled {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    &--active {
+      border-color: #c3c6ff;
+      box-shadow: 0 0 0 4px rgba(157, 162, 255, 0.35);
+    }
+  }
+}
