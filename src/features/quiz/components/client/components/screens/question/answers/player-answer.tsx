@@ -14,7 +14,7 @@ type PlayerAnswerProps = {
   onClick?: () => void;
 };
 
-/** One answer on the team's phone: a glass card with a coloured letter badge (A–D). */
+/** One answer on the team's phone: a glass card with a letter badge (A–D). */
 const PlayerAnswer = ({ text, answerIndex, state, onClick }: PlayerAnswerProps) => {
   const { bemClassName, bemClassNames } = useBem('player-answer');
   const letter = String.fromCharCode(65 + answerIndex);
@@ -22,11 +22,7 @@ const PlayerAnswer = ({ text, answerIndex, state, onClick }: PlayerAnswerProps) 
   return (
     <button
       type="button"
-      className={bemClassNames(
-        bemClassName(),
-        bemClassName(null, state),
-        bemClassName(null, `color-${answerIndex % 4}`),
-      )}
+      className={bemClassNames(bemClassName(), bemClassName(null, state))}
       onClick={onClick}
       disabled={!onClick}
       aria-pressed={state === QuizAnswerState.Selected}>

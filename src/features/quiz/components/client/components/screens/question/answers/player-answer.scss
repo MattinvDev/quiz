@@ -1,6 +1,4 @@
 .player-answer {
-  --_badge: #9da2ff;
-
   display: flex;
   align-items: center;
   gap: 12px;
@@ -25,18 +23,6 @@
     opacity 200ms,
     transform 150ms;
 
-  &--color-1 {
-    --_badge: #ff8a9b;
-  }
-
-  &--color-2 {
-    --_badge: #4fd1c0;
-  }
-
-  &--color-3 {
-    --_badge: #ffbf5e;
-  }
-
   &__letter {
     display: grid;
     flex: none;
@@ -46,8 +32,11 @@
     border-radius: 10px;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #1c1d3d;
-    background: var(--_badge);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    transition:
+      background 150ms,
+      color 150ms;
   }
 
   &__text {
@@ -90,6 +79,10 @@
     color: #2a2b55;
     background: #fff;
     box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+
+    .player-answer__letter {
+      background: #2a2b55;
+    }
 
     &:hover:not(:disabled) {
       border-color: #fff;
