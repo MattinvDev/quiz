@@ -1,16 +1,14 @@
 import { useTranslations } from 'next-intl';
 import React, { useCallback, useEffect, useReducer } from 'react';
 
-import Answer from '@/features/quiz/components/client/components/screens/question/answers/answer';
 import useQuizClientContext from '@/features/quiz/components/client/context/use-quiz-client-context';
 import QuizCountdown from '@/features/quiz/components/shared/quiz-countdown/quiz-countdown';
 import { useQuizSubmitAnswer } from '@/features/quiz/hooks/use-answer';
 import { useBem } from '@/shared/hooks/useBem';
 import { Question } from '@/types/quiz';
-import Button from '@components/button/Button';
-import Variant from '@components/button/enums';
 import ErrorState from '@components/error-state/ErrorState';
 
+import PlayerAnswer from './player-answer';
 import { answersReducer, initialAnswersState } from './utils/answers-reducer';
 import { getAnswerState, getAnswerViewState, getLocalizedAnswers } from './utils/get-answer-view-state';
 import { getFunFact } from './utils/get-fun-fact';
@@ -20,7 +18,7 @@ import './answers.scss';
 export type QuizAnswersProps = Question;
 
 const Answers = ({ id, answers, translations, correctAnswerIndex, duration }: QuizAnswersProps) => {
-  const { bemClassName, bemClassNames } = useBem('quiz-answers');
+  const { bemClassName, bemClassNames } = useBem('player-answers');
   const t = useTranslations('quiz.answers');
   const tFunFact = useTranslations('quiz.answers.fun-facts');
   const [{ selectedAnswer, answerSent, didCountdownComplete, didAssistedSubmit, funFact }, dispatch] = useReducer(
@@ -55,7 +53,6 @@ const Answers = ({ id, answers, translations, correctAnswerIndex, duration }: Qu
     isCorrectAnswer,
     shouldShowSubmittedConfirmation,
     shouldShowAssistedSubmitMessage,
-    hasQuestionInformation,
     shouldShowQuestionFeedback,
   } = getAnswerViewState({
     currentQuestionEndTime,
@@ -177,95 +174,105 @@ const Answers = ({ id, answers, translations, correctAnswerIndex, duration }: Qu
     submitSelectedAnswer(selectedAnswer);
   };
 
+  const resultTitle = hasTimedOutWithoutAnswer
+    ? t('too-late-title')
+    : isCorrectAnswer
+      ? t('correct-title')
+      : t('wrong-title');
+  const resultText = hasTimedOutWithoutAnswer
+    ? showAnswers
+      ? t('too-late-with-answers')
+      : t('too-late')
+    : isCorrectAnswer
+      ? t('correct')
+      : t('wrong');
+  const isResultShown = hasTimedOutWithoutAnswer || isAnswerEvaluated;
+  const isGoodResult = isAnswerEvaluated && isCorrectAnswer;
+
   return (
     <>
-      <div
-        className={bemClassNames(
-          bemClassName(),
-          bemClassName(null, 'has-question-information', hasQuestionInformation),
-        )}>
-        {isTimerStarted && (
-          <div className={bemClassName('list')}>
-            {localizedAnswers.map((answer: string, index: number) => (
-              <Answer
-                key={index}
-                text={answer}
-                answerIndex={index}
-                state={getAnswerState({
-                  index,
-                  showAnswers,
-                  correctAnswerIndex,
-                  selectedAnswer,
-                  hasTimedOutWithoutAnswer,
-                  hasQuestionExpired,
-                  didCountdownComplete,
-                })}
-                onClick={canSelectAnswer ? () => dispatch({ type: 'select-answer', payload: index }) : undefined}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-      <div className={bemClassName('question-information')}>
-        {isSubmitError && (
-          <ErrorState
-            error={submitError}
-            onRetry={submittedAnswer ? () => submitAnswer(submittedAnswer) : undefined}
-            compact
-          />
-        )}
-        {shouldShowQuestionFeedback && (
-          <div className={bemClassName('question-information-block')}>
-            {shouldShowSubmittedConfirmation && <div className={bemClassName('result-message')}>{t('submitted')}</div>}
-            {hasTimedOutWithoutAnswer && (
-              <div className={bemClassName('result-message')}>
-                {showAnswers ? t('too-late-with-answers') : t('too-late')}
-
-                {showAnswers && (
-                  <div className={bemClassNames(bemClassName('score'), bemClassName('score', 'wrong'))}>+0 pts</div>
-                )}
-              </div>
-            )}
-            {isAnswerEvaluated && !hasTimedOutWithoutAnswer && (
-              <div className={bemClassName('result-message')}>
-                <span>{isCorrectAnswer ? t('correct') : t('wrong')}</span>
-                <div
-                  className={bemClassNames(
-                    bemClassName('score'),
-                    bemClassName('score', isCorrectAnswer ? 'correct' : 'wrong'),
-                  )}>
-                  {isCorrectAnswer ? '+1 pt' : '+0 pts'}
-                </div>
-              </div>
-            )}
-            {(shouldShowCountdown || canShowSubmit) && (
-              <div className={bemClassName('countdown-row')}>
-                {shouldShowCountdown && (
-                  <QuizCountdown
-                    endTime={currentQuestionEndTime}
-                    totalSeconds={duration}
-                    onComplete={() => dispatch({ type: 'mark-countdown-complete' })}
-                    size="compact"
-                  />
-                )}
-                {canShowSubmit && !answerSent && (
-                  <Button variant={Variant.Glass} disabled={!hasSelectedAnswer} onClick={handleSubmitAnswer}>
-                    {answerSent ? t('submitted') : t('submit')}
-                  </Button>
-                )}
-              </div>
-            )}
-            {shouldShowAssistedSubmitMessage && (
-              <div className={bemClassName('result-message')}>{t('assisted-submit')}</div>
-            )}
-            {showAnswers && funFact && (
-              <div className={bemClassName('fun-fact')}>{tFunFact(funFact.key, funFact.values)}</div>
-            )}
-          </div>
-        )}
-      </div>
+      {isTimerStarted && (
+        <div className={bemClassName('list')}>
+          {localizedAnswers.map((answer: string, index: number) => (
+            <PlayerAnswer
+              key={index}
+              text={answer}
+              answerIndex={index}
+              state={getAnswerState({
+                index,
+                showAnswers,
+                correctAnswerIndex,
+                selectedAnswer,
+                hasTimedOutWithoutAnswer,
+                hasQuestionExpired,
+                didCountdownComplete,
+              })}
+              onClick={canSelectAnswer ? () => dispatch({ type: 'select-answer', payload: index }) : undefined}
+            />
+          ))}
+        </div>
+      )}
+      {(isSubmitError || shouldShowQuestionFeedback) && (
+        <div className={bemClassName('dock')}>
+          {isSubmitError && (
+            <ErrorState
+              error={submitError}
+              onRetry={submittedAnswer ? () => submitAnswer(submittedAnswer) : undefined}
+              compact
+            />
+          )}
+          {(shouldShowCountdown || canShowSubmit) && (
+            <div className={bemClassName('bar')}>
+              {shouldShowCountdown && (
+                <QuizCountdown
+                  endTime={currentQuestionEndTime}
+                  totalSeconds={duration}
+                  onComplete={() => dispatch({ type: 'mark-countdown-complete' })}
+                  size="compact"
+                />
+              )}
+              {canShowSubmit && !answerSent && (
+                <button
+                  type="button"
+                  className="player__button"
+                  disabled={!hasSelectedAnswer}
+                  onClick={handleSubmitAnswer}>
+                  {t('submit')}
+                </button>
+              )}
+              {shouldShowSubmittedConfirmation && <Status>{t('submitted')}</Status>}
+            </div>
+          )}
+          {shouldShowSubmittedConfirmation && !shouldShowCountdown && !canShowSubmit && (
+            <div className={bemClassName('bar')}>
+              <Status>{shouldShowAssistedSubmitMessage ? t('assisted-submit') : t('submitted')}</Status>
+            </div>
+          )}
+          {isResultShown && (
+            <output
+              className={bemClassNames(bemClassName('result'), bemClassName('result', isGoodResult ? 'good' : 'bad'))}>
+              <span className={bemClassName('result-head')}>
+                <strong>{resultTitle}</strong>
+                {showAnswers && <span className={bemClassName('score')}>{isGoodResult ? '+1 pt' : '+0 pts'}</span>}
+              </span>
+              <span className={bemClassName('result-text')}>{resultText}</span>
+              {showAnswers && funFact && (
+                <span className={bemClassName('fun-fact')}>{tFunFact(funFact.key, funFact.values)}</span>
+              )}
+            </output>
+          )}
+        </div>
+      )}
     </>
   );
 };
+
+/** A short line with a green dot: "Answer submitted". */
+const Status = ({ children }: { children: React.ReactNode }) => (
+  <output className="player-answers__status">
+    <span className="player-answers__status-dot" aria-hidden="true" />
+    {children}
+  </output>
+);
 
 export default Answers;

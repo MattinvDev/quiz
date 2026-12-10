@@ -1,23 +1,23 @@
+import { MonitorPlay } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 
 import { QuestionEnum } from '@/enums/quiz-question';
-import { QuizThemeEnum } from '@/enums/quiz-theme';
-import Answers from '@/features/quiz/components/client/components/screens/question/answers/answers';
+import PlayerLayout from '@/features/join/player-layout';
 import useQuizClientContext from '@/features/quiz/components/client/context/use-quiz-client-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
-import QuestionHeader from '@/features/quiz/components/shared/question-header/question-header';
 import { useBem } from '@/shared/hooks/useBem';
-import Container from '@components/main/page/components/container';
+
+import Answers from './answers/answers';
 
 import './question.scss';
 
 type QuestionProps = {
+  /** The question's number in the quiz, starting at 1. */
   questionId: number;
 };
 
 const Question = ({ questionId }: QuestionProps) => {
-  const { bemClassName } = useBem('question');
+  const { bemClassName } = useBem('player-question');
   const t = useTranslations('quiz.question');
   const { questions, serverSession, clientSession } = useQuizClientContext();
   const currentQuestion = questions?.find(({ id }) => id === questionId);
@@ -28,27 +28,32 @@ const Question = ({ questionId }: QuestionProps) => {
 
   const language = clientSession?.language;
   const localizedText = (language && translations?.[language]?.text) || text;
+  // A video question stays hidden until its clip has played or the host starts the timer.
   const shouldShowQuestionContent =
-    (type === QuestionEnum.Video && currentQuestionEndTime != undefined) ||
-    (type === QuestionEnum.Video && currentQuestionEndTime == undefined && videoFinished) ||
-    type === QuestionEnum.Abcd;
-  const questionHeaderText = shouldShowQuestionContent ? localizedText : t('look-at-screen');
+    type === QuestionEnum.Abcd || currentQuestionEndTime != undefined || Boolean(videoFinished);
 
   return (
-    <QuizPage theme={QuizThemeEnum.Yellow}>
-      <Container>
-        <div className={bemClassName()}>
-          <QuestionHeader indicationNr={questionId} text={questionHeaderText} />
-          {shouldShowQuestionContent && ( // Players only learn the correct answer through the session, once it is revealed.
-            <Answers
-              key={currentQuestion.id}
-              {...currentQuestion}
-              correctAnswerIndex={currentCorrectAnswerIndex ?? -1}
-            />
-          )}
+    <PlayerLayout
+      logoLink={false}
+      mainClassName={bemClassName()}
+      aside={clientSession?.name && <span className={bemClassName('team')}>{clientSession.name}</span>}>
+      <p className="player__eyebrow">
+        {questions?.length ? t('question-of', { number: questionId, total: questions.length }) : null}
+      </p>
+      {shouldShowQuestionContent ? (
+        <>
+          <h1 className={bemClassName('title')}>{localizedText}</h1>
+          {/* Players only learn the correct answer through the session, once it is revealed. */}
+          <Answers key={currentQuestion.id} {...currentQuestion} correctAnswerIndex={currentCorrectAnswerIndex ?? -1} />
+        </>
+      ) : (
+        <div className={`player__card ${bemClassName('watch')}`}>
+          <MonitorPlay aria-hidden="true" />
+          <h1 className={bemClassName('title')}>{t('watch-title')}</h1>
+          <p>{t('watch-text')}</p>
         </div>
-      </Container>
-    </QuizPage>
+      )}
+    </PlayerLayout>
   );
 };
 

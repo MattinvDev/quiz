@@ -1,10 +1,55 @@
-.question {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--gap-spacing);
-  padding-inline: var(--gap-spacing);
-  block-size: calc(100dvh - 2.5 * var(--gap-spacing));
-  inline-size: 100%;
-  overflow: auto;
+$column-width: 560px;
+
+// The question screen on the player frame (`PlayerLayout`): question at the top, answers below, and a bar with the
+// timer and submit button pinned to the bottom.
+.player-question {
+  &.player__main {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    inline-size: min(100%, $column-width);
+    margin-inline: auto;
+    padding-block: 20px 16px;
+    text-align: start;
+  }
+
+  &__team {
+    max-inline-size: 50%;
+    padding: 6px 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &__title {
+    margin: 0 0 6px;
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  &__watch {
+    align-items: center;
+    align-self: center;
+    margin-block: auto;
+    text-align: center;
+
+    svg {
+      inline-size: 44px;
+      block-size: 44px;
+      opacity: 0.85;
+    }
+
+    p {
+      opacity: 0.8;
+    }
+  }
 }

@@ -173,7 +173,10 @@
         "unique-answer-wrong": "Jullie waren het enige team dat dat antwoord koos. Gedurfd — het pakte niet goed uit.",
         "slowest": "Misschien een tandje erbij? Jullie zijn nu het langzaamste team, iedereen wacht op jullie 🐌",
         "fastest": "Bliksemsnel! Jullie zijn op dit moment het snelste team ⚡"
-      }
+      },
+      "correct-title": "Goed! 🎉",
+      "wrong-title": "Helaas",
+      "too-late-title": "Te laat 🐌"
     },
     "leave-quiz": {
       "title": "Weet je het zeker?",
@@ -189,7 +192,6 @@
     },
     "question": {
       "question": "Question {indicationNr}",
-      "look-at-screen": "There is nothing to do here now...",
       "host": {
         "start-timer": "Start timer",
         "show-answers": "Show answers",
@@ -202,7 +204,10 @@
         "skip-video-confirm": "Yes skip!",
         "skip-video-cancel": "Cancel",
         "play-answer": "Play answer"
-      }
+      },
+      "question-of": "Vraag {number} van {total}",
+      "watch-title": "Kijk naar het grote scherm",
+      "watch-text": "De antwoorden verschijnen hier zodra de clip is afgelopen."
     }
   },
   "apiError": {

@@ -1,110 +1,138 @@
-@use '../../../../../../styling/quiz-glass' as quiz;
-
-.quiz-answers {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--gap-spacing) * 2);
-  inline-size: 100%;
-
-  &--has-question-information {
-    padding-block-end: var(--gap-spacing);
-  }
-
+// The answers on the team's phone and the bar pinned under them (timer + submit, then the result).
+.player-answers {
   &__list {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--gap-spacing) / 2);
+    gap: 10px;
   }
 
-  &__countdown-row {
+  &__dock {
+    position: sticky;
+    bottom: 12px;
+    z-index: 1;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--gap-spacing);
+    flex-direction: column;
+    gap: 10px;
+    margin-block-start: auto;
+    padding-block-start: 8px;
+  }
 
+  &__bar,
+  &__result {
+    display: flex;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background: rgba(20, 22, 52, 0.62);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  &__bar {
+    align-items: center;
+    gap: 12px;
+    min-block-size: 64px;
+    padding: 8px 8px 8px 10px;
+
+    .player__button {
+      flex: 1;
+    }
+
+    // The timer's colours come from the page theme, which is too dark here.
     .quiz-countdown {
       margin: 0;
     }
+
+    .quiz-countdown:not(.quiz-countdown--warning, .quiz-countdown--critical) {
+      .quiz-countdown__ring-progress {
+        stroke: #fff;
+      }
+
+      .quiz-countdown__number {
+        color: #fff;
+      }
+    }
+
+    .quiz-countdown__ring-track {
+      stroke: rgba(255, 255, 255, 0.25);
+      opacity: 1;
+    }
+
+    .quiz-countdown:not(.quiz-countdown--critical) .quiz-countdown__inner {
+      border-color: transparent;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: none;
+    }
+
+    .quiz-countdown--warning .quiz-countdown__number {
+      color: #ffbf5e;
+    }
   }
 
-  &__result-message {
+  &__status {
     display: flex;
-    gap: calc(var(--gap-spacing) / 2);
+    flex: 1;
     align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    border-radius: 4px;
+    gap: 10px;
+    padding-inline: 6px;
     font-weight: 600;
-    font-size: var(--font-size);
+    line-height: 1.35;
   }
 
-  &__fun-fact {
+  &__status-dot {
+    flex: none;
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 50%;
+    background: #5fe0ab;
+    box-shadow: 0 0 0 4px rgba(95, 224, 171, 0.2);
+  }
+
+  &__result {
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    line-height: 1.4;
+  }
+
+  &__result-head {
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: calc(var(--gap-spacing) / 2);
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 25%, white 10%);
-    font-style: italic;
-    font-size: clamp(0.8rem, 0.3vw + 0.65rem, 1rem);
+    justify-content: space-between;
+    gap: 12px;
+
+    strong {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
   }
 
   &__score {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--beige-200);
-    border-radius: 12px;
-    padding: 8px;
-    font-size: clamp(0.625rem, 0.2vw + 0.55rem, 0.875rem);
-    min-inline-size: 50px;
-    aspect-ratio: 1;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-
-    &--correct {
-      background: var(--quiz-green-600);
-    }
-
-    &--wrong {
-      background: var(--quiz-red-600);
-    }
+    flex: none;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
   }
 
-  &__question-information {
-    position: sticky;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--gap-spacing) / 2);
-    bottom: 0;
-    z-index: 1;
+  &__result--good &__score {
+    color: #0d4d34;
+    background: #5fe0ab;
   }
 
-  &__question-information-block {
-    @include quiz.quiz-glass($tint: 15%, $opacity: 80%, $blur: 14px);
-    padding: var(--gap-spacing);
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--gap-spacing) / 2);
+  &__result--bad &__score {
+    color: #5a0f1c;
+    background: #ff8fa0;
+  }
 
-    &--with-gradient {
-      border-radius: 0 0 8px;
+  &__result-text {
+    opacity: 0.85;
+  }
 
-      &:before {
-        content: '';
-        position: absolute;
-        top: -50px;
-        left: 0;
-        width: 100%;
-        height: 50px;
-        background: linear-gradient(
-          to top,
-          color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 15%, white),
-          transparent
-        );
-      }
-    }
+  &__fun-fact {
+    margin-block-start: 6px;
+    padding-block-start: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.95rem;
   }
 }

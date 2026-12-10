@@ -146,7 +146,6 @@
     },
     "question": {
       "question": "Question {indicationNr}",
-      "look-at-screen": "There is nothing to do here now...",
       "host": {
         "start-timer": "Start timer",
         "show-answers": "Show answers",
@@ -159,7 +158,10 @@
         "skip-video-confirm": "Yes skip!",
         "skip-video-cancel": "Cancel",
         "play-answer": "Play answer"
-      }
+      },
+      "question-of": "Question {number} of {total}",
+      "watch-title": "Watch the big screen",
+      "watch-text": "The answers show up here once the clip has played."
     },
     "server-question": {
       "title": "Question {question}"
@@ -188,7 +190,10 @@
         "unique-answer-wrong": "You were the only team to pick that answer. Bold move — it didn't pay off.",
         "slowest": "Maybe pick up the pace a little? You're currently the slowest team, everyone's waiting on you 🐌",
         "fastest": "Lightning fast! You're currently the quickest team out there ⚡"
-      }
+      },
+      "correct-title": "Correct! 🎉",
+      "wrong-title": "Not this time",
+      "too-late-title": "Too slow 🐌"
     },
     "leave-quiz": {
       "title": "Are you sure?",

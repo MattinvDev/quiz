@@ -1,0 +1,144 @@
+.player-answer {
+  --_badge: #9da2ff;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 12px 14px 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  color: #fff;
+  background: rgba(20, 22, 52, 0.42);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  cursor: pointer;
+  transition:
+    background 150ms,
+    border-color 150ms,
+    color 150ms,
+    opacity 200ms,
+    transform 150ms;
+
+  &--color-1 {
+    --_badge: #ff8a9b;
+  }
+
+  &--color-2 {
+    --_badge: #4fd1c0;
+  }
+
+  &--color-3 {
+    --_badge: #ffbf5e;
+  }
+
+  &__letter {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1c1d3d;
+    background: var(--_badge);
+  }
+
+  &__text {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  &__mark {
+    flex: none;
+    inline-size: 22px;
+    block-size: 22px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(20, 22, 52, 0.58);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #c3c6ff;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  // Locked in, but not the team's pick.
+  &--default:disabled,
+  &--read-only {
+    opacity: 0.5;
+  }
+
+  &--selected {
+    border-color: #fff;
+    color: #2a2b55;
+    background: #fff;
+    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+
+    &:hover:not(:disabled) {
+      border-color: #fff;
+      background: #fff;
+    }
+  }
+
+  &--correct {
+    border-color: #5fe0ab;
+    background: #1f9d6b;
+    animation: player-answer-pop 0.4s ease-out;
+
+    .player-answer__letter {
+      color: #1f9d6b;
+      background: #fff;
+    }
+  }
+
+  &--wrong,
+  &--too-late {
+    border-color: #ff8fa0;
+    background: rgba(196, 52, 72, 0.85);
+
+    .player-answer__letter {
+      color: #c43448;
+      background: #fff;
+    }
+  }
+
+  &--too-late {
+    border-style: dashed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    animation: none;
+  }
+
+  @keyframes player-answer-pop {
+    0% {
+      transform: scale(0.96);
+    }
+
+    60% {
+      transform: scale(1.03);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+}

@@ -151,7 +151,6 @@
     },
     "question": {
       "question": "问题 {indicationNr}",
-      "look-at-screen": "现在这里不需要进行任何操作...",
       "host": {
         "start-timer": "开始倒计时",
         "show-answers": "显示答案",
@@ -164,7 +163,10 @@
         "skip-video-confirm": "你确定吗？",
         "skip-video-cancel": "取消",
         "play-answer": "播放答案"
-      }
+      },
+      "question-of": "第 {number} 题，共 {total} 题",
+      "watch-title": "请看大屏幕",
+      "watch-text": "视频播放完毕后，答案将显示在这里。"
     },
     "server-question": {
       "title": "问题 {question}"
@@ -193,7 +195,10 @@
         "unique-answer-wrong": "你们是唯一选那个答案的队伍。很大胆——可惜没成功。",
         "slowest": "要不要加把劲？你们现在是最慢的队伍，大家都在等你们呢 🐌",
         "fastest": "速度惊人！你们目前是最快的队伍 ⚡"
-      }
+      },
+      "correct-title": "回答正确！🎉",
+      "wrong-title": "这次没答对",
+      "too-late-title": "太慢了 🐌"
     },
     "leave-quiz": {
       "title": "你确定吗？",
