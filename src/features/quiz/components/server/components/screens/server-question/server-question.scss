@@ -158,11 +158,6 @@
       block-size: calc(var(--u) * 8.5);
     }
 
-    &__inner {
-      inline-size: calc(var(--u) * 6.8);
-      block-size: calc(var(--u) * 6.8);
-    }
-
     &__number {
       font-size: calc(var(--u) * 2.8);
     }
