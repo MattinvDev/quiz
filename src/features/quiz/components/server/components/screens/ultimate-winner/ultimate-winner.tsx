@@ -6,7 +6,6 @@ import { QuizThemeEnum } from '@/enums/quiz-theme';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import QuizScreenMusic from '@/features/quiz/components/shared/quiz-screen-music/quiz-screen-music';
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { getCorrectedClientSessions } from '@/features/quiz/utils/speed-corrections';
 import { useBem } from '@/shared/hooks/useBem';
 import Container from '@components/main/page/components/container';
@@ -14,7 +13,6 @@ import TextBlock from '@components/text-block/text-block';
 
 import './ultimate-winner.scss';
 
-const ULTIMATE_WINNER_SONG_FILE_PATH = QUIZ_MUSIC.ultimateWinner;
 const ULTIMATE_WINNER_SONG_VOLUME = 0.5;
 
 const confettiPieces = [
@@ -31,7 +29,7 @@ const confettiPieces = [
 const UltimateWinner = () => {
   const { bemClassName, bemClassNames } = useBem('ultimate-winner');
   const t = useTranslations('quiz.ultimate-winner');
-  const { clientSessions } = useQuizServerContext();
+  const { clientSessions, music } = useQuizServerContext();
 
   // Speed corrections are never persisted to the database, so the winner is
   // derived here from the locally-corrected scores instead of the raw ones.
@@ -49,7 +47,7 @@ const UltimateWinner = () => {
 
   return (
     <QuizPage theme={QuizThemeEnum.Purple}>
-      <QuizScreenMusic songFilePath={ULTIMATE_WINNER_SONG_FILE_PATH} songVolume={ULTIMATE_WINNER_SONG_VOLUME} />
+      <QuizScreenMusic song={music?.ultimateWinner} songVolume={ULTIMATE_WINNER_SONG_VOLUME} />
       <Container flex centered>
         <div className={bemClassName('title')}>
           <TextBlock title={t('title')} />

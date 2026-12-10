@@ -23,12 +23,14 @@ src/features/quiz/  the game screens, ported from the wedding quiz: client (play
                     (big screen), shared; hooks (React Query) -> services/quiz-service.ts -> /api
 src/features/dashboard/  the back-office: shell (sidebar layout), ui (its design system: tokens, buttons, fields,
                     table, pills, dialog), overview, quizzes, games, editor (question editor, clip picker,
-                    autosave), settings (video sources)
+                    autosave, music tab), music (song library, uploads), settings (video sources)
 src/features/       also join (home + join form), auth (sign in/up)
 src/types/quiz.ts   zod schemas: the game API contract, used by route handlers and screens alike
 src/types/editor.ts zod schemas of the editor API (quizzes, questions, Jellyfin search) and `questionIssues`
+src/types/music.ts  zod schemas of the music API (song library, songs per screen, a game's songs) and upload limits
 src/lib/games/      server-side game logic (games.ts), team tokens, page access for host/screen
 src/lib/quizzes/    editor logic with owner checks (quizzes.ts) and the dashboard's list queries
+src/lib/music/      song library and quiz song choices (songs.ts), the per-game song pick (game-music.ts)
 src/lib/api/        route handler helpers (server.ts), fetch client (client.ts), ApiError
 src/db/             Drizzle client (index.ts) and schema (schema/auth.ts is generated, schema/quiz.ts is ours)
 src/components/     shared UI (button, text-block, container, modal, error state, form fields, video player)
@@ -39,7 +41,7 @@ drizzle/            generated SQL migrations, committed
 
 Routes: `/` (enter code), `/join/<code>`, `/play/<teamId>` (player), `/games/<id>/host` and `/games/<id>/screen` (owner
 only), `/sign-in`, `/sign-up`, and the back-office under `/dashboard` (overview, `/quizzes`, `/quizzes/<id>` editor,
-`/games`, `/settings` for video sources). A game is one play-through of a quiz; the dashboard starts one.
+`/games`, `/music` for the song library, `/settings` for video sources). A game is one play-through of a quiz; the dashboard starts one.
 
 ## Run it
 
@@ -103,6 +105,14 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
 - A running game finds questions by position: adding, deleting and reordering questions is refused (409) while a
   game of the quiz is `running`; text edits are allowed. Deleting a question keeps its answers (`question_id` becomes
   null), so finished games keep their scores. A game only starts when `questionIssues` finds nothing.
-- Music: none ships with the app (`src/features/quiz/config/music.ts`); only add files you may redistribute.
+- Music: no audio ships with the app. Each account has a song library (`songs`): a private Vercel Blob upload, a
+  Jellyfin audio item or a public link. A quiz picks songs per screen (`quiz_songs`, slots in `MUSIC_SLOTS`). Uploads
+  go from the browser straight to Blob with a token from `/api/songs/upload` (path must be `songs/<userId>/...`, the
+  library must have room); `POST /api/songs` then checks the blob with `head()` and stores its real size. Uploads and
+  Jellyfin songs stream through the owner-only `/api/media/songs/<id>`. Without `BLOB_READ_WRITE_TOKEN` uploads are
+  off and the library takes only links and Jellyfin.
+- The big screen gets its songs from the owner-only `/api/games/<id>/music`: each screen's songs are shuffled with the
+  game id as seed, question N plays song N of that order, every other screen the first. So the pick never changes on
+  a reload, and no song repeats until all have played. The public game state never carries song URLs.
 - Server-only environment goes through `src/lib/env.ts` (zod-validated). Don't commit `.env*` files except
   `.env.example`.

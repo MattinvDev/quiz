@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+
+import { createSongAudio } from '@/features/quiz/components/shared/quiz-screen-music/song-audio';
+import type { ScreenSong } from '@/types/music';
 
 type UseQuizCountdownSoundParams = {
   endTime: string | null | undefined;
   seconds: number;
   totalSeconds?: number;
   withSong: boolean;
-  songFilePaths: string[];
+  /** The question's song, picked by the server for this game. */
+  song: ScreenSong | null | undefined;
   songVolume: number;
   songFadeInSeconds?: number;
   songFadeOutSeconds?: number;
@@ -15,46 +19,15 @@ type UseQuizCountdownSoundParams = {
 
 // De-duplicate warning cues across quick remounts in the same second.
 let lastPlayedCueKey: string | null = null;
-const remainingSongPathsByPool = new Map<string, string[]>();
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-
-const shuffle = <T>(items: T[]) => {
-  const copy = [...items];
-
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const randomIndex = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[randomIndex]] = [copy[randomIndex], copy[i]];
-  }
-
-  return copy;
-};
-
-const getSongPoolKey = (songPaths: string[]) =>
-  [...songPaths].sort((first, second) => first.localeCompare(second)).join('|');
-
-const getNextSongPath = (songPaths: string[]) => {
-  if (songPaths.length === 0) {
-    return undefined;
-  }
-
-  const uniqueSongPaths = [...new Set(songPaths)];
-  const poolKey = getSongPoolKey(uniqueSongPaths);
-  const remainingSongPaths = remainingSongPathsByPool.get(poolKey) ?? [];
-  const nextPool = remainingSongPaths.length > 0 ? [...remainingSongPaths] : shuffle(uniqueSongPaths);
-  const nextSongPath = nextPool.shift();
-
-  remainingSongPathsByPool.set(poolKey, nextPool);
-
-  return nextSongPath;
-};
 
 const useCountdownSound = ({
   endTime,
   seconds,
   totalSeconds,
   withSong,
-  songFilePaths,
+  song: screenSong,
   songVolume,
   songFadeInSeconds,
   songFadeOutSeconds,
@@ -68,7 +41,8 @@ const useCountdownSound = ({
   const lastCueSecondRef = useRef<number | null>(null);
   const initialSecondsRef = useRef<number>(0);
 
-  const normalizedSongPaths = useMemo(() => songFilePaths.filter(Boolean), [songFilePaths]);
+  const songUrl = screenSong?.url;
+  const songStartSeconds = screenSong?.startSeconds ?? 0;
 
   const clearSongFadeInterval = useCallback(() => {
     if (!songFadeIntervalRef.current) return;
@@ -134,16 +108,9 @@ const useCountdownSound = ({
 
   const startSong = useCallback(
     (maxDurationSeconds: number) => {
-      if (songRef.current || normalizedSongPaths.length === 0) return;
+      if (songRef.current || !songUrl) return;
 
-      const songSrc = getNextSongPath(normalizedSongPaths);
-
-      if (!songSrc) return;
-
-      const song = new Audio(songSrc);
-      song.preload = 'auto';
-      song.loop = true;
-      song.volume = 0;
+      const song = createSongAudio(songUrl, songStartSeconds);
 
       songRef.current = song;
       shouldFadeOutSongRef.current = false;
@@ -158,7 +125,7 @@ const useCountdownSound = ({
       const fadeInSeconds = songFadeInSeconds ?? Math.min(1.25, Math.max(0.2, maxDurationSeconds * 0.12));
       fadeSongTo(clamp(songVolume, 0, 1), fadeInSeconds);
     },
-    [fadeSongTo, normalizedSongPaths, songFadeInSeconds, songVolume],
+    [fadeSongTo, songFadeInSeconds, songStartSeconds, songUrl, songVolume],
   );
 
   const getCueAudioContext = useCallback(() => {

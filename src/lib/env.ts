@@ -10,5 +10,10 @@ export const env = z
     SECRETS_ENCRYPTION_KEY: z.string().refine((value) => Buffer.from(value, 'base64').length === 32, {
       message: 'Must be 32 bytes, base64-encoded.',
     }),
+    /** Vercel Blob store for song uploads (private access). Without it the music library only takes links and Jellyfin. */
+    BLOB_READ_WRITE_TOKEN: z
+      .string()
+      .optional()
+      .transform((value) => value || undefined),
   })
   .parse(process.env);

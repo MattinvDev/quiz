@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 
+import { GameMusic } from '@/types/music';
 import { ClientSession, Question, ServerSession } from '@/types/quiz';
 
 export type QuizServerContextType = {
@@ -8,6 +9,8 @@ export type QuizServerContextType = {
   questions: Question[] | undefined;
   isFinalQuestion: boolean;
   joinUrl: string | undefined;
+  /** Songs per screen; `undefined` while loading. */
+  music: GameMusic | undefined;
 };
 
 const QuizServerContext = createContext<QuizServerContextType>({
@@ -16,6 +19,7 @@ const QuizServerContext = createContext<QuizServerContextType>({
   questions: undefined,
   isFinalQuestion: false,
   joinUrl: undefined,
+  music: undefined,
 });
 
 export default QuizServerContext;

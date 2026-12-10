@@ -1,0 +1,350 @@
+.music-library {
+  &__usage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--a-text-2);
+  }
+
+  &__meter {
+    position: relative;
+    flex: 1;
+    min-inline-size: 80px;
+    max-inline-size: 240px;
+    block-size: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--a-surface-3);
+
+    > span {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      border-radius: inherit;
+      background: var(--a-accent);
+      transition: inline-size 0.2s ease;
+    }
+  }
+
+  &__uploads {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--a-border);
+    border-radius: var(--a-radius);
+    background: var(--a-surface);
+
+    > svg {
+      flex-shrink: 0;
+      inline-size: 18px;
+      block-size: 18px;
+      color: var(--a-accent);
+    }
+
+    &--failed > svg {
+      color: var(--a-danger);
+    }
+  }
+
+  &__upload-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    font-size: 13px;
+
+    strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span {
+      color: var(--a-text-3);
+    }
+  }
+
+  &__upload--failed &__upload-text span {
+    color: var(--a-danger);
+  }
+
+  &__card {
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &--dragging {
+      border-color: var(--a-accent);
+      box-shadow: 0 0 0 3px var(--a-accent-soft);
+    }
+  }
+
+  &__loading {
+    padding: 24px 18px;
+    color: var(--a-text-3);
+  }
+
+  &__play-cell {
+    inline-size: 1%;
+    padding-inline-end: 0 !important;
+  }
+
+  &__song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-inline-size: 180px;
+  }
+
+  &__cover {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 7px;
+    object-fit: cover;
+    color: var(--a-accent-text);
+    background: var(--a-accent-soft);
+
+    svg {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+  }
+
+  &__song-text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    span {
+      font-size: 13px;
+      color: var(--a-text-3);
+    }
+  }
+
+  &__pill-icon {
+    inline-size: 12px;
+    block-size: 12px;
+  }
+
+  &__drop-hint {
+    padding: 10px 18px;
+    border-block-start: 1px solid var(--a-border);
+    font-size: 12px;
+    color: var(--a-text-3);
+    text-align: center;
+  }
+}
+
+.admin-dialog--wide {
+  inline-size: min(620px, calc(100vw - 32px));
+}
+
+.add-song {
+  &__muted {
+    font-size: 13px;
+    color: var(--a-text-3);
+  }
+
+  &__search {
+    position: relative;
+
+    svg {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 11px;
+      inline-size: 16px;
+      block-size: 16px;
+      color: var(--a-text-3);
+      transform: translateY(-50%);
+    }
+
+    input {
+      inline-size: 100%;
+      padding-inline-start: 34px;
+    }
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-block-size: 340px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: var(--a-radius);
+
+    &:hover {
+      background: var(--a-surface-2);
+    }
+  }
+
+  &__cover {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 7px;
+    object-fit: cover;
+    color: var(--a-text-3);
+    background: var(--a-surface-3);
+
+    svg {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+  }
+
+  &__result-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    font-size: 13px;
+
+    strong,
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span {
+      color: var(--a-text-3);
+    }
+  }
+}
+
+.quiz-music {
+  max-inline-size: 1000px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+
+  &__slot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__silent {
+    padding: 10px 12px;
+    border: 1px dashed var(--a-border-strong);
+    border-radius: var(--a-radius);
+    font-size: 13px;
+    color: var(--a-text-3);
+    text-align: center;
+  }
+
+  &__songs {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__song {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px;
+    border-radius: var(--a-radius);
+
+    &:hover {
+      background: var(--a-surface-2);
+    }
+  }
+
+  &__song-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.song-picker {
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--a-text-2);
+
+    > span {
+      flex: 1;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-block-size: 360px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: var(--a-radius);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--a-surface-2);
+    }
+
+    input {
+      inline-size: 16px;
+      block-size: 16px;
+      accent-color: var(--a-accent);
+    }
+  }
+
+  &__option-text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    font-size: 13px;
+
+    span {
+      color: var(--a-text-3);
+    }
+  }
+}

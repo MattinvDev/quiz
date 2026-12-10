@@ -5,7 +5,6 @@ import { QuestionEnum } from '@/enums/quiz-question';
 import ScreenFrame from '@/features/quiz/components/server/components/screen-frame/screen-frame';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
 import QuizCountdown from '@/features/quiz/components/shared/quiz-countdown/quiz-countdown';
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { useQuizQuestionAnswers } from '@/features/quiz/hooks/use-answer';
 import { useQuizServerUpdateSession } from '@/features/quiz/hooks/use-server';
 import { useBem } from '@/shared/hooks/useBem';
@@ -34,7 +33,7 @@ const ServerQuestion = () => {
   const { bemClassName, bemClassNames } = useBem('screen-question');
   const t = useTranslations('quiz.screen');
   const tQuestion = useTranslations('quiz.question');
-  const { serverSession, questions, clientSessions } = useQuizServerContext();
+  const { serverSession, questions, clientSessions, music } = useQuizServerContext();
   const { mutate: updateSession } = useQuizServerUpdateSession();
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -134,7 +133,7 @@ const ServerQuestion = () => {
       totalSeconds={duration}
       onComplete={() => setDidCountdownComplete(true)}
       withSong
-      songFilePaths={QUIZ_MUSIC.questionTracks}
+      song={currentQuestion ? music?.questions[currentQuestion - 1] : null}
       songVolume={COUNTDOWN_SONG_VOLUME}
       songFadeInSeconds={COUNTDOWN_SONG_FADE_IN_SECONDS}
       songFadeOutSeconds={COUNTDOWN_SONG_FADE_OUT_SECONDS}

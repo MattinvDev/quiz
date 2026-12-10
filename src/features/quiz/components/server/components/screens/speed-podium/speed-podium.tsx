@@ -6,20 +6,18 @@ import { QuizThemeEnum } from '@/enums/quiz-theme';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import QuizScreenMusic from '@/features/quiz/components/shared/quiz-screen-music/quiz-screen-music';
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { useBem } from '@/shared/hooks/useBem';
 import Container from '@components/main/page/components/container';
 import TextBlock from '@components/text-block/text-block';
 
 import './speed-podium.scss';
 
-const SPEED_PODIUM_SONG_FILE_PATH = QUIZ_MUSIC.speedPodium;
 const SPEED_PODIUM_SONG_VOLUME = 0.5;
 
 const SpeedPodium = () => {
   const { bemClassName, bemClassNames } = useBem('speed-podium');
   const t = useTranslations('quiz.speed-podium');
-  const { clientSessions, serverSession } = useQuizServerContext();
+  const { clientSessions, serverSession, music } = useQuizServerContext();
   const { revealPositions } = serverSession ?? {};
 
   const slowest = useMemo(() => {
@@ -44,7 +42,7 @@ const SpeedPodium = () => {
 
   return (
     <QuizPage theme={QuizThemeEnum.Purple}>
-      <QuizScreenMusic songFilePath={SPEED_PODIUM_SONG_FILE_PATH} songVolume={SPEED_PODIUM_SONG_VOLUME} />
+      <QuizScreenMusic song={music?.speedPodium} songVolume={SPEED_PODIUM_SONG_VOLUME} />
       <Container flex centered>
         <div className={bemClassName('title')}>
           <TextBlock title={t('title')} />

@@ -5,7 +5,7 @@ import { getSession } from '@/lib/auth/session';
 import { JELLYFIN_ITEM_ID, listJellyfinItems } from '@/lib/media/jellyfin';
 import { jellyfinItemsSchema } from '@/types/editor';
 
-/** Searches the signed-in user's Jellyfin for videos (`?search=`), or looks up `?ids=a,b`. */
+/** Searches the signed-in user's Jellyfin for videos, or songs with `?kind=audio` (`?search=`), or looks up `?ids=a,b`. */
 export const GET = handle(async (request: NextRequest) => {
   const session = await getSession();
 
@@ -17,6 +17,9 @@ export const GET = handle(async (request: NextRequest) => {
     ?.split(',')
     .filter((id) => JELLYFIN_ITEM_ID.test(id))
     .slice(0, 30);
+  const kind = request.nextUrl.searchParams.get('kind') === 'audio' ? 'audio' : 'video';
 
-  return Response.json(jellyfinItemsSchema.parse({ items: await listJellyfinItems(session.user.id, { search, ids }) }));
+  return Response.json(
+    jellyfinItemsSchema.parse({ items: await listJellyfinItems(session.user.id, { search, ids, kind }) }),
+  );
 });

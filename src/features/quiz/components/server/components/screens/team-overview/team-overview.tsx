@@ -6,7 +6,6 @@ import QRCode from 'react-qr-code';
 import ScreenFrame from '@/features/quiz/components/server/components/screen-frame/screen-frame';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
 import QuizScreenMusic from '@/features/quiz/components/shared/quiz-screen-music/quiz-screen-music';
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { useBem } from '@/shared/hooks/useBem';
 
 import './team-overview.scss';
@@ -15,7 +14,6 @@ type TeamOverviewProps = {
   showScores?: boolean;
 };
 
-const TEAM_OVERVIEW_SONG_FILE_PATH = QUIZ_MUSIC.teamOverview;
 const TEAM_OVERVIEW_SONG_VOLUME = 0.3;
 /** From this many teams the ranking runs in two columns. */
 const TWO_COLUMNS_FROM = 9;
@@ -25,7 +23,7 @@ const TeamOverView = ({ showScores }: TeamOverviewProps) => {
   const { bemClassName, bemClassNames } = useBem('team-overview');
   const t = useTranslations('quiz.team-overview');
   const tScreen = useTranslations('quiz.screen');
-  const { clientSessions, serverSession, joinUrl } = useQuizServerContext();
+  const { clientSessions, serverSession, joinUrl, music } = useQuizServerContext();
   const { showTeams } = serverSession ?? {};
 
   const sortedSessions = useMemo(
@@ -37,9 +35,7 @@ const TeamOverView = ({ showScores }: TeamOverviewProps) => {
     <ScreenFrame
       label={serverSession?.quizTitle}
       aside={<span className="screen__pill">{tScreen('teams-joined', { count: sortedSessions.length })}</span>}>
-      {showTeams && (
-        <QuizScreenMusic songFilePath={TEAM_OVERVIEW_SONG_FILE_PATH} songVolume={TEAM_OVERVIEW_SONG_VOLUME} />
-      )}
+      {showTeams && <QuizScreenMusic song={music?.teamOverview} songVolume={TEAM_OVERVIEW_SONG_VOLUME} />}
       <div className={bemClassName()}>
         <h1 className={bemClassName('title')}>{t(showScores ? 'title-with-scores' : 'title')}</h1>
         {showScores ? (

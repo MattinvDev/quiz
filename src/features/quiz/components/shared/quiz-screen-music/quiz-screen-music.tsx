@@ -2,8 +2,13 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 
+import type { ScreenSong } from '@/types/music';
+
+import { createSongAudio } from './song-audio';
+
 type QuizScreenMusicProps = {
-  songFilePath?: string | null;
+  /** The song this screen plays (from the game's music); nothing plays without one. */
+  song?: ScreenSong | null;
   songVolume?: number;
   songFadeInSeconds?: number;
   songFadeOutSeconds?: number;
@@ -12,7 +17,7 @@ type QuizScreenMusicProps = {
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 const QuizScreenMusic = ({
-  songFilePath,
+  song: screenSong,
   songVolume = 0.18,
   songFadeInSeconds = 0.8,
   songFadeOutSeconds = 0.4,
@@ -68,18 +73,18 @@ const QuizScreenMusic = ({
     [clearSongFadeInterval],
   );
 
+  const songUrl = screenSong?.url;
+  const songStartSeconds = screenSong?.startSeconds ?? 0;
+
   useEffect(() => {
-    if (!songFilePath) {
+    if (!songUrl) {
       disposeSong();
       return;
     }
 
     disposeSong();
 
-    const song = new Audio(songFilePath);
-    song.preload = 'auto';
-    song.loop = true;
-    song.volume = 0;
+    const song = createSongAudio(songUrl, songStartSeconds);
     songRef.current = song;
 
     const play = () => {
@@ -96,7 +101,7 @@ const QuizScreenMusic = ({
         disposeSong();
       });
     };
-  }, [disposeSong, fadeSongTo, songFadeInSeconds, songFadeOutSeconds, songFilePath, songVolume]);
+  }, [disposeSong, fadeSongTo, songFadeInSeconds, songFadeOutSeconds, songStartSeconds, songUrl, songVolume]);
 
   return null;
 };

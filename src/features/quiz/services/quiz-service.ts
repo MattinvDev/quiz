@@ -1,5 +1,6 @@
 import { isNotFoundError } from '@/lib/api/api-error';
 import { apiRequest } from '@/lib/api/client';
+import { gameMusicSchema } from '@/types/music';
 import {
   AnswerPost,
   AnswersGet,
@@ -26,6 +27,9 @@ export const updateServerSession = ({ id, ...payload }: UpdateSessionPayload) =>
 
 /** Questions of the game; `correctAnswerIndex` is `-1` unless the signed-in user owns the quiz. */
 export const getQuestions = (gameId: string) => apiRequest(`/api/games/${gameId}/questions`, questionListSchema);
+
+/** Songs the big screen plays per screen; owner only. */
+export const getGameMusic = (gameId: string) => apiRequest(`/api/games/${gameId}/music`, gameMusicSchema);
 
 /** All teams of a game with their scores; `[]` while nobody joined yet. */
 export const getClientSessions = (gameId: string) => apiRequest(`/api/games/${gameId}/teams`, clientSessionListSchema);

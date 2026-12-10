@@ -71,12 +71,21 @@ type JellyfinApiItem = {
   IndexNumber?: number;
   RunTimeTicks?: number;
   ImageTags?: { Primary?: string };
+  Album?: string;
+  AlbumArtist?: string;
+  Artists?: string[];
 };
 
 const TICKS_PER_SECOND = 10_000_000;
-const PLAYABLE_TYPES = 'Movie,Episode,Video,MusicVideo';
+const PLAYABLE_TYPES = { video: 'Movie,Episode,Video,MusicVideo', audio: 'Audio' } as const;
+
+export type JellyfinItemKind = keyof typeof PLAYABLE_TYPES;
+
+const itemArtist = (item: JellyfinApiItem) => item.AlbumArtist || item.Artists?.[0] || null;
 
 const itemDetail = (item: JellyfinApiItem) => {
+  if (item.Type === 'Audio') return [itemArtist(item), item.Album].filter(Boolean).join(' · ') || null;
+
   if (item.Type === 'Episode') {
     const episode =
       item.ParentIndexNumber !== undefined && item.IndexNumber !== undefined
@@ -90,14 +99,18 @@ const itemDetail = (item: JellyfinApiItem) => {
 };
 
 /**
- * Videos on the user's Jellyfin for the clip picker: matching `search`, the given `ids`, or else the newest ones.
- * Only ids, names and durations come back; images go through `/api/integrations/jellyfin/items/<id>/image`.
+ * Videos (clip picker) or songs (music library) on the user's Jellyfin: matching `search`, the given `ids`, or else
+ * the newest ones. Only ids, names and durations come back; images go through
+ * `/api/integrations/jellyfin/items/<id>/image`.
  */
-export const listJellyfinItems = async (userId: string, { search, ids }: { search?: string; ids?: string[] }) => {
+export const listJellyfinItems = async (
+  userId: string,
+  { search, ids, kind = 'video' }: { search?: string; ids?: string[]; kind?: JellyfinItemKind },
+) => {
   const { serverUrl, apiKey } = await requireJellyfinCredentials(userId);
   const query = new URLSearchParams({
     Recursive: 'true',
-    IncludeItemTypes: PLAYABLE_TYPES,
+    IncludeItemTypes: PLAYABLE_TYPES[kind],
     Fields: 'ProductionYear',
     Limit: '30',
   });
@@ -128,6 +141,7 @@ export const listJellyfinItems = async (userId: string, { search, ids }: { searc
     name: item.Name ?? item.Id,
     type: item.Type ?? 'Video',
     detail: itemDetail(item),
+    artist: item.Type === 'Audio' ? itemArtist(item) : null,
     durationSeconds: item.RunTimeTicks ? Math.round(item.RunTimeTicks / TICKS_PER_SECOND) : null,
     hasImage: !!item.ImageTags?.Primary,
   }));

@@ -6,7 +6,6 @@ import { QuizThemeEnum } from '@/enums/quiz-theme';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import QuizScreenMusic from '@/features/quiz/components/shared/quiz-screen-music/quiz-screen-music';
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { getSpeedCorrections } from '@/features/quiz/utils/speed-corrections';
 import { useBem } from '@/shared/hooks/useBem';
 import Container from '@components/main/page/components/container';
@@ -14,13 +13,12 @@ import TextBlock from '@components/text-block/text-block';
 
 import './corrections.scss';
 
-const CORRECTIONS_SONG_FILE_PATH = QUIZ_MUSIC.corrections;
 const CORRECTIONS_SONG_VOLUME = 0.5;
 
 const Corrections = () => {
   const { bemClassName, bemClassNames } = useBem('corrections');
   const t = useTranslations('quiz.corrections');
-  const { clientSessions } = useQuizServerContext();
+  const { clientSessions, music } = useQuizServerContext();
 
   const corrections = useMemo(() => getSpeedCorrections(clientSessions), [clientSessions]);
 
@@ -30,7 +28,7 @@ const Corrections = () => {
 
   return (
     <QuizPage theme={QuizThemeEnum.Purple}>
-      <QuizScreenMusic songFilePath={CORRECTIONS_SONG_FILE_PATH} songVolume={CORRECTIONS_SONG_VOLUME} />
+      <QuizScreenMusic song={music?.corrections} songVolume={CORRECTIONS_SONG_VOLUME} />
       <Container flex centered>
         <div className={bemClassName('header')}>
           <motion.div

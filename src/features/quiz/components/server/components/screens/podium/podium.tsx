@@ -6,14 +6,12 @@ import { QuizThemeEnum } from '@/enums/quiz-theme';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import QuizScreenMusic from '@/features/quiz/components/shared/quiz-screen-music/quiz-screen-music';
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { useBem } from '@/shared/hooks/useBem';
 import Container from '@components/main/page/components/container';
 import TextBlock from '@components/text-block/text-block';
 
 import './podium.scss';
 
-const PODIUM_SONG_FILE_PATH = QUIZ_MUSIC.podium;
 const PODIUM_SONG_VOLUME = 0.5;
 
 const confettiPieces = [
@@ -29,7 +27,7 @@ const confettiPieces = [
 const Podium = () => {
   const { bemClassName, bemClassNames } = useBem('podium');
   const t = useTranslations('quiz.team-overview');
-  const { clientSessions, serverSession } = useQuizServerContext();
+  const { clientSessions, serverSession, music } = useQuizServerContext();
   const { revealPositions } = serverSession ?? {};
 
   const sortedSessions = useMemo(
@@ -45,7 +43,7 @@ const Podium = () => {
 
   return (
     <QuizPage theme={QuizThemeEnum.Purple} className={'podium--animating'}>
-      <QuizScreenMusic songFilePath={PODIUM_SONG_FILE_PATH} songVolume={PODIUM_SONG_VOLUME} />
+      <QuizScreenMusic song={music?.podium} songVolume={PODIUM_SONG_VOLUME} />
       <Container flex centered>
         <div className={bemClassName('title')}>
           <TextBlock title={t('final-results')} />

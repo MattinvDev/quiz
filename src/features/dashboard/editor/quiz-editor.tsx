@@ -29,12 +29,13 @@ import { ErrorNotice, Notice } from '../ui/notice';
 import PageHeader from '../ui/page-header';
 import QuestionForm from './question-form';
 import QuestionList from './question-list';
+import QuizMusicTab from './quiz-music';
 import QuizSettings, { type QuizSettingsPatch } from './quiz-settings';
 import { editorQueryKey, SaveState, useQuestionAutosave } from './use-question-autosave';
 
 import './quiz-editor.scss';
 
-type Tab = 'questions' | 'settings' | 'games';
+type Tab = 'questions' | 'music' | 'settings' | 'games';
 
 type QuizEditorProps = { initialQuiz: EditorQuiz; games: GameSummary[] };
 
@@ -74,7 +75,7 @@ const SaveIndicator = ({ state, onRetry }: { state: SaveState; onRetry: () => vo
   );
 };
 
-/** The dashboard's quiz editor: questions (autosaved), quiz settings, and the quiz's games. */
+/** The dashboard's quiz editor: questions (autosaved), music per screen, quiz settings, and the quiz's games. */
 const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
   const { bemClassName, bemClassNames } = useBem('quiz-editor');
   const t = useTranslations('admin.editor');
@@ -204,6 +205,7 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
 
   const tabs: { value: Tab; label: string; count?: number }[] = [
     { value: 'questions', label: t('tab-questions'), count: quiz.questions.length },
+    { value: 'music', label: t('tab-music') },
     { value: 'settings', label: t('tab-settings') },
     { value: 'games', label: t('tab-games'), count: games.length },
   ];
@@ -330,6 +332,8 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
             )}
           </>
         )}
+
+        {tab === 'music' && <QuizMusicTab quizId={quiz.id} />}
 
         {tab === 'settings' && <QuizSettings quiz={quiz} gameCount={games.length} onSave={saveSettings} />}
 

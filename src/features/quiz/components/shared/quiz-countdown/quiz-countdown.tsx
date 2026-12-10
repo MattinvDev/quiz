@@ -5,15 +5,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
-import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import useCountdownSound from '@/features/quiz/hooks/use-countdown-sound';
 import { useBem } from '@/shared/hooks/useBem';
+import type { ScreenSong } from '@/types/music';
 
 import './quiz-countdown.scss';
 
 const RING_RADIUS = 44;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-const DEFAULT_SONG_FILE_PATHS = QUIZ_MUSIC.questionTracks;
 
 type QuizCountdownProps = {
   endTime: string | null | undefined;
@@ -21,10 +20,10 @@ type QuizCountdownProps = {
   totalSeconds?: number;
   /** Called once when the countdown reaches zero. */
   onComplete?: () => void;
-  /** Enable a subtle random timer song while the clock is running. */
+  /** Play `song` while the clock is running. */
   withSong?: boolean;
-  /** Public file paths to possible timer songs (e.g. /assets/audio/quiz-timer/song.mp3). */
-  songFilePaths?: string[];
+  /** The question's song (picked per game by the server); silence without one. */
+  song?: ScreenSong | null;
   /** Target volume the song fades to while timer runs (0..1). */
   songVolume?: number;
   /** Fixed fade-in duration for song start; when omitted, duration scales with question length. */
@@ -56,7 +55,7 @@ const QuizCountdown = ({
   totalSeconds,
   onComplete,
   withSong = false,
-  songFilePaths = DEFAULT_SONG_FILE_PATHS,
+  song,
   songVolume = 0.6,
   songFadeInSeconds,
   songFadeOutSeconds,
@@ -96,7 +95,7 @@ const QuizCountdown = ({
     seconds,
     totalSeconds,
     withSong,
-    songFilePaths,
+    song,
     songVolume,
     songFadeInSeconds,
     songFadeOutSeconds,

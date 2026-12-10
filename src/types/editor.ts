@@ -113,8 +113,10 @@ export const jellyfinItemSchema = z.object({
   id: z.string(),
   name: z.string(),
   type: z.string(),
-  /** Series and season for an episode, the year for a film. */
+  /** Series and season for an episode, the year for a film, artist and album for a song. */
   detail: z.string().nullable(),
+  /** Songs only. */
+  artist: z.string().nullable(),
   durationSeconds: z.number().nullable(),
   hasImage: z.boolean(),
 });

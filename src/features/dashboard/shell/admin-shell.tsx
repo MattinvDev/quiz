@@ -1,6 +1,6 @@
 'use client';
 
-import { Gamepad2, LayoutDashboard, ListChecks, LogOut, Menu, Video, X, Zap } from 'lucide-react';
+import { Gamepad2, LayoutDashboard, ListChecks, LogOut, Menu, Music, Video, X, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -18,6 +18,7 @@ const NAV = [
   { href: '/dashboard', key: 'overview', icon: LayoutDashboard, exact: true },
   { href: '/dashboard/quizzes', key: 'quizzes', icon: ListChecks },
   { href: '/dashboard/games', key: 'games', icon: Gamepad2 },
+  { href: '/dashboard/music', key: 'music', icon: Music },
 ] as const;
 
 const SETTINGS_NAV = [{ href: '/dashboard/settings', key: 'video-sources', icon: Video }] as const;
