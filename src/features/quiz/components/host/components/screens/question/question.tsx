@@ -1,39 +1,34 @@
 import { parseISO } from 'date-fns';
+import { ArrowRight, Check, Clapperboard, Eye, FastForward, Play, Timer, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { QuestionEnum } from '@/enums/quiz-question';
-import { QuizThemeEnum } from '@/enums/quiz-theme';
-import SimpleAnswers from '@/features/quiz/components/host/components/screens/question/simple-answers/simple-answers';
+import HostShell from '@/features/quiz/components/host/components/host-shell/host-shell';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
-import QuestionHeader from '@/features/quiz/components/shared/question-header/question-header';
 import QuizCountdown from '@/features/quiz/components/shared/quiz-countdown/quiz-countdown';
-import { useQuizQuestionAnswers } from '@/features/quiz/hooks/use-answer';
 import { useBem } from '@/shared/hooks/useBem';
-import Button from '@components/button/Button';
-import Variant from '@components/button/enums';
-import Container from '@components/main/page/components/container';
 
 import useQuestionActions from './use-question-actions';
 
 import './question.scss';
 
-const ANSWERS_POLL_INTERVAL_MS = 2000;
-
 type QuestionProps = {
   questionId: number;
 };
 
+type Step = 'video' | 'timer' | 'reveal' | 'ranking';
+
 const Question = ({ questionId }: QuestionProps) => {
   const t = useTranslations('quiz.question.host');
-  const { bemClassName } = useBem('question');
-  const { questions, serverSession, clientSessions, isFinalQuestion } = useQuizHostContext();
+  const tPanel = useTranslations('quiz.host-panel');
+  const { bemClassName, bemClassNames } = useBem('host-question');
+  const { questions, serverSession, clientSessions, isFinalQuestion, currentAnswers } = useQuizHostContext();
   const { id, currentQuestionEndTime, showAnswers, videoPlaying, videoFinished } = serverSession ?? {};
   const question = questions?.find(({ id }) => id === questionId);
   const { text, answers, duration, correctAnswerIndex, type } = question ?? {};
-  const nextQuestionIndex = questions?.findIndex(({ id: qId }) => qId === questionId) ?? -1;
-  const nextQuestion = questions?.[nextQuestionIndex + 1];
+  const questionIndex = questions?.findIndex(({ id: qId }) => qId === questionId) ?? -1;
+  const nextQuestion = questions?.[questionIndex + 1];
 
   const {
     handleForceVideoAnswerFinished,
@@ -75,30 +70,17 @@ const Question = ({ questionId }: QuestionProps) => {
   })();
 
   const hasCompleted = countdownCompleted || hasTimePassed;
-
   const isTimerRunning = !!currentQuestionEndTime && !hasCompleted;
   const isVideoQuestion = type === QuestionEnum.Video;
-  const isAbcdQuestion = type === QuestionEnum.Abcd;
-  const shouldShowCountdown = isTimerRunning;
-  const shouldShowCompletedActions = hasCompleted;
-  const shouldShowVideoPreviewButton = isVideoQuestion && !videoPlaying && !videoFinished;
-  const shouldShowSkipVideoButton = isVideoQuestion && !!videoPlaying && !videoFinished;
-  const shouldShowStartTimerButton = (isVideoQuestion && videoFinished) || isAbcdQuestion;
-  const shouldShowPlayAnswerButton = isVideoQuestion && currentQuestionEndTime != undefined;
+  const canPlayVideo = isVideoQuestion && !videoPlaying && !videoFinished;
+  const isVideoRunning = isVideoQuestion && !!videoPlaying && !videoFinished;
+  const canStartTimer = (isVideoQuestion && videoFinished) || type === QuestionEnum.Abcd;
+  const hasAnswerVideo = isVideoQuestion && currentQuestionEndTime != undefined;
 
-  const answersPayload = useMemo(() => ({ serverSessionId: id ?? '', questionId }), [id, questionId]);
-
-  // Only poll for answers while the timer is actually running, so we can end it early once
-  // every team has answered instead of making everyone wait out the full duration.
-  const { data: currentQuestionAnswers } = useQuizQuestionAnswers(
-    answersPayload,
-    isTimerRunning && !!id,
-    isTimerRunning ? ANSWERS_POLL_INTERVAL_MS : false,
-  );
-
-  const totalTeamCount = clientSessions?.length ?? 0;
-  const hasEveryoneAnswered =
-    isTimerRunning && totalTeamCount > 0 && (currentQuestionAnswers?.length ?? 0) >= totalTeamCount;
+  // End the timer early once every team has answered, instead of making everyone wait out the full duration.
+  const teamCount = clientSessions?.length ?? 0;
+  const answeredCount = new Set(currentAnswers?.map(({ clientId }) => clientId)).size;
+  const hasEveryoneAnswered = isTimerRunning && teamCount > 0 && answeredCount >= teamCount;
 
   useEffect(() => {
     if (!hasEveryoneAnswered || hasAutoEnded) return;
@@ -107,128 +89,185 @@ const Question = ({ questionId }: QuestionProps) => {
     handleEndTimerNow();
   }, [hasEveryoneAnswered, hasAutoEnded, handleEndTimerNow]);
 
-  const renderNextQuestionButton = () => (
-    <Button type="button" variant={Variant.Glass} onClick={handleNextQuestion} disabled={isPending || !nextQuestion}>
-      {t('next-question')}
-    </Button>
+  const votesByIndex = useMemo(
+    () =>
+      (currentAnswers ?? []).reduce<Record<number, number>>((totals, { answerIndex }) => {
+        totals[answerIndex] = (totals[answerIndex] ?? 0) + 1;
+
+        return totals;
+      }, {}),
+    [currentAnswers],
   );
 
-  const renderRankingButton = () => (
-    <Button type="button" variant={Variant.Glass} onClick={handleShowRankings} disabled={isPending}>
-      {isFinalQuestion ? t('show-podium') : t('show-rankings')}
-    </Button>
-  );
+  const steps: Step[] = isVideoQuestion ? ['video', 'timer', 'reveal', 'ranking'] : ['timer', 'reveal', 'ranking'];
+  const currentStep: Step = showAnswers
+    ? 'ranking'
+    : hasCompleted
+      ? 'reveal'
+      : currentQuestionEndTime || !isVideoQuestion || videoFinished
+        ? 'timer'
+        : 'video';
+  const currentStepIndex = steps.indexOf(currentStep);
 
-  const renderShowAnswersButton = () => (
-    <Button
-      type="button"
-      variant={Variant.Glass}
-      onClick={handleShowAnswers}
-      disabled={isPending || showAnswers === true}>
-      {t('show-answers')}
-    </Button>
-  );
-
-  const renderPlayAnswerButton = () => (
-    <Button
-      type="button"
-      variant={Variant.Glass}
-      onClick={handlePlayVideo}
-      disabled={isPending || showAnswers === true}>
-      {t('play-answer')}
-    </Button>
-  );
-
-  const renderPlayVideoButton = () => (
-    <Button type="button" variant={Variant.Glass} onClick={handlePlayVideo} disabled={isPending || isTimerRunning}>
-      {t('play-video')}
-    </Button>
-  );
-
-  const renderSkipVideoButton = () => {
-    if (!isConfirmingSkip) {
-      return (
-        <Button type="button" variant={Variant.Glass} onClick={() => setIsConfirmingSkip(true)} disabled={isPending}>
+  const skipVideo = isVideoRunning && (
+    <div className="host__row">
+      {isConfirmingSkip ? (
+        <>
+          <button
+            type="button"
+            className="host__danger"
+            disabled={isPending}
+            onClick={() => {
+              setIsConfirmingSkip(false);
+              (hasCompleted ? handleForceVideoAnswerFinished : handleForceVideoFinished)();
+            }}>
+            {t('skip-video-confirm')}
+          </button>
+          <button type="button" className="host__secondary" onClick={() => setIsConfirmingSkip(false)}>
+            {t('skip-video-cancel')}
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="host__secondary"
+          onClick={() => setIsConfirmingSkip(true)}
+          disabled={isPending}>
+          <FastForward aria-hidden="true" />
           {t('skip-video')}
-        </Button>
+        </button>
+      )}
+    </div>
+  );
+
+  const renderActions = () => {
+    if (showAnswers) {
+      return isFinalQuestion || !nextQuestion ? (
+        <button type="button" className="host__go" onClick={handleShowRankings} disabled={isPending}>
+          <Trophy aria-hidden="true" />
+          {t('show-podium')}
+        </button>
+      ) : (
+        <>
+          <button type="button" className="host__go" onClick={handleNextQuestion} disabled={isPending}>
+            {t('next-question')}
+            <ArrowRight aria-hidden="true" />
+          </button>
+          <button type="button" className="host__secondary" onClick={handleShowRankings} disabled={isPending}>
+            {t('show-rankings')}
+          </button>
+        </>
       );
     }
 
-    return (
-      <>
-        <Button
-          type="button"
-          variant={Variant.Glass}
-          onClick={() => {
-            setIsConfirmingSkip(false);
-            (hasCompleted ? handleForceVideoAnswerFinished : handleForceVideoFinished)();
-          }}
-          disabled={isPending}>
-          {t('skip-video-confirm')}
-        </Button>
-        <Button type="button" variant={Variant.Glass} onClick={() => setIsConfirmingSkip(false)}>
-          {t('skip-video-cancel')}
-        </Button>
-      </>
-    );
-  };
+    if (isTimerRunning) {
+      return (
+        <div className={bemClassName('running')}>
+          <QuizCountdown
+            endTime={currentQuestionEndTime}
+            totalSeconds={duration}
+            onComplete={() => setCountdownCompleted(true)}
+            size="compact"
+          />
+          <button type="button" className="host__secondary" onClick={handleEndTimerNow} disabled={isPending}>
+            {tPanel('end-timer')}
+          </button>
+        </div>
+      );
+    }
 
-  const renderStartTimerButton = () => (
-    <Button type="button" variant={Variant.Glass} onClick={handleStartTimer} disabled={isPending || isTimerRunning}>
-      {t('start-timer')}
-    </Button>
-  );
-
-  const renderCompletedActions = () => {
-    if (showAnswers) {
+    if (hasCompleted) {
       return (
         <>
-          {renderNextQuestionButton()}
-          {renderRankingButton()}
+          {hasAnswerVideo ? (
+            !videoPlaying && (
+              <button type="button" className="host__go" onClick={handlePlayVideo} disabled={isPending}>
+                <Clapperboard aria-hidden="true" />
+                {t('play-answer')}
+              </button>
+            )
+          ) : (
+            <button type="button" className="host__go" onClick={handleShowAnswers} disabled={isPending}>
+              <Eye aria-hidden="true" />
+              {t('show-answers')}
+            </button>
+          )}
+          {isVideoRunning && <p className="host__muted">{tPanel('video-playing')}</p>}
+          {skipVideo}
         </>
       );
     }
 
     return (
       <>
-        {shouldShowPlayAnswerButton ? !videoPlaying && renderPlayAnswerButton() : renderShowAnswersButton()}
-        {shouldShowSkipVideoButton && renderSkipVideoButton()}
+        {canPlayVideo && (
+          <button type="button" className="host__go" onClick={handlePlayVideo} disabled={isPending}>
+            <Play aria-hidden="true" />
+            {t('play-video')}
+          </button>
+        )}
+        {isVideoRunning && <p className="host__muted">{tPanel('video-playing')}</p>}
+        {skipVideo}
+        {canStartTimer && (
+          <button type="button" className="host__go" onClick={handleStartTimer} disabled={isPending}>
+            <Timer aria-hidden="true" />
+            {tPanel('start-timer', { count: duration ?? 0 })}
+          </button>
+        )}
       </>
     );
   };
 
-  const renderPendingActions = () => (
-    <>
-      {shouldShowVideoPreviewButton && renderPlayVideoButton()}
-      {shouldShowSkipVideoButton && renderSkipVideoButton()}
-      {shouldShowStartTimerButton && renderStartTimerButton()}
-    </>
-  );
+  if (!question) return null;
 
   return (
-    <QuizPage theme={QuizThemeEnum.Yellow}>
-      <Container>
-        <div className={bemClassName()}>
-          <QuestionHeader indicationNr={questionId} text={text} />
-          <SimpleAnswers answers={answers} correctAnswerIndex={correctAnswerIndex} readOnly />
-          <div className={bemClassName('host-actions')}>
-            {shouldShowCountdown ? (
-              <div className={bemClassName('question-information-block')}>
-                <QuizCountdown
-                  endTime={currentQuestionEndTime}
-                  totalSeconds={duration}
-                  onComplete={() => setCountdownCompleted(true)}
-                />
-              </div>
-            ) : (
-              <div className={bemClassName('question-information-block')}>
-                {shouldShowCompletedActions ? renderCompletedActions() : renderPendingActions()}
-              </div>
+    <HostShell
+      eyebrow={tPanel('question-meta', {
+        number: questionId,
+        total: questions?.length ?? 0,
+        type: tPanel(isVideoQuestion ? 'type-video' : 'type-abcd'),
+        seconds: duration ?? 0,
+      })}
+      title={text}
+      actions={renderActions()}>
+      <ol className={bemClassName('steps')} aria-label={tPanel('steps')}>
+        {steps.map((step, index) => (
+          <li
+            key={step}
+            className={bemClassNames(
+              bemClassName('step'),
+              bemClassName('step', 'done', index < currentStepIndex),
+              bemClassName('step', 'current', index === currentStepIndex),
             )}
-          </div>
-        </div>
-      </Container>
-    </QuizPage>
+            aria-current={index === currentStepIndex ? 'step' : undefined}>
+            {tPanel(`step-${step}`)}
+          </li>
+        ))}
+      </ol>
+      <ol className={bemClassName('answers')}>
+        {answers?.map((answer, index) => {
+          const isCorrect = index === correctAnswerIndex;
+
+          return (
+            <li
+              key={index}
+              className={bemClassNames(
+                bemClassName('answer'),
+                bemClassName('answer', 'correct', isCorrect),
+                bemClassName('answer', 'other', !!showAnswers && !isCorrect),
+              )}>
+              <span className={bemClassName('letter')}>
+                {isCorrect ? <Check aria-hidden="true" /> : String.fromCharCode(65 + index)}
+              </span>
+              <span className={bemClassName('text')}>{answer}</span>
+              <span className={bemClassName('meta')}>
+                {showAnswers ? tPanel('votes', { count: votesByIndex[index] ?? 0 }) : isCorrect && tPanel('correct')}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </HostShell>
   );
 };
 

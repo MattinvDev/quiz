@@ -3,6 +3,7 @@
 import React from 'react';
 
 import Corrections from '@/features/quiz/components/host/components/screens/corrections/corrections';
+import GameOver from '@/features/quiz/components/host/components/screens/game-over/game-over';
 import Question from '@/features/quiz/components/host/components/screens/question/question';
 import Rankings from '@/features/quiz/components/host/components/screens/rankings/rankings';
 import SpeedPodium from '@/features/quiz/components/host/components/screens/speed-podium/speed-podium';
@@ -21,6 +22,10 @@ const ScreenProvider = () => {
         : revealedTeamCount === 1
           ? Boolean(revealPositions?.first)
           : false;
+
+  if (serverSession?.active === false) {
+    return <GameOver />;
+  }
 
   if (showRankings) {
     return <Rankings />;

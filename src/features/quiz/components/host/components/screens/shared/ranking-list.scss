@@ -1,0 +1,48 @@
+.host-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  &__rank {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &__row--top &__rank {
+    color: #121430;
+    background: linear-gradient(135deg, #c3c6ff, #9da2ff);
+  }
+
+  &__name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__score {
+    font-weight: 700;
+  }
+}

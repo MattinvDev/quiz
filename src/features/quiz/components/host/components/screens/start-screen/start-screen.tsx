@@ -1,55 +1,84 @@
 'use client';
 
+import { Eye, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 
-import { QuizThemeEnum } from '@/enums/quiz-theme';
+import { QuestionEnum } from '@/enums/quiz-question';
+import HostShell from '@/features/quiz/components/host/components/host-shell/host-shell';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
-import Teams from '@/features/quiz/components/shared/teams/teams';
 import { useQuizServerUpdateSession } from '@/features/quiz/hooks/use-server';
-import Button from '@components/button/Button';
-import Variant from '@components/button/enums';
-import Container from '@components/main/page/components/container';
-import TextBlock from '@components/text-block/text-block';
+import { languageLabel } from '@/i18n/config';
 
+import './start-screen.scss';
+
+/** Before the first question: who has joined, and starting the game. */
 const StartScreen = () => {
   const { clientSessions, questions, serverSession } = useQuizHostContext();
   const { showTeams } = serverSession ?? {};
-  const { mutate } = useQuizServerUpdateSession();
-  const t = useTranslations('quiz.teams');
-  const tQuiz = useTranslations('quiz');
-  const tDashboard = useTranslations('dashboard');
-
+  const { mutate, isPending } = useQuizServerUpdateSession();
+  const t = useTranslations('quiz.host-panel');
+  const tTeams = useTranslations('quiz.teams');
+  const teams = clientSessions ?? [];
   const firstQuestion = questions?.[0]?.id;
+  const videoCount = questions?.filter(({ type }) => type === QuestionEnum.Video).length ?? 0;
 
-  const handleClick = () => {
-    if (!serverSession) return;
+  const startGame = () => {
+    if (!serverSession || !firstQuestion) return;
 
-    if (showTeams) {
-      if (!firstQuestion) return;
-
-      mutate({ id: serverSession.id, currentQuestion: firstQuestion, showTeams: false });
-    } else {
-      mutate({ id: serverSession.id, showTeams: true });
-    }
+    mutate({ id: serverSession.id, currentQuestion: firstQuestion, showTeams: false });
   };
 
   return (
-    <QuizPage theme={QuizThemeEnum.Yellow}>
-      <Container flex centered>
-        <TextBlock
-          title={serverSession?.quizTitle}
-          subtitle={`${tQuiz('host')} · ${tDashboard('join-code')}: ${serverSession?.joinCode ?? ''}`}
-          description={clientSessions ? undefined : t('no-teams')}
-          centered
-        />
-        <Teams title={t('title')} teams={clientSessions} />
-        <Button variant={Variant.Glass} onClick={handleClick} disabled={showTeams ? !firstQuestion : false}>
-          {showTeams ? t('start-game') : t('show-teams')}
-        </Button>
-      </Container>
-    </QuizPage>
+    <HostShell
+      eyebrow={t('lobby')}
+      title={t('lobby-title', { count: teams.length })}
+      actions={
+        showTeams ? (
+          <button type="button" className="host__go" onClick={startGame} disabled={isPending || !firstQuestion}>
+            <Play aria-hidden="true" />
+            {tTeams('start-game')}
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="host__go"
+              onClick={() => serverSession && mutate({ id: serverSession.id, showTeams: true })}
+              disabled={isPending || !serverSession}>
+              <Eye aria-hidden="true" />
+              {t('show-teams-on-screen')}
+            </button>
+            <button
+              type="button"
+              className="host__secondary"
+              onClick={startGame}
+              disabled={isPending || !firstQuestion}>
+              {t('skip-to-first')}
+            </button>
+          </>
+        )
+      }>
+      {teams.length > 0 ? (
+        <ul className="host-lobby__teams">
+          {teams.map(({ id, name }) => (
+            <li key={id} className="host__chip">
+              <span className="host__dot" aria-hidden="true" />
+              {name}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="host__muted">{t('no-teams', { code: serverSession?.joinCode ?? '' })}</p>
+      )}
+      <p className="host__panel host-lobby__ready">
+        {t('ready', {
+          questions: questions?.length ?? 0,
+          videos: videoCount,
+          languages: (serverSession?.languages ?? []).map(languageLabel).join(', '),
+        })}
+      </p>
+    </HostShell>
   );
 };
 

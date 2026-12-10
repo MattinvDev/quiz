@@ -1,0 +1,19 @@
+.host-speed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+
+  &__card {
+    strong {
+      font-size: 1.15rem;
+    }
+
+    &--shown {
+      border-color: rgba(95, 224, 171, 0.45);
+    }
+  }
+
+  &__emoji {
+    font-size: 1.8rem;
+  }
+}

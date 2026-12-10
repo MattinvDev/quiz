@@ -1,2 +1,16 @@
-// Host corrections screen styles
-// (layout handled by shared Container and TextBlock components)
+.host-corrections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+
+  .host__panel {
+    display: block;
+  }
+}
+
+.host-corrections__winner {
+  display: block;
+  border-color: rgba(255, 191, 94, 0.5);
+  font-size: 1.1rem;
+  background: rgba(255, 191, 94, 0.1);
+}

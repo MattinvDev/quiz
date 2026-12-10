@@ -91,9 +91,11 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
 - Back-office styling: only the `--a-*` tokens and classes of `features/dashboard/ui/ui.scss` (light and dark follow
   the system). Never the quiz's glass styles there; the game screens keep their own look.
 - Game screens: the player pages use `PlayerLayout` (`features/join`), the big screen uses `ScreenFrame`
-  (`server/components/screen-frame`), both on the night-blue background with glass cards. Big-screen sizes are
-  multiples of `--u` (1% of a 16:9 stage), so a beamer and a 4K TV look alike. Its question layout (`stage` or
-  `split`) is `quizzes.theme.screenLayout`, sent in the server session; long texts step down in size and
+  (`server/components/screen-frame`), both on the night-blue background with glass cards. The host uses `HostShell`
+  (`host/components/host-shell`): a dark control room on a PC that folds into a phone remote below 1024px, with one
+  bright `host__go` button per step. Host and big screen always poll, so several devices stay in step. Big-screen
+  sizes are multiples of `--u` (1% of a 16:9 stage), so a beamer and a 4K TV look alike. Its question layout
+  (`stage` or `split`) is `quizzes.theme.screenLayout`, sent in the server session; long texts step down in size and
   `useFitText` scales the rest, so text is never cut off.
 - The editor autosaves: edits go into the React Query cache and `useQuestionAutosave` PUTs the whole question after a
   short pause, one request at a time per question. The editor query never refetches on its own, so it can't

@@ -1,23 +1,22 @@
 'use client';
 
+import { ArrowRight, Flag, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 
-import { QuizThemeEnum } from '@/enums/quiz-theme';
+import HostShell from '@/features/quiz/components/host/components/host-shell/host-shell';
+import RankingList from '@/features/quiz/components/host/components/screens/shared/ranking-list';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
-import Teams from '@/features/quiz/components/shared/teams/teams';
 import { useQuizServerUpdateSession } from '@/features/quiz/hooks/use-server';
-import Button from '@components/button/Button';
-import Variant from '@components/button/enums';
-import Container from '@components/main/page/components/container';
 
+/** The ranking between questions; after the last question, the podium reveal (3rd, 2nd, 1st). */
 const Rankings = () => {
   const { clientSessions, questions, serverSession, isFinalQuestion } = useQuizHostContext();
   const { currentQuestion } = serverSession ?? {};
   const { mutate, isPending } = useQuizServerUpdateSession();
   const t = useTranslations('quiz.teams');
   const tPodium = useTranslations('quiz.podium');
+  const tPanel = useTranslations('quiz.host-panel');
 
   const currentQuestionIndex = questions?.findIndex(({ id: qId }) => qId === currentQuestion) ?? -1;
   const nextQuestion = questions?.[currentQuestionIndex + 1];
@@ -78,22 +77,24 @@ const Rankings = () => {
     });
   };
 
+  const Icon = isFinalQuestion ? (allBasicRevealed ? Flag : Trophy) : ArrowRight;
+
   return (
-    <QuizPage theme={QuizThemeEnum.Red}>
-      <Container flex centered>
-        <Teams
-          title={isFinalQuestion ? tPodium('title') : t('title-with-scores')}
-          teams={clientSessions}
-          showRankings
-        />
-        <Button
-          variant={Variant.Glass}
+    <HostShell
+      eyebrow={isFinalQuestion ? tPanel('view-podium') : tPanel('view-ranking')}
+      title={isFinalQuestion ? tPodium('title') : t('title-with-scores')}
+      actions={
+        <button
+          type="button"
+          className="host__go"
           onClick={handleClick}
-          disabled={isPending || (!serverSession ? true : isFinalQuestion ? false : !nextQuestion)}>
-          {isFinalQuestion ? continueLabel : t('continue')}
-        </Button>
-      </Container>
-    </QuizPage>
+          disabled={isPending || !serverSession || (!isFinalQuestion && !nextQuestion)}>
+          {isFinalQuestion ? continueLabel : tPanel('next-question-number', { number: nextQuestion?.id ?? 0 })}
+          <Icon aria-hidden="true" />
+        </button>
+      }>
+      <RankingList teams={clientSessions ?? []} />
+    </HostShell>
   );
 };
 

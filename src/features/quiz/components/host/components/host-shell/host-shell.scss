@@ -1,0 +1,499 @@
+// The host's control room: a dark back-office with the game's accents (lavender glow, glass, green ticks).
+// Three columns on a PC; below 1024px one column with the action bar pinned to the bottom and the side panels in
+// bottom sheets.
+$wide: 1024px;
+
+.host {
+  --h-bg: #121430;
+  --h-panel: rgba(255, 255, 255, 0.04);
+  --h-border: rgba(255, 255, 255, 0.09);
+  --h-text: #e9eaff;
+  --h-muted: rgba(233, 234, 255, 0.62);
+  --h-accent: #9da2ff;
+  --h-green: #5fe0ab;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  color: var(--h-text);
+  background:
+    radial-gradient(circle at 10% -10%, rgba(110, 116, 220, 0.3), transparent 45%),
+    radial-gradient(circle at 100% 110%, rgba(110, 116, 220, 0.16), transparent 40%), var(--h-bg);
+
+  // The site-wide typography colours and sizes these tags; here they follow their container.
+  :where(h1, h2, h3, p, span, strong, label, button, li, ol, ul) {
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  &__top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--h-border);
+    background: rgba(18, 20, 48, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  &__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 30px;
+    block-size: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #9da2ff, #666cbf);
+
+    svg {
+      inline-size: 17px;
+      block-size: 17px;
+    }
+  }
+
+  &__quiz {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &__code {
+    letter-spacing: 0.12em;
+  }
+
+  &__live {
+    border-color: rgba(95, 224, 171, 0.4);
+    color: #8ff0c7;
+    background: rgba(95, 224, 171, 0.12);
+  }
+
+  &__dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--h-green);
+    box-shadow: 0 0 0 3px rgba(95, 224, 171, 0.2);
+  }
+
+  &__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 260px minmax(0, 1fr) 280px;
+    gap: 16px;
+    inline-size: min(100%, 1500px);
+    margin-inline: auto;
+    padding: 16px;
+  }
+
+  &__side {
+    position: sticky;
+    top: 68px;
+    align-self: start;
+    max-block-size: calc(100dvh - 84px);
+    overflow: auto;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--h-border);
+    border-radius: 16px;
+    background: var(--h-panel);
+  }
+
+  &__panel-title,
+  &__eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--h-muted);
+  }
+
+  &__muted {
+    color: var(--h-muted);
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-inline-size: 0;
+    padding: 4px 4px 8px;
+  }
+
+  &__title {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-block-start: auto;
+    padding-block-start: 12px;
+  }
+
+  // The one bright next step.
+  &__go,
+  &__secondary,
+  &__danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    inline-size: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform 150ms,
+      box-shadow 150ms,
+      background 150ms,
+      opacity 150ms;
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #c3c6ff;
+      outline-offset: 2px;
+    }
+  }
+
+  &__go {
+    padding-block: 15px;
+    border: none;
+    font-size: 1.05rem;
+    color: #121430;
+    background: linear-gradient(135deg, #c3c6ff, #9da2ff);
+    box-shadow: 0 12px 32px -12px rgba(157, 162, 255, 0.75);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px -12px rgba(157, 162, 255, 0.85);
+    }
+  }
+
+  &__secondary {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-weight: 600;
+    color: var(--h-text);
+    background: rgba(255, 255, 255, 0.05);
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &__danger {
+    border: 1px solid rgba(255, 143, 160, 0.5);
+    color: #ffc2cb;
+    background: rgba(196, 52, 72, 0.28);
+
+    &:hover:not(:disabled) {
+      background: rgba(196, 52, 72, 0.42);
+    }
+  }
+
+  &__row {
+    display: flex;
+    gap: 8px;
+
+    > * {
+      flex: 1;
+    }
+  }
+
+  &__progress {
+    block-size: 6px;
+    margin-block-start: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+
+    span {
+      display: block;
+      block-size: 100%;
+      border-radius: inherit;
+      background: var(--h-green);
+      transition: inline-size 400ms;
+    }
+  }
+
+  &__sheet-buttons {
+    display: none;
+  }
+
+  &__sheet {
+    inset-block: auto 0;
+    inline-size: 100%;
+    max-inline-size: 640px;
+    max-block-size: 80dvh;
+    margin-inline: auto;
+    padding: 0;
+    border: none;
+    border-radius: 22px 22px 0 0;
+    color: var(--h-text);
+    background: #1a1d42;
+
+    &::backdrop {
+      background: rgba(6, 7, 20, 0.6);
+    }
+
+    .host__panel {
+      border: none;
+      background: none;
+    }
+  }
+
+  &__sheet-body {
+    position: relative;
+    padding: 12px 8px 24px;
+  }
+
+  &__sheet-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    color: var(--h-text);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+  }
+
+  &__confirm {
+    inline-size: min(92vw, 420px);
+    padding: 22px;
+    border: 1px solid var(--h-border);
+    border-radius: 20px;
+    color: var(--h-text);
+    background: #1a1d42;
+
+    &::backdrop {
+      background: rgba(6, 7, 20, 0.6);
+    }
+
+    h2 {
+      margin-block-end: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+  }
+
+  &__confirm-actions {
+    display: flex;
+    gap: 8px;
+    margin-block-start: 18px;
+  }
+
+  @media (max-width: ($wide - 1px)) {
+    &__body {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 12px 14px 0;
+    }
+
+    &__side {
+      display: none;
+    }
+
+    &__live {
+      order: 5;
+    }
+
+    &__actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 3;
+      margin-inline: -14px;
+      padding: 12px 14px 8px;
+      background: linear-gradient(to top, var(--h-bg) 70%, transparent);
+    }
+
+    &__go {
+      padding-block: 18px;
+      font-size: 1.15rem;
+    }
+
+    &__sheet-buttons {
+      position: sticky;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+      margin-inline: -14px;
+      margin-block-start: -14px;
+      padding: 0 14px 14px;
+      background: var(--h-bg);
+    }
+  }
+}
+
+.host-run {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+
+    &--done {
+      opacity: 0.55;
+    }
+
+    &--current {
+      background: rgba(157, 162, 255, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(157, 162, 255, 0.45);
+    }
+  }
+
+  &__number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.08);
+
+    svg {
+      inline-size: 14px;
+      block-size: 14px;
+    }
+  }
+
+  &__item--done &__number {
+    background: #1f9d6b;
+  }
+
+  &__item--current &__number {
+    color: #121430;
+    background: #9da2ff;
+  }
+
+  &__text {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__type {
+    flex: none;
+    inline-size: 15px;
+    block-size: 15px;
+    opacity: 0.6;
+  }
+}
+
+.host-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+
+  &__tick {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+
+    svg {
+      inline-size: 12px;
+      block-size: 12px;
+      opacity: 0;
+    }
+
+    &--done {
+      background: #1f9d6b;
+
+      svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__score {
+    font-weight: 700;
+  }
+}

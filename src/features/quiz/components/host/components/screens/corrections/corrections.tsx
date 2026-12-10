@@ -1,203 +1,126 @@
 'use client';
 
-import { AnimatePresence } from 'framer-motion';
+import { Power, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useMemo, useState } from 'react';
 
-import { QuizThemeEnum } from '@/enums/quiz-theme';
+import HostConfirm from '@/features/quiz/components/host/components/host-shell/host-confirm';
+import HostShell from '@/features/quiz/components/host/components/host-shell/host-shell';
+import RankingList from '@/features/quiz/components/host/components/screens/shared/ranking-list';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import { useQuizServerUpdateSession } from '@/features/quiz/hooks/use-server';
 import {
   getCorrectedClientSessions,
   getSpeedCorrections,
   SPEED_CORRECTION_BONUS,
 } from '@/features/quiz/utils/speed-corrections';
-import Button from '@components/button/Button';
-import Variant from '@components/button/enums';
-import DetailModal from '@components/detail-modal/detail-modal';
-import Container from '@components/main/page/components/container';
-import TextBlock from '@components/text-block/text-block';
+import { RevealPositions } from '@/types/quiz';
 
+import './corrections.scss';
+
+/** "But wait!": the speed bonus and penalty, the ultimate winner, and ending the game. */
 const Corrections = () => {
   const { clientSessions, serverSession } = useQuizHostContext();
   const { mutate, isPending } = useQuizServerUpdateSession();
-  const [isEndGameModalOpen, setIsEndGameModalOpen] = useState(false);
-  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [confirm, setConfirm] = useState<'apply' | 'end'>();
   const t = useTranslations('quiz.corrections');
+  const revealPositions = serverSession?.revealPositions;
 
   const corrections = useMemo(() => getSpeedCorrections(clientSessions), [clientSessions]);
+  const corrected = useMemo(() => getCorrectedClientSessions(clientSessions), [clientSessions]);
+  const correctedScore = useMemo(() => new Map(corrected.map(({ id, score }) => [id, score])), [corrected]);
   const slowest = corrections.find((correction) => correction.scoreDelta < 0);
   const fastest = corrections.find((correction) => correction.scoreDelta > 0);
 
-  // Scores here reflect the speed corrections without anything being
-  // persisted to the database - the winner is simply derived on the fly.
-  const winner = useMemo(() => {
-    const correctedSessions = getCorrectedClientSessions(clientSessions);
-
-    if (correctedSessions.length === 0) return undefined;
-
-    return [...correctedSessions].sort((a, b) => b.score - a.score)[0];
-  }, [clientSessions]);
-
-  const handleOpenEndGameModal = () => {
-    setIsEndGameModalOpen(true);
-  };
-
-  const handleCloseEndGameModal = () => {
-    setIsEndGameModalOpen(false);
-  };
-
-  const handleEndGame = () => {
+  const reveal = (patch: Partial<RevealPositions>, onSuccess?: () => void) => {
     if (!serverSession) return;
 
-    mutate(
-      {
-        id: serverSession.id,
-        active: false,
-      },
-      {
-        onSuccess: handleCloseEndGameModal,
-      },
-    );
-  };
-
-  const handleOpenConfirmModal = () => {
-    setIsConfirmModalOpen(true);
-  };
-
-  const handleCloseConfirmModal = () => {
-    setIsConfirmModalOpen(false);
-  };
-
-  const handleApplyCorrections = () => {
-    if (!serverSession) return;
-
-    // Only the reveal flag is persisted so every screen can sync to this
-    // step - the score corrections themselves stay local/derived and are
-    // never written back to the client sessions.
+    // Only the reveal flags are stored, so every screen follows; the corrected scores are derived, never saved.
     mutate(
       {
         id: serverSession.id,
         revealPositions: {
-          ...serverSession.revealPositions,
-          first: serverSession.revealPositions?.first ?? false,
-          second: serverSession.revealPositions?.second ?? false,
-          third: serverSession.revealPositions?.third ?? false,
-          correction: true,
+          ...revealPositions,
+          first: revealPositions?.first ?? false,
+          second: revealPositions?.second ?? false,
+          third: revealPositions?.third ?? false,
+          ...patch,
         },
       },
-      {
-        onSuccess: handleCloseConfirmModal,
-      },
+      { onSuccess },
     );
   };
 
-  const handleShowUltimateWinner = () => {
-    if (!serverSession) return;
-
-    mutate({
-      id: serverSession.id,
-      revealPositions: {
-        ...serverSession.revealPositions,
-        first: serverSession.revealPositions?.first ?? false,
-        second: serverSession.revealPositions?.second ?? false,
-        third: serverSession.revealPositions?.third ?? false,
-        ultimateWinner: true,
-      },
-    });
-  };
+  const canApply = corrections.length > 0 && revealPositions?.correction !== true;
+  const canShowWinner = revealPositions?.correction === true && revealPositions?.ultimateWinner !== true;
 
   return (
-    <QuizPage theme={QuizThemeEnum.Purple}>
-      <Container flex centered>
-        <TextBlock title={t('title')} />
-
+    <HostShell
+      eyebrow={t('affected-players')}
+      title={t('title')}
+      actions={
+        <>
+          {canApply && (
+            <button type="button" className="host__go" onClick={() => setConfirm('apply')} disabled={isPending}>
+              {t('apply-corrections')}
+            </button>
+          )}
+          {!canApply && revealPositions?.ultimateWinner !== true && (
+            <button
+              type="button"
+              className="host__go"
+              onClick={() => reveal({ ultimateWinner: true })}
+              disabled={isPending || !canShowWinner}>
+              <Trophy aria-hidden="true" />
+              {t('show-ultimate-winner')}
+            </button>
+          )}
+          <button type="button" className="host__danger" onClick={() => setConfirm('end')} disabled={isPending}>
+            <Power aria-hidden="true" />
+            {t('end-game')}
+          </button>
+        </>
+      }>
+      <div className="host-corrections">
         {slowest && (
-          <TextBlock description={`🐌 ${t('slowest-loses')}: ${slowest.name} (${SPEED_CORRECTION_BONUS} pts)`} />
+          <p className="host__panel">
+            🐌 {t('slowest-loses')}: <strong>{slowest.name}</strong> (−{SPEED_CORRECTION_BONUS})
+          </p>
         )}
-
         {fastest && (
-          <TextBlock description={`🏎️ ${t('fastest-gains')}: ${fastest.name} (+${SPEED_CORRECTION_BONUS} pts)`} />
+          <p className="host__panel">
+            🏎️ {t('fastest-gains')}: <strong>{fastest.name}</strong> (+{SPEED_CORRECTION_BONUS})
+          </p>
         )}
-
-        {corrections.length > 0 && (
-          <>
-            <TextBlock description={t('affected-players')} />
-            {corrections.map((correction) => (
-              <TextBlock
-                key={correction.id}
-                description={`${correction.name}: ${correction.beforeScore} → ${correction.afterScore} pts`}
-              />
-            ))}
-          </>
-        )}
-
-        <Button
-          variant={Variant.Glass}
-          onClick={handleOpenConfirmModal}
-          disabled={
-            isPending ||
-            !serverSession ||
-            corrections.length === 0 ||
-            serverSession.revealPositions?.correction === true
-          }>
-          {t('apply-corrections')}
-        </Button>
-
-        <Button
-          variant={Variant.Glass}
-          onClick={handleShowUltimateWinner}
-          disabled={
-            isPending ||
-            !serverSession ||
-            serverSession.revealPositions?.correction !== true ||
-            serverSession.revealPositions?.ultimateWinner === true
-          }>
-          {t('show-ultimate-winner')}
-        </Button>
-
-        {serverSession?.revealPositions?.ultimateWinner && winner && (
-          <TextBlock description={`🏆 ${t('ultimate-winner-is')}: ${winner.name} (${winner.score} pts)`} />
-        )}
-
-        <Button variant={Variant.Glass} onClick={handleOpenEndGameModal} disabled={isPending || !serverSession}>
-          {t('end-game')}
-        </Button>
-      </Container>
-
-      <AnimatePresence>
-        {isConfirmModalOpen && (
-          <DetailModal small onClose={handleCloseConfirmModal}>
-            <TextBlock title={t('confirm-title')} description={t('confirm-description')} />
-            <div>
-              <Button variant={Variant.Glass} onClick={handleCloseConfirmModal} disabled={isPending}>
-                {t('cancel')}
-              </Button>
-              <Button variant={Variant.Glass} onClick={handleApplyCorrections} disabled={isPending}>
-                {t('confirm')}
-              </Button>
-            </div>
-          </DetailModal>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {isEndGameModalOpen && (
-          <DetailModal small onClose={handleCloseEndGameModal}>
-            <TextBlock title={t('end-game-title')} description={t('end-game-description')} />
-            <div>
-              <Button variant={Variant.Glass} onClick={handleCloseEndGameModal} disabled={isPending}>
-                {t('cancel')}
-              </Button>
-              <Button variant={Variant.Glass} onClick={handleEndGame} disabled={isPending}>
-                {t('confirm-end-game')}
-              </Button>
-            </div>
-          </DetailModal>
-        )}
-      </AnimatePresence>
-    </QuizPage>
+      </div>
+      {revealPositions?.ultimateWinner && corrected.length > 0 && (
+        <p className="host__panel host-corrections__winner">
+          🏆 {t('ultimate-winner-is')}: <strong>{[...corrected].sort((x, y) => y.score - x.score)[0].name}</strong>
+        </p>
+      )}
+      <RankingList teams={clientSessions ?? []} scoreOf={(team) => correctedScore.get(team.id) ?? team.score} />
+      <HostConfirm
+        open={confirm === 'apply'}
+        title={t('confirm-title')}
+        confirmLabel={t('confirm')}
+        pending={isPending}
+        onConfirm={() => reveal({ correction: true }, () => setConfirm(undefined))}
+        onClose={() => setConfirm(undefined)}>
+        {t('confirm-description')}
+      </HostConfirm>
+      <HostConfirm
+        open={confirm === 'end'}
+        title={t('end-game-title')}
+        confirmLabel={t('confirm-end-game')}
+        danger
+        pending={isPending}
+        onConfirm={() =>
+          serverSession && mutate({ id: serverSession.id, active: false }, { onSuccess: () => setConfirm(undefined) })
+        }
+        onClose={() => setConfirm(undefined)}>
+        {t('end-game-description')}
+      </HostConfirm>
+    </HostShell>
   );
 };
 
