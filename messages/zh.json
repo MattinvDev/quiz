@@ -1,0 +1,431 @@
+{
+  "home": {
+    "title": "问答",
+    "intro": "用手机参加现场问答，或主持你自己的问答。",
+    "code-label": "游戏代码",
+    "join": "加入",
+    "host": "主持问答"
+  },
+  "join": {
+    "title": "加入问答",
+    "team-name": "队伍名称",
+    "language": "语言",
+    "submit": "加入游戏",
+    "required": "此字段为必填项",
+    "not-found": "没有使用此代码的进行中的游戏。"
+  },
+  "auth": {
+    "sign-in": "登录",
+    "sign-up": "创建账户",
+    "sign-out": "退出登录",
+    "name": "名字",
+    "email": "电子邮箱",
+    "password": "密码",
+    "password-hint": "至少 10 个字符",
+    "no-account": "还没有账户？",
+    "have-account": "已有账户？",
+    "failed": "操作失败：{message}"
+  },
+  "dashboard": {
+    "join-code": "游戏代码"
+  },
+  "quiz": {
+    "host": "主持人屏幕",
+    "waiting-for-game": "请等待游戏开始...",
+    "scan-to-join": "扫码加入游戏",
+    "inactive": {
+      "title": "游戏已结束",
+      "description": "此游戏会话已失效。",
+      "return-to-home": "返回主屏幕"
+    },
+    "teams": {
+      "title": "队伍",
+      "title-with-scores": "当前排名",
+      "show-teams": "显示队伍",
+      "start-game": "开始游戏",
+      "continue": "继续",
+      "no-teams": "暂无队伍显示..."
+    },
+    "podium": {
+      "look-at-main-screen": "请继续注视主屏幕...",
+      "title": "最终结果",
+      "reveal-third": "揭晓第3名",
+      "reveal-second": "揭晓第2名",
+      "reveal-first": "揭晓第1名",
+      "show-speed-podium": "速度奖项 🏁",
+      "you-finished": "您获得了{position}！",
+      "position-first": "第1名",
+      "position-second": "第2名",
+      "position-third": "第3名",
+      "position-last": "最后一名",
+      "position-nth": "第{position}名",
+      "position-unknown": "榜上有名",
+      "quote-first": "绝对的传奇。给剩下的人留点奖杯吧。",
+      "quote-second": "离冠军只差一点点。",
+      "quote-third": "哇... 相当不错...",
+      "quote-last": "你们真的想赢吗？",
+      "quote-mid": "实力不错。吹牛的资本还是可以商量的。",
+      "quote-generic": "参与即是胜利。"
+    },
+    "speed-podium": {
+      "title": "速度奖项 🏁",
+      "slowest": "最慢选手",
+      "fastest": "最快选手",
+      "middle": "中间梯队",
+      "look-at-main-screen": "请继续注视主屏幕...",
+      "reveal-slowest": "揭晓最慢 🐌",
+      "reveal-fastest": "揭晓最快 🏎️",
+      "show-corrections": "显示修正 📊",
+      "end-game": "结束游戏",
+      "end-game-title": "你确定吗？",
+      "end-game-description": "这将结束所有人的测验并把游戏标记为非活跃状态。",
+      "cancel": "取消",
+      "confirm-end-game": "是的，结束游戏",
+      "you-are-slowest": "你们是最慢的！🐌",
+      "you-are-fastest": "你们是最快的！🏎️",
+      "you-are-both": "你们既是最慢的又是最快的！🐌🏎️",
+      "you-are-neither": "你们既不是最快也不是最慢！"
+    },
+    "corrections": {
+      "title": "等等!",
+      "slowest-loses": "最慢扣分",
+      "fastest-gains": "最快加分",
+      "affected-players": "分数调整:",
+      "before": "之前",
+      "after": "之后",
+      "apply-corrections": "应用分数修正",
+      "confirm-title": "应用修正？",
+      "confirm-description": "这将根据速度奖励/处罚更新分数。",
+      "cancel": "取消",
+      "confirm": "应用修正",
+      "show-ultimate-winner": "揭晓最终获胜者 🏆",
+      "ultimate-winner-is": "最终获胜者是",
+      "you-lost-points": "你们失去了 {points} 分！🐌",
+      "you-gained-points": "你们获得了 {points} 分！🏎️",
+      "you-are-unaffected": "你们既不是最慢也不是最快，没有变化。",
+      "end-game": "End game",
+      "end-game-title": "Are you sure?",
+      "end-game-description": "This will end the quiz session for everyone and mark the game as inactive.",
+      "confirm-end-game": "Yes, end the game"
+    },
+    "ultimate-winner": {
+      "title": "最终获胜者是...",
+      "you-won": "你们是最终获胜者！🏆"
+    },
+    "team-overview": {
+      "title": "队伍名称",
+      "title-with-scores": "当前排名",
+      "final-results": "最终结果",
+      "scan-to-join": "扫码加入"
+    },
+    "opponents": {
+      "title": "你的对手"
+    },
+    "question": {
+      "question": "问题 {indicationNr}",
+      "look-at-screen": "现在这里不需要进行任何操作...",
+      "host": {
+        "start-timer": "开始倒计时",
+        "show-answers": "显示答案",
+        "next-question": "下一题",
+        "timer-running": "倒计时中...",
+        "show-rankings": "显示排名",
+        "show-podium": "显示领奖台",
+        "play-video": "播放视频",
+        "skip-video": "跳过视频",
+        "skip-video-confirm": "你确定吗？",
+        "skip-video-cancel": "取消",
+        "play-answer": "播放答案"
+      }
+    },
+    "server-question": {
+      "title": "问题 {question}"
+    },
+    "countdown": {
+      "seconds-left": "剩余秒数",
+      "time-is-up": "时间到！"
+    },
+    "answers": {
+      "submit": "提交答案",
+      "submitted": "答案已提交",
+      "assisted-submit": "我们已帮您提交了所选答案... 让我们看看是否正确。",
+      "too-late": "你们的速度太慢了。",
+      "too-late-with-answers": "速度太慢了！正确答案已显示。",
+      "correct": "回答正确！我们将为您加1分。",
+      "wrong": "很遗憾，回答错误... 本轮不予加分。",
+      "fun-facts": {
+        "timed-out": "你们甚至都没能及时作答……现在大家都在等你们呢。",
+        "same-answer-one": "你们和 {teamName} 队的答案一模一样！",
+        "same-answer-multiple": "你们并不孤单——还有 {count} 个队伍和你们选了一样的答案。",
+        "only-correct": "你们是唯一答对的队伍。鞠个躬吧。🏆",
+        "everyone-correct": "大家这题都答对了——这轮没什么好炫耀的。",
+        "only-wrong": "不是想说什么，但你们是唯一答错的队伍……",
+        "everyone-wrong": "剧情反转：居然没有一个队伍答对。",
+        "unique-answer-correct": "你们选了一个没人选的答案……结果还真的对了！",
+        "unique-answer-wrong": "你们是唯一选那个答案的队伍。很大胆——可惜没成功。",
+        "slowest": "要不要加把劲？你们现在是最慢的队伍，大家都在等你们呢 🐌",
+        "fastest": "速度惊人！你们目前是最快的队伍 ⚡"
+      }
+    },
+    "leave-quiz": {
+      "title": "你确定吗？",
+      "description": "返回将使您离开问答。",
+      "cancel": "取消",
+      "confirm": "是的，离开问答"
+    }
+  },
+  "apiError": {
+    "retry": "重试",
+    "codes": {
+      "BAD_REQUEST": {
+        "title": "请求无效",
+        "message": "无法处理该请求，请检查您输入的内容。"
+      },
+      "UNAUTHORIZED": {
+        "title": "未登录",
+        "message": "您需要登录后才能查看此内容。"
+      },
+      "FORBIDDEN": {
+        "title": "无权访问",
+        "message": "您没有权限查看此内容。"
+      },
+      "NOT_FOUND": {
+        "title": "未找到",
+        "message": "您要找的内容不存在或已被删除。"
+      },
+      "VALIDATION_FAILED": {
+        "title": "请检查您的输入",
+        "message": "部分字段填写不正确。"
+      },
+      "INTERNAL_ERROR": {
+        "title": "出了点问题",
+        "message": "服务器遇到了问题，请稍后再试。"
+      },
+      "NETWORK_ERROR": {
+        "title": "无法连接",
+        "message": "无法连接到服务器，请检查您的网络连接后重试。"
+      },
+      "INVALID_RESPONSE": {
+        "title": "意外的响应",
+        "message": "服务器返回了无法读取的数据，请稍后再试。"
+      },
+      "UNKNOWN": {
+        "title": "出了点问题",
+        "message": "发生了意外错误，请重试。"
+      },
+      "CONFLICT": {
+        "title": "暂时无法操作",
+        "message": "此操作当前无法执行。"
+      }
+    }
+  },
+  "settings": {
+    "title": "视频来源",
+    "jellyfin-intro": "连接你自己的 Jellyfin 服务器，在视频题中播放其中的视频。你的 API 密钥会加密保存，仅由我们的服务器用于向大屏幕串流片段，绝不会发送到浏览器。",
+    "jellyfin-connected": "已连接到 {server}（密钥结尾为 {hint}）。",
+    "server-url": "服务器地址",
+    "api-key": "API 密钥",
+    "api-key-hint": "Jellyfin 控制台 → API 密钥。建议为问答单独创建一个密钥，方便单独撤销。",
+    "connect": "连接",
+    "replace": "替换",
+    "disconnect": "断开连接",
+    "youtube-intro": "YouTube 无需设置：使用公开或不公开列出的视频，每个片段可设置开始和结束时间。"
+  },
+  "admin": {
+    "common": {
+      "cancel": "取消"
+    },
+    "nav": {
+      "label": "控制台",
+      "overview": "概览",
+      "quizzes": "测验",
+      "games": "游戏",
+      "settings": "设置",
+      "video-sources": "视频来源",
+      "open-menu": "打开菜单",
+      "close-menu": "关闭菜单",
+      "sign-out": "退出登录"
+    },
+    "overview": {
+      "title": "欢迎回来，{name}",
+      "description": "创建测验、开始游戏并实时跟进。",
+      "stat-quizzes": "测验",
+      "stat-questions": "题目",
+      "stat-games": "已玩游戏",
+      "stat-teams": "参与队伍",
+      "quizzes": "你的测验",
+      "recent-games": "最近的游戏",
+      "view-all": "查看全部",
+      "empty-title": "创建你的第一个测验",
+      "empty-body": "添加题目、答案和视频片段，然后为你的聚会开始一场游戏。"
+    },
+    "quiz-status": {
+      "game-open": "游戏进行中",
+      "empty": "空",
+      "incomplete": "{count} 个未完成",
+      "ready": "就绪"
+    },
+    "quizzes": {
+      "title": "测验",
+      "description": "你可以主持的所有测验。点击测验来编辑题目。",
+      "col-quiz": "测验",
+      "col-questions": "题目",
+      "col-languages": "语言",
+      "col-status": "状态",
+      "col-updated": "更新于",
+      "col-actions": "操作",
+      "videos": "{count} 个视频",
+      "edit": "编辑",
+      "start": "开始",
+      "resume": "继续",
+      "empty-title": "还没有测验",
+      "empty-body": "创建一个测验来添加题目。"
+    },
+    "new-quiz": {
+      "button": "新建测验",
+      "title": "新建测验",
+      "name": "名称",
+      "name-placeholder": "2026 圣诞测验",
+      "languages": "语言",
+      "languages-hint": "玩家加入时选择其中一种。之后可以修改。",
+      "create": "创建测验"
+    },
+    "languages": {
+      "default": "默认",
+      "remove": "删除{language}",
+      "add": "添加语言…",
+      "other-code": "其他代码（如 pt-BR）",
+      "add-code": "添加"
+    },
+    "game-status": {
+      "lobby": "等待中",
+      "running": "进行中",
+      "finished": "已结束"
+    },
+    "games": {
+      "title": "游戏",
+      "description": "每次进行测验的记录。未结束的游戏仍可加入。",
+      "open": "进行中的游戏",
+      "history": "历史",
+      "col-quiz": "测验",
+      "col-code": "代码",
+      "col-status": "状态",
+      "col-teams": "队伍",
+      "col-started": "开始时间",
+      "col-actions": "操作",
+      "host": "主持",
+      "big-screen": "大屏幕",
+      "end": "结束游戏",
+      "end-title": "结束游戏 {code}？",
+      "end-body": "玩家将无法再加入或作答。分数会被保留。",
+      "empty-title": "还没有游戏",
+      "empty-body": "从你的测验中开始一场游戏，它会显示在这里。",
+      "to-quizzes": "前往测验"
+    },
+    "editor": {
+      "tabs": "测验部分",
+      "tab-questions": "题目",
+      "tab-settings": "设置",
+      "tab-games": "游戏",
+      "summary": "{count} 道题",
+      "start-game": "开始游戏",
+      "resume-game": "继续游戏",
+      "start-blocked": "请先完成所有题目（还剩 {count} 道）",
+      "saving": "保存中…",
+      "saved": "所有更改已保存",
+      "save-failed": "未保存，重试",
+      "retry": "重试",
+      "locked-title": "有游戏正在进行",
+      "locked-body": "你仍可修改文字和答案，但添加、删除和调整题目顺序需要先在“游戏”中结束游戏。",
+      "incomplete-notice": "还有 {count} 道题缺少文字、答案或视频片段，补全后才能开始游戏。",
+      "empty-title": "还没有题目",
+      "empty-body": "从一道选择题开始，之后可以改成视频题。",
+      "add-first": "添加第一道题",
+      "add-question": "题目",
+      "add-video": "视频题",
+      "untitled": "未命名题目",
+      "incomplete": "未完成",
+      "complete": "已完成",
+      "question-number": "第 {number} 题",
+      "move-up": "上移",
+      "move-down": "下移",
+      "duplicate": "复制",
+      "delete": "删除",
+      "delete-title": "删除第 {number} 题？",
+      "delete-body": "题目及其所有翻译将被删除。已结束游戏的分数不变。",
+      "type": "类型",
+      "type-abcd": "选择题",
+      "type-video": "视频",
+      "duration": "时间限制（秒）",
+      "duration-hint": "5 到 600 秒",
+      "language": "语言",
+      "question-text": "题目",
+      "question-placeholder": "你想问什么？",
+      "answers": "答案",
+      "answers-hint": "点击字母标记正确答案，所有语言通用。",
+      "mark-correct": "标记为正确",
+      "mark-correct-letter": "答案 {letter} 正确",
+      "answer-letter": "答案 {letter}",
+      "answer-placeholder": "答案 {letter}",
+      "start-clip": "开头片段",
+      "start-clip-hint": "在提问前于大屏幕播放。",
+      "end-clip": "结尾片段",
+      "end-clip-hint": "计时结束后揭晓答案。",
+      "no-games-title": "尚未进行",
+      "no-games-body": "开始游戏后，该测验的游戏会显示在这里。"
+    },
+    "clips": {
+      "source": "片段来源",
+      "provider-url": "链接",
+      "remove": "删除片段",
+      "loading": "加载中…",
+      "close": "关闭",
+      "change": "更换",
+      "jellyfin-not-connected": "未连接 Jellyfin",
+      "jellyfin-not-connected-body": "连接一次服务器即可从中选择视频。",
+      "to-settings": "前往视频来源",
+      "jellyfin-search": "搜索你的 Jellyfin 媒体库",
+      "jellyfin-recent": "最近添加",
+      "jellyfin-none": "未找到视频。",
+      "jellyfin-unknown": "服务器上未找到该视频",
+      "youtube-link": "YouTube 链接或视频 ID",
+      "youtube-invalid": "这不是 YouTube 视频链接。",
+      "youtube-open": "在 YouTube 打开",
+      "start-time": "开始时间",
+      "end-time": "结束时间",
+      "end-time-placeholder": "视频结尾",
+      "time-invalid": "请使用秒数或 m:ss，例如 1:30。",
+      "time-order": "结束时间必须晚于开始时间。",
+      "url": "视频 URL",
+      "url-hint": "公开的 MP4 或 WebM 文件，或 HLS 播放列表（.m3u8）。",
+      "url-invalid": "请输入完整的 http(s) 链接。"
+    },
+    "settings-tab": {
+      "general": "常规",
+      "title": "测验名称",
+      "save": "保存",
+      "saved": "已保存。",
+      "languages": "语言",
+      "languages-body": "玩家加入时选择其中一种语言。第一种为默认语言。",
+      "save-languages": "保存语言",
+      "remove-languages-title": "删除语言？",
+      "remove-languages-body": "{languages} 的所有题目文字将被删除。",
+      "remove-languages-confirm": "删除语言和文字",
+      "danger": "危险操作",
+      "delete-title": "删除此测验",
+      "delete-body": "{games, plural, =0 {删除测验及其题目。} other {删除测验、题目和 # 场游戏。}}",
+      "delete": "删除测验",
+      "delete-confirm-title": "删除“{title}”？",
+      "delete-confirm-body": "{games, plural, =0 {此操作无法撤销。} other {这也会删除 # 场游戏及其队伍和分数。此操作无法撤销。}}"
+    },
+    "video-sources": {
+      "description": "视频题片段的来源。你可以在题目编辑器中为每个片段选择来源。",
+      "connected": "已连接",
+      "not-connected": "未连接",
+      "security": "你的密钥经过加密，只在我们的服务器上使用，浏览器永远看不到。",
+      "no-setup": "无需设置",
+      "url-title": "视频链接",
+      "url-body": "任何公开的 MP4、WebM 或 HLS 链接都可以，例如来自你自己的存储或 CDN。"
+    }
+  }
+}

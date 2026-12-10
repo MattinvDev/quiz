@@ -1,0 +1,99 @@
+@use '../../../../../../styling/quiz-glass' as quiz;
+
+.answer {
+  @include quiz.quiz-glass($tint: 20%, $opacity: 70%, $blur: 8px, $shadow: 0 4px 16px rgba(0, 0, 0, 0.12));
+  border-radius: 8px;
+  color: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 30%, black 70%);
+  inline-size: 100%;
+  display: inline-block;
+  padding: 16px 10px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  font-size: calc(var(--font-size) * 1.1);
+  padding-block: calc(var(--gap-spacing) * 1.5);
+
+  &__letter {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    transform: none;
+    inline-size: 22px;
+    block-size: 22px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.75rem, 0.15vw + 0.65rem, 0.875rem);
+    line-height: 1;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--brown-600) 14%, transparent);
+    color: currentColor;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__text {
+    display: block;
+    inline-size: 100%;
+    padding-inline: 6px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  &:hover:not(:disabled) {
+    @include quiz.quiz-glass($base-color: var(--quiz-blue), $tint: 90%, $opacity: 100%, $blur: 8px);
+    border-radius: 20px;
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  &--read-only {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &--selected {
+    @include quiz.quiz-glass($base-color: var(--quiz-blue), $tint: 90%, $opacity: 100%, $blur: 8px);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  &--correct {
+    @include quiz.quiz-glass($base-color: var(--quiz-green), $tint: 90%, $opacity: 100%, $blur: 8px);
+    color: var(--white);
+    pointer-events: none;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--quiz-green) 45%, transparent);
+    animation: answer-correct-pop 0.4s ease-out;
+  }
+
+  &--wrong {
+    @include quiz.quiz-glass($base-color: var(--quiz-red-600), $tint: 90%, $opacity: 100%, $blur: 8px);
+    color: var(--white);
+    pointer-events: none;
+  }
+
+  &--too-late {
+    @include quiz.quiz-glass($base-color: var(--quiz-red), $tint: 90%, $opacity: 60%, $blur: 8px);
+    border-style: dashed;
+    color: var(--brown-600);
+    pointer-events: none;
+  }
+
+  @keyframes answer-correct-pop {
+    0% {
+      transform: scale(0.96);
+    }
+    60% {
+      transform: scale(1.03);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

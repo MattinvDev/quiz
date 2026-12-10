@@ -1,0 +1,58 @@
+.text-block {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h1,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: clamp(0.875rem, 0.693vw + 0.696rem, 1.25rem);
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 2.922vw + 2.244rem, 5.75rem);
+    white-space: pre-line;
+    line-height: 1.1;
+
+    &.large {
+      font-size: clamp(3rem, 2.922vw + 2.244rem, 5.75rem);
+    }
+  }
+
+  p {
+    margin-block-start: calc(var(--gap-spacing) / 4);
+  }
+
+  &__content {
+    margin-block-start: calc(var(--gap-spacing) / 2);
+  }
+
+  &--with-padding {
+    padding-inline: calc(var(--gap-spacing) * 0.5);
+  }
+
+  &--centered {
+    h2,
+    h3,
+    p {
+      text-align: center;
+    }
+  }
+
+  &--align-end {
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  @media screen and (min-width: 700px) {
+    &--with-padding {
+      padding-inline-start: calc(var(--gap-spacing) * 1.5);
+    }
+  }
+}

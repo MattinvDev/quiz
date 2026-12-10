@@ -1,0 +1,53 @@
+:root {
+  --quiz-blue-200: #e7eaff;
+  --quiz-blue: #252a55;
+  --quiz-blue-600: #666cbf;
+  --quiz-blue-800: #4a4d83;
+
+  --quiz-yellow-100: #feead7;
+  --quiz-yellow: #f4f6ba;
+  --quiz-yellow-600: #d1d56f;
+  --quiz-yellow-800: #868f28;
+
+  --quiz-red-600: #bf6666;
+  --quiz-red: #bd6377;
+
+  --quiz-green: #397839;
+  --quiz-green-600: #4fa34f;
+
+  --beige-100: #ffe9d1;
+  --beige-200: #fff6ee;
+
+  --brown-600: var(--bordeaux-red-800);
+
+  --gold-300: #ffd85f;
+  --gold-700: #5a3f0f;
+
+  --silver-300: #f0f3ff;
+  --silver-400: #c8cadc;
+  --silver-700: #414a5e;
+
+  --bronze-300: #f4d2b7;
+  --bronze-700: #5e3720;
+
+  --purple-500: #39164e;
+
+  .button {
+    --button-primary-color: var(--black);
+
+    &:disabled {
+      pointer-events: none;
+      filter: invert(20%);
+    }
+  }
+}
+
+* {
+  &::-webkit-scrollbar {
+    background: var(--_quiz-theme-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--gray-blue-600);
+  }
+}

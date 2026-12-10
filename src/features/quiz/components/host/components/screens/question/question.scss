@@ -1,0 +1,36 @@
+@use '../../../../../styling/quiz-glass' as quiz;
+
+.question {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap-spacing);
+  padding-inline: var(--gap-spacing);
+  block-size: calc(100dvh - 4.5 * var(--gap-spacing));
+  inline-size: 100%;
+
+  &__host-actions {
+    inline-size: 100%;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap-spacing) / 2);
+  }
+
+  &__question-information-block {
+    @include quiz.quiz-glass($tint: 15%, $opacity: 80%, $blur: 14px);
+    padding: var(--gap-spacing);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-spacing);
+    inline-size: 100%;
+
+    &--submit {
+      padding: calc(var(--gap-spacing) / 2);
+      background: unset;
+    }
+  }
+}

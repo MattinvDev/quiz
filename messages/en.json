@@ -1,0 +1,426 @@
+{
+  "home": {
+    "title": "Quiz",
+    "intro": "Join a live quiz with your phone, or host your own.",
+    "code-label": "Game code",
+    "join": "Join",
+    "host": "Host a quiz"
+  },
+  "join": {
+    "title": "Join the quiz",
+    "team-name": "Team name",
+    "language": "Language",
+    "submit": "Join game",
+    "required": "This is a mandatory field",
+    "not-found": "There is no active game with this code."
+  },
+  "auth": {
+    "sign-in": "Sign in",
+    "sign-up": "Create account",
+    "sign-out": "Sign out",
+    "name": "Name",
+    "email": "Email address",
+    "password": "Password",
+    "password-hint": "At least 10 characters",
+    "no-account": "No account yet?",
+    "have-account": "Already have an account?",
+    "failed": "That did not work: {message}"
+  },
+  "dashboard": {
+    "join-code": "Join code"
+  },
+  "quiz": {
+    "host": "Host screen",
+    "waiting-for-game": "Please wait for the game to start...",
+    "scan-to-join": "Scan to join the game",
+    "inactive": {
+      "title": "This game has finished",
+      "description": "This game session is no longer active.",
+      "return-to-home": "Return to homescreen"
+    },
+    "teams": {
+      "title": "Teams",
+      "title-with-scores": "Current ranking",
+      "show-teams": "Show teams",
+      "start-game": "Start game",
+      "continue": "Continue",
+      "no-teams": "There are no teams to show yet..."
+    },
+    "podium": {
+      "look-at-main-screen": "Keep looking at the main screen...",
+      "title": "Final result",
+      "reveal-third": "Reveal 3rd place",
+      "reveal-second": "Reveal 2nd place",
+      "reveal-first": "Reveal 1st place",
+      "show-speed-podium": "Speed awards 🏁",
+      "you-finished": "You've finished {position}!",
+      "position-first": "1st place",
+      "position-second": "2nd place",
+      "position-third": "3rd place",
+      "position-last": "last place...",
+      "position-nth": "#{position}",
+      "position-unknown": "somewhere on the board",
+      "quote-first": "Absolute legends. Save some trophies for the rest of us.",
+      "quote-second": "You were really close.",
+      "quote-third": "Wow... not bad...",
+      "quote-last": "Did you even try to win?",
+      "quote-mid": "Solid effort. Bragging rights are still negotiable.",
+      "quote-generic": "You're in. That's already a win."
+    },
+    "speed-podium": {
+      "title": "Speed awards",
+      "slowest": "Slowest player",
+      "fastest": "Fastest player",
+      "middle": "Mid-pack player",
+      "look-at-main-screen": "Keep looking at the main screen...",
+      "reveal-slowest": "Reveal slowest 🐌",
+      "reveal-fastest": "Reveal fastest 🏎️",
+      "show-corrections": "Show corrections 📊",
+      "you-are-slowest": "You were the slowest! ",
+      "you-are-fastest": "You were the fastest!",
+      "you-are-both": "You were both the slowest and the fastest! 🐌🏎️",
+      "you-are-neither": "You were neither the slowest nor the fastest!"
+    },
+    "corrections": {
+      "title": "But wait!",
+      "slowest-loses": "Slowest loses",
+      "fastest-gains": "Fastest gains",
+      "affected-players": "Score adjustments:",
+      "before": "Before",
+      "after": "After",
+      "end-game": "End game",
+      "end-game-title": "Are you sure?",
+      "end-game-description": "This will end the quiz session for everyone and mark the game as inactive.",
+      "cancel": "Cancel",
+      "apply-corrections": "Apply score corrections",
+      "confirm-title": "Apply corrections?",
+      "confirm-description": "This will update the scores based on speed bonuses/penalties.",
+      "confirm-end-game": "Yes, end the game",
+      "confirm": "Apply corrections",
+      "show-ultimate-winner": "Show the ultimate winner 🏆",
+      "ultimate-winner-is": "The ultimate winner is",
+      "you-lost-points": "You lost {points} points! 🐌",
+      "you-gained-points": "You gained {points} points! 🏎️",
+      "you-are-unaffected": "You were neither the slowest nor the fastest, no changes for you."
+    },
+    "ultimate-winner": {
+      "title": "The ultimate winner is...",
+      "you-won": "You are the ultimate winner! 🏆"
+    },
+    "team-overview": {
+      "title": "Team names",
+      "title-with-scores": "Current ranking",
+      "final-results": "Final results",
+      "scan-to-join": "Scan to join"
+    },
+    "opponents": {
+      "title": "Your opponents"
+    },
+    "question": {
+      "question": "Question {indicationNr}",
+      "look-at-screen": "There is nothing to do here now...",
+      "host": {
+        "start-timer": "Start timer",
+        "show-answers": "Show answers",
+        "next-question": "Next question",
+        "timer-running": "Timer running...",
+        "show-rankings": "Show rankings",
+        "show-podium": "Show podium",
+        "play-video": "Play video",
+        "skip-video": "Skip video",
+        "skip-video-confirm": "Yes skip!",
+        "skip-video-cancel": "Cancel",
+        "play-answer": "Play answer"
+      }
+    },
+    "server-question": {
+      "title": "Question {question}"
+    },
+    "countdown": {
+      "seconds-left": "seconds left",
+      "time-is-up": "time is up!"
+    },
+    "answers": {
+      "submit": "Submit answer",
+      "submitted": "Answer submitted",
+      "assisted-submit": "We helped you with submitting your selected answer... let's find out if it was correct.",
+      "too-late": "You were too slow.",
+      "too-late-with-answers": "You were too slow! The correct answer is shown.",
+      "correct": "You answered correctly! We will give you one extra point.",
+      "wrong": "That sadly was the wrong answer... We will not give you any points this round.",
+      "fun-facts": {
+        "timed-out": "You didn't even manage to answer in time... everyone else is waiting on you now.",
+        "same-answer-one": "You and Team {teamName} had the exact same answer!",
+        "same-answer-multiple": "You weren't alone — {count} other teams picked the same answer as you.",
+        "only-correct": "You were the ONLY team to get this right. Take a bow. 🏆",
+        "everyone-correct": "Everyone got this one right — no bragging rights this round.",
+        "only-wrong": "Not to be rude, but you're the only team who got this wrong...",
+        "everyone-wrong": "Plot twist: literally nobody got this right.",
+        "unique-answer-correct": "You went out on a limb with an answer nobody else picked... and it paid off!",
+        "unique-answer-wrong": "You were the only team to pick that answer. Bold move — it didn't pay off.",
+        "slowest": "Maybe pick up the pace a little? You're currently the slowest team, everyone's waiting on you 🐌",
+        "fastest": "Lightning fast! You're currently the quickest team out there ⚡"
+      }
+    },
+    "leave-quiz": {
+      "title": "Are you sure?",
+      "description": "Going back will take you out of the quiz.",
+      "cancel": "Cancel",
+      "confirm": "Yes, leave the quiz"
+    }
+  },
+  "apiError": {
+    "retry": "Try again",
+    "codes": {
+      "BAD_REQUEST": {
+        "title": "Invalid request",
+        "message": "The request could not be processed. Please check what you entered."
+      },
+      "UNAUTHORIZED": {
+        "title": "Not signed in",
+        "message": "You need to be signed in to view this."
+      },
+      "FORBIDDEN": {
+        "title": "No access",
+        "message": "You don't have permission to view this."
+      },
+      "NOT_FOUND": {
+        "title": "Not found",
+        "message": "What you are looking for does not exist (anymore)."
+      },
+      "VALIDATION_FAILED": {
+        "title": "Check your input",
+        "message": "Some fields are not filled in correctly."
+      },
+      "INTERNAL_ERROR": {
+        "title": "Something went wrong",
+        "message": "The server ran into a problem. Please try again in a moment."
+      },
+      "NETWORK_ERROR": {
+        "title": "No connection",
+        "message": "We could not reach the server. Check your internet connection and try again."
+      },
+      "INVALID_RESPONSE": {
+        "title": "Unexpected response",
+        "message": "The server sent data we could not read. Please try again later."
+      },
+      "UNKNOWN": {
+        "title": "Something went wrong",
+        "message": "An unexpected error occurred. Please try again."
+      },
+      "CONFLICT": {
+        "title": "Not possible right now",
+        "message": "This action is not possible at this moment."
+      }
+    }
+  },
+  "settings": {
+    "title": "Video sources",
+    "jellyfin-intro": "Connect your own Jellyfin server to play its videos in video questions. Your API key is stored encrypted and only used by our server to stream clips to your big screen; it never reaches a browser.",
+    "jellyfin-connected": "Connected to {server} (key ending in {hint}).",
+    "server-url": "Server URL",
+    "api-key": "API key",
+    "api-key-hint": "Jellyfin dashboard → API keys. Tip: create a separate key for the quiz, so you can revoke it on its own.",
+    "connect": "Connect",
+    "replace": "Replace",
+    "disconnect": "Disconnect",
+    "youtube-intro": "YouTube needs no setup: use public or unlisted videos, optionally with a start and end time per clip."
+  },
+  "admin": {
+    "common": {
+      "cancel": "Cancel"
+    },
+    "nav": {
+      "label": "Dashboard",
+      "overview": "Overview",
+      "quizzes": "Quizzes",
+      "games": "Games",
+      "settings": "Settings",
+      "video-sources": "Video sources",
+      "open-menu": "Open menu",
+      "close-menu": "Close menu",
+      "sign-out": "Sign out"
+    },
+    "overview": {
+      "title": "Welcome back, {name}",
+      "description": "Build quizzes, start a game and follow along live.",
+      "stat-quizzes": "Quizzes",
+      "stat-questions": "Questions",
+      "stat-games": "Games played",
+      "stat-teams": "Teams joined",
+      "quizzes": "Your quizzes",
+      "recent-games": "Recent games",
+      "view-all": "View all",
+      "empty-title": "Create your first quiz",
+      "empty-body": "Add questions, answers and video clips, then start a game for your party."
+    },
+    "quiz-status": {
+      "game-open": "Game open",
+      "empty": "Empty",
+      "incomplete": "{count, plural, one {# incomplete} other {# incomplete}}",
+      "ready": "Ready"
+    },
+    "quizzes": {
+      "title": "Quizzes",
+      "description": "Everything you can host. Click a quiz to edit its questions.",
+      "col-quiz": "Quiz",
+      "col-questions": "Questions",
+      "col-languages": "Languages",
+      "col-status": "Status",
+      "col-updated": "Updated",
+      "col-actions": "Actions",
+      "videos": "{count, plural, one {# video} other {# videos}}",
+      "edit": "Edit",
+      "start": "Start",
+      "resume": "Resume",
+      "empty-title": "No quizzes yet",
+      "empty-body": "Create a quiz to start adding questions."
+    },
+    "new-quiz": {
+      "button": "New quiz",
+      "title": "New quiz",
+      "name": "Name",
+      "name-placeholder": "Christmas quiz 2026",
+      "languages": "Languages",
+      "languages-hint": "Players pick one of these when they join. You can change them later.",
+      "create": "Create quiz"
+    },
+    "languages": {
+      "default": "default",
+      "remove": "Remove {language}",
+      "add": "Add a language…",
+      "other-code": "Other code (e.g. pt-BR)",
+      "add-code": "Add"
+    },
+    "game-status": {
+      "lobby": "Lobby",
+      "running": "Live",
+      "finished": "Finished"
+    },
+    "games": {
+      "title": "Games",
+      "description": "Every time you play a quiz. Open games still accept players.",
+      "open": "Open games",
+      "history": "History",
+      "col-quiz": "Quiz",
+      "col-code": "Code",
+      "col-status": "Status",
+      "col-teams": "Teams",
+      "col-started": "Started",
+      "col-actions": "Actions",
+      "host": "Host",
+      "big-screen": "Big screen",
+      "end": "End game",
+      "end-title": "End game {code}?",
+      "end-body": "Players can no longer join or answer. Scores are kept.",
+      "empty-title": "No games yet",
+      "empty-body": "Start a game from one of your quizzes; it shows up here.",
+      "to-quizzes": "Go to quizzes"
+    },
+    "editor": {
+      "tabs": "Quiz sections",
+      "tab-questions": "Questions",
+      "tab-settings": "Settings",
+      "tab-games": "Games",
+      "summary": "{count, plural, one {# question} other {# questions}}",
+      "start-game": "Start game",
+      "resume-game": "Resume game",
+      "start-blocked": "Complete all questions first ({count} left)",
+      "saving": "Saving…",
+      "saved": "All changes saved",
+      "save-failed": "Not saved, retry",
+      "retry": "Retry",
+      "locked-title": "A game is running",
+      "locked-body": "You can still fix texts and answers, but adding, removing and reordering questions waits until you end the game under Games.",
+      "incomplete-notice": "{count, plural, one {# question still needs} other {# questions still need}} text, answers or clips before you can start a game.",
+      "empty-title": "No questions yet",
+      "empty-body": "Start with a multiple-choice question; you can turn it into a video question later.",
+      "add-first": "Add the first question",
+      "add-question": "Question",
+      "add-video": "Video question",
+      "untitled": "Untitled question",
+      "incomplete": "Incomplete",
+      "complete": "Complete",
+      "question-number": "Question {number}",
+      "move-up": "Move up",
+      "move-down": "Move down",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "delete-title": "Delete question {number}?",
+      "delete-body": "The question and all its translations are removed. Scores of finished games stay the same.",
+      "type": "Type",
+      "type-abcd": "Multiple choice",
+      "type-video": "Video",
+      "duration": "Time limit (seconds)",
+      "duration-hint": "5 to 600 seconds",
+      "language": "Language",
+      "question-text": "Question",
+      "question-placeholder": "What do you want to ask?",
+      "answers": "Answers",
+      "answers-hint": "Click a letter to mark the correct answer. It is the same in every language.",
+      "mark-correct": "Mark as correct",
+      "mark-correct-letter": "Answer {letter} is correct",
+      "answer-letter": "Answer {letter}",
+      "answer-placeholder": "Answer {letter}",
+      "start-clip": "Start clip",
+      "start-clip-hint": "Plays on the big screen before the question.",
+      "end-clip": "End clip",
+      "end-clip-hint": "Reveals the answer after the timer.",
+      "no-games-title": "Not played yet",
+      "no-games-body": "Games of this quiz show up here once you start one."
+    },
+    "clips": {
+      "source": "Clip source",
+      "provider-url": "Link",
+      "remove": "Remove clip",
+      "loading": "Loading…",
+      "close": "Close",
+      "change": "Change",
+      "jellyfin-not-connected": "Jellyfin is not connected",
+      "jellyfin-not-connected-body": "Connect your server once to pick videos from it.",
+      "to-settings": "Go to Video sources",
+      "jellyfin-search": "Search your Jellyfin library",
+      "jellyfin-recent": "Recently added",
+      "jellyfin-none": "No videos found.",
+      "jellyfin-unknown": "Video not found on your server",
+      "youtube-link": "YouTube link or video id",
+      "youtube-invalid": "This is not a YouTube video link.",
+      "youtube-open": "Open on YouTube",
+      "start-time": "Start at",
+      "end-time": "Stop at",
+      "end-time-placeholder": "end of video",
+      "time-invalid": "Use seconds or m:ss, e.g. 1:30.",
+      "time-order": "The stop time must be after the start time.",
+      "url": "Video URL",
+      "url-hint": "A public MP4 or WebM file, or an HLS playlist (.m3u8).",
+      "url-invalid": "Enter a full http(s) link."
+    },
+    "settings-tab": {
+      "general": "General",
+      "title": "Quiz name",
+      "save": "Save",
+      "saved": "Saved.",
+      "languages": "Languages",
+      "languages-body": "Players choose one of these languages when they join. The first one is the default.",
+      "save-languages": "Save languages",
+      "remove-languages-title": "Remove languages?",
+      "remove-languages-body": "All question texts in {languages} will be deleted.",
+      "remove-languages-confirm": "Remove and delete texts",
+      "danger": "Danger zone",
+      "delete-title": "Delete this quiz",
+      "delete-body": "{games, plural, =0 {Removes the quiz and its questions.} one {Removes the quiz, its questions and # game.} other {Removes the quiz, its questions and # games.}}",
+      "delete": "Delete quiz",
+      "delete-confirm-title": "Delete “{title}”?",
+      "delete-confirm-body": "{games, plural, =0 {This cannot be undone.} one {This also deletes # game with its teams and scores. This cannot be undone.} other {This also deletes # games with their teams and scores. This cannot be undone.}}"
+    },
+    "video-sources": {
+      "description": "Where the clips of your video questions come from. You choose the source per clip in the question editor.",
+      "connected": "Connected",
+      "not-connected": "Not connected",
+      "security": "Your key is encrypted and only used on our server; browsers never see it.",
+      "no-setup": "No setup",
+      "url-title": "Video link",
+      "url-body": "Any public MP4, WebM or HLS link works, for example from your own storage or CDN."
+    }
+  }
+}

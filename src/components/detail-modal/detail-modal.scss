@@ -1,0 +1,185 @@
+$blur-default: 10px;
+
+@mixin supports-backdrop-filter {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @content;
+  }
+}
+
+@mixin blur-overlay($radius: $blur-default, $overlay-color: transparent) {
+  position: relative;
+
+  &:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: $overlay-color;
+
+    @include supports-backdrop-filter {
+      -webkit-backdrop-filter: blur(#{$radius});
+      backdrop-filter: blur(#{$radius});
+    }
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.detail-modal {
+  @include blur-overlay(12px, rgba(0, 0, 0, 0.3));
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+
+  &__modal {
+    position: relative;
+    background: rgba(239, 239, 239, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(238, 238, 255, 0.2);
+    padding: var(--gap-spacing);
+    border-radius: 24px;
+    max-inline-size: calc(100vw - var(--gap-spacing));
+    max-block-size: calc(100vh - var(--gap-spacing));
+    max-block-size: calc(100dvh - var(--gap-spacing));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-spacing);
+    margin: 0 auto;
+
+    @media screen and (min-width: 700px) {
+      flex-direction: row;
+    }
+
+    &--small {
+      max-inline-size: 450px;
+    }
+  }
+
+  &__close-button {
+    position: absolute;
+    z-index: 2;
+    background: rgba(239, 239, 239, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(238, 238, 255, 0.2);
+    right: calc(var(--gap-spacing) / 2);
+    top: calc(var(--gap-spacing) / 2);
+    inline-size: calc(25px + var(--gap-spacing));
+    block-size: calc(25px + var(--gap-spacing));
+
+    padding: calc(var(--gap-spacing) / 2);
+
+    border-radius: 24px;
+  }
+
+  &__content {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__content-information {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: calc(var(--gap-spacing) / 2);
+
+    @media screen and (min-width: 700px) {
+      max-inline-size: 300px;
+    }
+  }
+
+  &__description {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap-spacing) / 6);
+    inline-size: 100%;
+
+    p {
+      text-align: left;
+    }
+
+    .form {
+      margin-top: calc(var(--gap-spacing) / 2);
+
+      .form-item {
+        inline-size: 100%;
+      }
+    }
+  }
+
+  &__navigation {
+    position: absolute;
+    bottom: calc(var(--gap-spacing) / 2);
+    right: calc(var(--gap-spacing) / 2);
+    padding: calc(var(--gap-spacing) / 2);
+    background: rgba(239, 239, 239, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(238, 238, 255, 0.2);
+    border-radius: 20px;
+    display: flex;
+    gap: calc(var(--gap-spacing) / 4);
+
+    .button {
+      &:disabled {
+        color: var(--brown-300);
+      }
+    }
+  }
+
+  &--dark {
+    &:before {
+      background: rgba(8, 9, 16, 0.55);
+    }
+
+    .detail-modal__modal {
+      color: #e9eaf2;
+      background: rgba(23, 26, 41, 0.92);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.6);
+    }
+
+    .detail-modal__close-button,
+    .detail-modal__navigation {
+      --button-primary-color: #fff;
+      --button-primary-hover-color: #c9cbe0;
+      color: #e9eaf2;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+
+      .button:disabled {
+        color: rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    h4,
+    p {
+      color: inherit;
+    }
+
+    .video-detail-modal__description {
+      color: rgba(233, 234, 242, 0.85);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+  }
+}

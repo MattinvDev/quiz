@@ -1,0 +1,16 @@
+.container {
+  inline-size: calc(100% - var(--gap-spacing) * 2);
+  max-inline-size: clamp(1050px, calc(40vw + 180px), 2400px);
+  margin: 0 auto;
+
+  &--flex {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-spacing);
+  }
+
+  &--centered {
+    justify-content: center;
+    align-items: center;
+  }
+}

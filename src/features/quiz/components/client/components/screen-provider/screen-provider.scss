@@ -1,0 +1,43 @@
+@use '../../../../styling/quiz-glass' as quiz;
+
+// Restyles the shared `DetailModal` with the wedding quiz's glassmorphism look so it matches
+// the active quiz theme (blue/yellow/red/purple) instead of the site's default light modal.
+// Applied via the `className` prop on `DetailModal`, so we target its existing BEM elements
+// as descendants rather than redefining the whole component.
+.quiz-confirm-modal {
+  .detail-modal__modal {
+    @include quiz.quiz-glass($tint: 20%, $opacity: 90%, $blur: 24px, $shadow: 0 8px 32px rgba(0, 0, 0, 0.25));
+    background: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 20%, black 45%);
+  }
+
+  .detail-modal__close-button {
+    background: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 20%, black 45%);
+
+    svg {
+      color: var(--white);
+    }
+  }
+
+  .button {
+    &--outlined {
+      --button-primary-color: var(--white);
+      --button-border-radius: 16px;
+    }
+  }
+
+  .text-block {
+    margin-block-start: var(--gap-spacing);
+
+    h1,
+    p {
+      color: var(--white);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: calc(var(--gap-spacing) / 2);
+    margin-block-start: var(--gap-spacing);
+  }
+}

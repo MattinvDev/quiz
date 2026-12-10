@@ -1,0 +1,175 @@
+@use '../../../styling/quiz-glass' as quiz;
+
+.quiz-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 0.6vw, 18px);
+  margin: 0 auto;
+
+  &__ring-wrapper {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: clamp(100px, 6vw, 240px);
+    height: clamp(100px, 6vw, 240px);
+  }
+
+  &__ring-svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  &__ring-track {
+    stroke: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 35%, white 65%);
+    opacity: 0.5;
+  }
+
+  &__ring-progress {
+    stroke: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 75%, black 25%);
+    transition:
+      stroke-dashoffset 0.85s linear,
+      stroke 0.5s ease;
+  }
+
+  &__inner {
+    @include quiz.quiz-glass($tint: 25%, $opacity: 100%, $blur: 10px, $shadow: 0 2px 16px rgba(0, 0, 0, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(72px, 4.4vw, 180px);
+    height: clamp(72px, 4.4vw, 180px);
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+    transition:
+      background 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+
+  &__number {
+    position: absolute;
+    font-size: clamp(1.875rem, 1.1vw + 1rem, 4.25rem);
+    font-weight: 700;
+    color: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 75%, black 25%);
+    line-height: 1;
+    transition: color 0.5s ease;
+  }
+
+  @media screen and (min-width: 3000px) {
+    &__ring-wrapper {
+      width: clamp(240px, 8vw, 360px);
+      height: clamp(240px, 8vw, 360px);
+    }
+
+    &__inner {
+      width: clamp(180px, 5.8vw, 280px);
+      height: clamp(180px, 5.8vw, 280px);
+    }
+
+    &__number {
+      font-size: clamp(3rem, 1.8vw + 1rem, 6rem);
+    }
+  }
+
+  &__label {
+    font-size: var(--font-size);
+    font-weight: 600;
+    color: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 40%, black 60%);
+    transition: color 0.5s ease;
+  }
+
+  // Compact variant — a small pill (ring badge + label beside it) for tight spaces, e.g. the mobile
+  // answer screen, where the full-size ring would dominate the layout.
+  &--compact {
+    flex-direction: row;
+    gap: clamp(7px, 0.48vw, 12px);
+
+    .quiz-countdown__ring-wrapper {
+      width: clamp(48px, 2.88vw, 72px);
+      height: clamp(48px, 2.88vw, 72px);
+    }
+
+    .quiz-countdown__inner {
+      width: clamp(36px, 2.16vw, 55px);
+      height: clamp(36px, 2.16vw, 55px);
+    }
+
+    .quiz-countdown__number {
+      font-size: clamp(0.96rem, 0.42vw + 0.66rem, 1.5rem);
+    }
+
+    .quiz-countdown__label {
+      font-size: clamp(0.75rem, 0.18vw + 0.6rem, 0.9rem);
+      letter-spacing: 0.03em;
+    }
+
+    @media screen and (min-width: 3000px) {
+      .quiz-countdown__ring-wrapper {
+        width: clamp(72px, 3.6vw, 101px);
+        height: clamp(72px, 3.6vw, 101px);
+      }
+
+      .quiz-countdown__inner {
+        width: clamp(55px, 2.64vw, 77px);
+        height: clamp(55px, 2.64vw, 77px);
+      }
+
+      .quiz-countdown__number {
+        font-size: clamp(1.32rem, 0.6vw + 0.84rem, 1.92rem);
+      }
+    }
+  }
+
+  // Warning state — ~40% time left
+  &--warning {
+    .quiz-countdown__ring-progress {
+      stroke: var(--orange);
+    }
+
+    .quiz-countdown__inner {
+      @include quiz.quiz-glass($base-color: var(--orange), $tint: 60%, $opacity: 90%, $blur: 10px);
+    }
+
+    .quiz-countdown__number {
+      color: color-mix(in srgb, var(--orange) 75%, black 25%);
+    }
+
+    .quiz-countdown__label {
+      color: color-mix(in srgb, var(--orange) 40%, black 60%);
+    }
+  }
+
+  // Critical state — ≤15% time or ≤5 s
+  &--critical {
+    .quiz-countdown__ring-progress {
+      stroke: var(--quiz-red-600);
+    }
+
+    .quiz-countdown__inner {
+      @include quiz.quiz-glass($base-color: var(--quiz-red), $tint: 80%, $opacity: 90%, $blur: 10px);
+      animation: quiz-countdown-pulse 0.75s ease-in-out infinite;
+    }
+
+    .quiz-countdown__number {
+      color: var(--white);
+    }
+
+    .quiz-countdown__label {
+      color: var(--quiz-red-600);
+    }
+  }
+
+  @keyframes quiz-countdown-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+}

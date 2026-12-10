@@ -1,0 +1,122 @@
+'use client';
+
+import { useMutation } from '@tanstack/react-query';
+import { Trash2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+
+import { languageLabel } from '@/i18n/config';
+import { apiRequest } from '@/lib/api/client';
+import type { EditorQuiz } from '@/types/editor';
+import { okResponseSchema } from '@/types/quiz';
+
+import LanguagePicker from '../quizzes/language-picker';
+import AdminButton from '../ui/admin-button';
+import Card from '../ui/card';
+import ConfirmDialog from '../ui/confirm-dialog';
+import { InputField } from '../ui/field';
+import { ErrorNotice, Notice } from '../ui/notice';
+
+type QuizSettingsProps = {
+  quiz: EditorQuiz;
+  gameCount: number;
+  onSave: (patch: { title?: string; languages?: string[] }) => Promise<unknown>;
+};
+
+/** Title, content languages and deleting the quiz. */
+const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
+  const t = useTranslations('admin.settings-tab');
+  const router = useRouter();
+  const [title, setTitle] = useState(quiz.title);
+  const [languages, setLanguages] = useState(quiz.languages);
+  const [confirmLanguages, setConfirmLanguages] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const save = useMutation({ mutationFn: onSave });
+  const remove = useMutation({
+    mutationFn: () => apiRequest(`/api/quizzes/${quiz.id}`, okResponseSchema, { method: 'DELETE' }),
+    onSuccess: () => {
+      router.push('/dashboard/quizzes');
+      router.refresh();
+    },
+  });
+  const removed = quiz.languages.filter((code) => !languages.includes(code));
+  const languagesChanged = languages.join() !== quiz.languages.join();
+
+  return (
+    <div className="admin-stack quiz-settings">
+      {save.isError && <ErrorNotice error={save.error} />}
+      {save.isSuccess && <Notice tone="success">{t('saved')}</Notice>}
+      <Card title={t('general')}>
+        <form
+          className="quiz-settings__row"
+          onSubmit={(event) => {
+            event.preventDefault();
+            save.mutate({ title: title.trim() });
+          }}>
+          <InputField
+            label={t('title')}
+            value={title}
+            maxLength={200}
+            required
+            onChange={(event) => setTitle(event.target.value)}
+          />
+          <AdminButton
+            type="submit"
+            variant="primary"
+            disabled={save.isPending || !title.trim() || title.trim() === quiz.title}>
+            {t('save')}
+          </AdminButton>
+        </form>
+      </Card>
+      <Card title={t('languages')}>
+        <div className="admin-stack">
+          <p className="quiz-settings__muted">{t('languages-body')}</p>
+          <LanguagePicker value={languages} onChange={setLanguages} disabled={save.isPending} />
+          <div>
+            <AdminButton
+              variant="primary"
+              disabled={save.isPending || !languagesChanged}
+              onClick={() => (removed.length > 0 ? setConfirmLanguages(true) : save.mutate({ languages }))}>
+              {t('save-languages')}
+            </AdminButton>
+          </div>
+        </div>
+      </Card>
+      <Card title={t('danger')} className="quiz-settings__danger">
+        <div className="quiz-settings__row">
+          <div>
+            <strong>{t('delete-title')}</strong>
+            <p className="quiz-settings__muted">{t('delete-body', { games: gameCount })}</p>
+          </div>
+          <AdminButton variant="danger" icon={Trash2} onClick={() => setConfirmDelete(true)}>
+            {t('delete')}
+          </AdminButton>
+        </div>
+        {remove.isError && <ErrorNotice error={remove.error} />}
+      </Card>
+      <ConfirmDialog
+        open={confirmLanguages}
+        title={t('remove-languages-title')}
+        confirmLabel={t('remove-languages-confirm')}
+        destructive
+        pending={save.isPending}
+        onClose={() => setConfirmLanguages(false)}
+        onConfirm={() => save.mutate({ languages }, { onSettled: () => setConfirmLanguages(false) })}>
+        {t('remove-languages-body', { languages: removed.map(languageLabel).join(', ') })}
+      </ConfirmDialog>
+      <ConfirmDialog
+        open={confirmDelete}
+        title={t('delete-confirm-title', { title: quiz.title })}
+        confirmLabel={t('delete')}
+        destructive
+        pending={remove.isPending}
+        onClose={() => setConfirmDelete(false)}
+        onConfirm={() => remove.mutate()}>
+        {t('delete-confirm-body', { games: gameCount })}
+      </ConfirmDialog>
+    </div>
+  );
+};
+
+export default QuizSettings;

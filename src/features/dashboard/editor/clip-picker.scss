@@ -1,0 +1,220 @@
+.clip-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-inline-size: 0;
+  padding: 16px;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-lg);
+  background: var(--a-surface-2);
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    > div {
+      flex: 1;
+    }
+
+    h3 {
+      font-size: 14px;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--a-text-3);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 9px;
+    color: var(--a-accent-text);
+    background: var(--a-accent-soft);
+
+    svg {
+      inline-size: 17px;
+      block-size: 17px;
+    }
+  }
+
+  &__muted {
+    font-size: 13px;
+    color: var(--a-text-3);
+  }
+
+  &__jellyfin,
+  &__youtube {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__selected {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border: 1px solid var(--a-border);
+    border-radius: var(--a-radius);
+    background: var(--a-surface);
+  }
+
+  &__selected-poster {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 68px;
+    border-radius: 6px;
+    object-fit: cover;
+    color: var(--a-text-3);
+    background: var(--a-surface-3);
+  }
+
+  &__selected-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    strong,
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span {
+      font-size: 12px;
+      color: var(--a-text-3);
+    }
+  }
+
+  &__search {
+    position: relative;
+
+    svg {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 10px;
+      inline-size: 16px;
+      block-size: 16px;
+      color: var(--a-text-3);
+      transform: translateY(-50%);
+    }
+
+    .admin-control {
+      padding-inline-start: 34px;
+    }
+  }
+
+  &__results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 10px;
+    max-block-size: 360px;
+    margin: 0;
+    padding: 2px;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    inline-size: 100%;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: var(--a-radius);
+    font: inherit;
+    text-align: start;
+    color: var(--a-text);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--a-surface-3);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--a-accent);
+      background: var(--a-accent-soft);
+    }
+
+    strong {
+      display: -webkit-box;
+      overflow: hidden;
+      margin-block-start: 4px;
+      font-size: 12px;
+      line-height: 1.3;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    span {
+      overflow: hidden;
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--a-text-3);
+    }
+  }
+
+  &__result-poster {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 6px;
+    object-fit: cover;
+    color: var(--a-text-3);
+    background: var(--a-surface-3);
+  }
+
+  &__times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  &__youtube-preview {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    inline-size: min(100%, 280px);
+    border-radius: var(--a-radius);
+
+    img {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    span {
+      position: absolute;
+      inset-block-end: 8px;
+      inset-inline-start: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    svg {
+      inline-size: 12px;
+      block-size: 12px;
+    }
+  }
+}

@@ -1,0 +1,158 @@
+@use '../../../../../styling/quiz-glass' as quiz;
+
+.speed-podium {
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__title {
+    h1 {
+      color: var(--white) !important;
+      animation-name: speed-podium-title;
+      animation-duration: 0.8s;
+      animation-timing-function: ease-out;
+      animation-iteration-count: 1;
+      animation-fill-mode: both;
+      animation-delay: 0.15s;
+    }
+
+    @keyframes speed-podium-title {
+      0% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.98);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--gap-spacing) / 1.3) calc(var(--gap-spacing) / 2);
+    margin-top: calc(var(--gap-spacing) * 1.25);
+    inline-size: 100%;
+    align-items: stretch;
+  }
+
+  &__card {
+    --_glow: rgba(45, 31, 19, 0.3);
+
+    position: relative;
+    display: flex;
+    border-radius: 24px;
+    text-align: center;
+    overflow: hidden;
+    min-block-size: 220px;
+    box-shadow: 0 0 16px var(--_glow);
+    // Own compositor layer so the emoji/card wiggle animations are pure GPU
+    // transform work - large overlapping box-shadow blurs between neighboring
+    // cards otherwise force the browser to "squash" them onto a shared layer,
+    // making every animation stutter.
+    will-change: transform;
+
+    &--slowest {
+      --_glow: rgba(74, 138, 56, 0.4);
+      background: linear-gradient(155deg, #eaf7df 0%, #b9dfa0 35%, #6fa651 72%, #3c6b2a 100%);
+    }
+
+    &--middle {
+      --_glow: rgba(91, 62, 148, 0.35);
+      background: linear-gradient(155deg, #f5f0ff 0%, #d8c8f5 35%, #9b7fd4 72%, #5b3e94 100%);
+    }
+
+    &--fastest {
+      --_glow: rgba(178, 60, 30, 0.4);
+      background: linear-gradient(155deg, #ffefe3 0%, #ffc9a7 35%, #e2734a 72%, #8a3018 100%);
+    }
+
+    &--highlight {
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.6),
+        0 0 16px var(--_glow);
+    }
+  }
+
+  &__card-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 16px 16px;
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    inline-size: 100%;
+    block-size: 100%;
+    will-change: transform;
+
+    .speed-podium__card--slowest & {
+      @include quiz.quiz-glass($base-color: #6fa651, $tint: 45%, $opacity: 78%, $blur: 16px, $border-opacity: 0%);
+      color: #2b5220;
+    }
+
+    .speed-podium__card--middle & {
+      @include quiz.quiz-glass($base-color: #9b7fd4, $tint: 45%, $opacity: 78%, $blur: 16px, $border-opacity: 0%);
+      color: #4d3470;
+    }
+
+    .speed-podium__card--fastest & {
+      @include quiz.quiz-glass($base-color: #e2734a, $tint: 45%, $opacity: 78%, $blur: 16px, $border-opacity: 0%);
+      color: #7a2828;
+    }
+  }
+
+  &__card-emoji {
+    font-size: clamp(3.5rem, 2vw + 1rem, 5.5rem);
+    line-height: 1;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+    will-change: transform;
+  }
+
+  &__card-label {
+    font-size: clamp(0.6875rem, 0.15vw + 0.625rem, 0.875rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+  }
+
+  &__card-name {
+    inline-size: 100%;
+    padding-inline: 4px;
+    font-size: clamp(1.375rem, 0.8vw + 0.875rem, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: currentColor;
+  }
+
+  &__card-time {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: clamp(0.75rem, 0.2vw + 0.625rem, 0.9375rem);
+    font-weight: 700;
+    line-height: 1;
+    color: currentColor;
+
+    .speed-podium__card--slowest & {
+      background: rgba(43, 82, 32, 0.18);
+    }
+
+    .speed-podium__card--middle & {
+      background: rgba(77, 52, 112, 0.15);
+    }
+
+    .speed-podium__card--fastest & {
+      background: rgba(122, 40, 40, 0.15);
+    }
+  }
+}

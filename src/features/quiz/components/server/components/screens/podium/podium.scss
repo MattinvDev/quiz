@@ -1,0 +1,245 @@
+@use '../../../../../styling/quiz-glass' as quiz;
+
+.podium {
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--gap-spacing);
+
+  &__title {
+    h1 {
+      animation-name: quirky-title;
+      animation-duration: 1s;
+      animation-timing-function: ease-out;
+      animation-iteration-count: 1;
+      animation-fill-mode: both;
+      animation-delay: 0.2s;
+      color: var(--white) !important;
+    }
+
+    @keyframes quirky-title {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.5) rotate(0deg);
+        letter-spacing: normal;
+      }
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'second first third';
+    align-items: end;
+    gap: var(--gap-spacing);
+    margin-top: calc(var(--gap-spacing) / 2);
+    block-size: 240px;
+    inline-size: 100%;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 5px;
+    border-radius: 26px;
+    overflow: hidden;
+    isolation: isolate;
+    // Own compositor layer so the infinite y-bob animation is pure GPU
+    // transform work, independent of sibling cards.
+    will-change: transform;
+    text-align: center;
+    block-size: 100%;
+
+    &--first {
+      grid-area: first;
+      block-size: 240px;
+      margin-block-end: 40px;
+      background: linear-gradient(155deg, #fff6da 0%, var(--gold-300) 35%, #cf9a2e 72%, #8a5f12 100%);
+      // Kept tight enough to stay clear of neighboring cards - a glow radius
+      // that spills into an adjacent card's paint area forces the browser to
+      // "squash" both onto one shared layer, killing the transform's GPU
+      // acceleration and making the animation stutter/appear stuck.
+      box-shadow: 0 0 18px rgba(223, 171, 38, 0.4);
+    }
+
+    &--second {
+      grid-area: second;
+      block-size: 220px;
+      background: linear-gradient(155deg, #ffffff 0%, var(--silver-300) 35%, #b9c0d6 72%, #6d7690 100%);
+      box-shadow: 0 0 14px rgba(183, 191, 209, 0.4);
+    }
+
+    &--third {
+      grid-area: third;
+      block-size: 200px;
+      background: linear-gradient(155deg, #ffe9d4 0%, var(--bronze-300) 35%, #c98a5c 72%, #7a4a2c 100%);
+      box-shadow: 0 0 12px rgba(181, 117, 79, 0.4);
+    }
+  }
+
+  &__card-content {
+    @include quiz.quiz-glass($tint: 35%, $opacity: 78%, $blur: 16px, $border-opacity: 60%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 14px 16px;
+    border-radius: 21px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    inline-size: 100%;
+    block-size: 100%;
+
+    .podium__card--first & {
+      @include quiz.quiz-glass(
+        $base-color: var(--gold-300),
+        $tint: 45%,
+        $opacity: 78%,
+        $blur: 16px,
+        $border-opacity: 60%
+      );
+      color: var(--gold-700);
+    }
+
+    .podium__card--second & {
+      @include quiz.quiz-glass(
+        $base-color: var(--silver-300),
+        $tint: 45%,
+        $opacity: 78%,
+        $blur: 16px,
+        $border-opacity: 60%
+      );
+      color: var(--silver-700);
+    }
+
+    .podium__card--third & {
+      @include quiz.quiz-glass(
+        $base-color: var(--bronze-300),
+        $tint: 45%,
+        $opacity: 78%,
+        $blur: 16px,
+        $border-opacity: 60%
+      );
+      color: var(--bronze-700);
+    }
+  }
+
+  &__rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 52px;
+    block-size: 52px;
+    border-radius: 999px;
+    background: var(--brown-600);
+    color: var(--beige-200);
+    font-size: clamp(1rem, 0.5vw + 0.75rem, 1.5rem);
+    font-weight: 700;
+    line-height: 1;
+
+    &--gold {
+      background: linear-gradient(180deg, var(--gold-300) 0%, #dfab26 100%);
+      color: var(--gold-700);
+      /* 0 offset on X and Y creates the glow */
+      box-shadow: 0 0 18px rgba(173, 124, 4, 0.5);
+    }
+
+    &--silver {
+      background: linear-gradient(180deg, var(--silver-300) 0%, #b7bfd1 100%);
+      color: var(--silver-700);
+      box-shadow: 0 0 18px rgba(104, 114, 140, 0.4);
+    }
+
+    &--bronze {
+      background: linear-gradient(180deg, var(--bronze-300) 0%, #b5754f 100%);
+      color: var(--bronze-700);
+      box-shadow: 0 0 18px rgba(129, 77, 47, 0.45);
+    }
+  }
+
+  &__name {
+    inline-size: 100%;
+    padding-inline: 6px;
+    font-size: clamp(1.125rem, 0.65vw + 0.95rem, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: currentColor;
+  }
+
+  &__score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: var(--brown-600);
+    color: var(--beige-200);
+    font-size: clamp(0.75rem, 0.2vw + 0.65rem, 0.875rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-block: auto 0;
+
+    &--gold {
+      background: linear-gradient(180deg, #ffd85f 0%, #d59a17 100%);
+      color: #5a3f0f;
+      box-shadow: 0 6px 14px rgba(173, 124, 4, 0.32);
+    }
+
+    &--silver {
+      background: linear-gradient(180deg, #f0f3ff 0%, #aeb7cb 100%);
+      color: #414a5e;
+      box-shadow: 0 6px 14px rgba(104, 114, 140, 0.25);
+    }
+
+    &--bronze {
+      background: linear-gradient(180deg, #f4d2b7 0%, #aa6d48 100%);
+      color: #5e3720;
+      box-shadow: 0 6px 14px rgba(129, 77, 47, 0.25);
+    }
+  }
+
+  &__confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  &__confetti-piece {
+    position: absolute;
+    top: -18px;
+    inline-size: 10px;
+    block-size: 18px;
+    border-radius: 999px;
+    opacity: 0;
+    animation-name: podium-confetti-fall;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: forwards;
+  }
+}
+
+@keyframes podium-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(180px) rotate(720deg);
+  }
+}

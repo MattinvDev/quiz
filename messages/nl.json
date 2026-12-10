@@ -1,0 +1,434 @@
+{
+  "home": {
+    "title": "Quiz",
+    "intro": "Doe mee aan een live quiz met je telefoon, of host je eigen quiz.",
+    "code-label": "Spelcode",
+    "join": "Doe mee",
+    "host": "Host een quiz"
+  },
+  "join": {
+    "title": "Doe mee met de quiz",
+    "team-name": "Teamnaam",
+    "language": "Taal",
+    "submit": "Doe mee",
+    "required": "Dit veld is verplicht",
+    "not-found": "Er is geen actief spel met deze code."
+  },
+  "auth": {
+    "sign-in": "Inloggen",
+    "sign-up": "Account aanmaken",
+    "sign-out": "Uitloggen",
+    "name": "Naam",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "password-hint": "Minimaal 10 tekens",
+    "no-account": "Nog geen account?",
+    "have-account": "Heb je al een account?",
+    "failed": "Dat lukte niet: {message}"
+  },
+  "dashboard": {
+    "join-code": "Spelcode"
+  },
+  "quiz": {
+    "inactive": {
+      "title": "Spel niet actief",
+      "subtitle": "Deze spelsessie is niet meer actief.",
+      "return-to-home": "Terug naar homescreen",
+      "description": "This game session is no longer active."
+    },
+    "teams": {
+      "title": "Teams",
+      "title-with-scores": "Huidige ranglijst",
+      "show-teams": "Toon teams",
+      "start-game": "Start spel",
+      "continue": "Ga verder",
+      "no-teams": "Er zijn nog geen teams om te tonen..."
+    },
+    "podium": {
+      "look-at-main-screen": "Blijf nog even naar het hoofdscherm kijken...",
+      "title": "Eindresultaat",
+      "reveal-third": "Toon 3e plaats",
+      "reveal-second": "Toon 2e plaats",
+      "reveal-first": "Toon 1e plaats",
+      "show-speed-podium": "Snelheidsprijzen 🏁",
+      "you-finished": "Jullie zijn geindigd op {position}.",
+      "position-first": "de 1e plaats",
+      "position-second": "de 2e plaats",
+      "position-third": "de 3e plaats",
+      "position-last": "de laatste plaats",
+      "position-nth": "plek #{position}",
+      "position-unknown": "een mysterieuze plek",
+      "quote-first": "Absolute kampioenen. Laat ook nog iets over voor de rest.",
+      "quote-second": "Jullie zaten er echt heel dicht op.",
+      "quote-third": "Wow... helemaal niet slecht...",
+      "quote-last": "Hebben jullie eigenlijk geprobeerd te winnen?",
+      "quote-mid": "Prima gedaan. De onderhandeling over opscheprechten is geopend.",
+      "quote-generic": "Jullie doen mee, en dat telt ook."
+    },
+    "speed-podium": {
+      "title": "Snelheidsprijzen 🏁",
+      "slowest": "Langzaamste speler",
+      "fastest": "Snelste speler",
+      "middle": "Middenmoot",
+      "look-at-main-screen": "Blijf nog even naar het hoofdscherm kijken...",
+      "reveal-slowest": "Toon langzaamste 🐌",
+      "reveal-fastest": "Toon snelste 🏎️",
+      "show-corrections": "Toon correcties 📊",
+      "end-game": "Spel beëindigen",
+      "end-game-title": "Weet je het zeker?",
+      "end-game-description": "Hiermee beëindig je de quiz voor iedereen en zetten we het spel op inactief.",
+      "cancel": "Annuleren",
+      "confirm-end-game": "Ja, beëindig het spel",
+      "you-are-slowest": "Jullie waren de langzaamste! 🐌",
+      "you-are-fastest": "Jullie waren de snelste! 🏎️",
+      "you-are-both": "Jullie waren zowel de langzaamste als de snelste! 🐌🏎️",
+      "you-are-neither": "Jullie waren niet de snelste of langzaamste!"
+    },
+    "corrections": {
+      "title": "Wacht even!",
+      "slowest-loses": "Langzaamste verliest",
+      "fastest-gains": "Snelste wint",
+      "affected-players": "Puntenwijzigingen:",
+      "before": "Voor",
+      "after": "Na",
+      "apply-corrections": "Pas puntenwijzigingen toe",
+      "confirm-title": "Wijzigingen toepassen?",
+      "confirm-description": "Dit werkt de punten bij op basis van snelheidsbonussen/straffen.",
+      "cancel": "Annuleren",
+      "confirm": "Wijzigingen toepassen",
+      "show-ultimate-winner": "Toon de uiteindelijke winnaar 🏆",
+      "ultimate-winner-is": "De uiteindelijke winnaar is",
+      "you-lost-points": "Je verliest {points} punten! 🐌",
+      "you-gained-points": "Je wint {points} punten! 🏎️",
+      "you-are-unaffected": "Jullie waren niet de snelste of langzaamste, dus geen wijzigingen voor jullie.",
+      "end-game": "End game",
+      "end-game-title": "Are you sure?",
+      "end-game-description": "This will end the quiz session for everyone and mark the game as inactive.",
+      "confirm-end-game": "Yes, end the game"
+    },
+    "ultimate-winner": {
+      "title": "De uiteindelijke winnaar is...",
+      "you-won": "Jullie zijn de uiteindelijke winnaar! 🏆"
+    },
+    "team-overview": {
+      "title": "Teamnamen",
+      "title-with-scores": "Huidige ranglijst",
+      "final-results": "Eindresultaat",
+      "scan-to-join": "Scan om mee te doen"
+    },
+    "server-question": {
+      "title": "Vraag {question}",
+      "start-timer": "Start timer",
+      "timer-running": "Timer loopt..."
+    },
+    "countdown": {
+      "seconds-left": "seconden over",
+      "time-is-up": "tijd is op"
+    },
+    "answers": {
+      "submit": "Verstuur",
+      "submitted": "Antwoord verstuurd",
+      "assisted-submit": "We hebben je geholpen met het versturen van je geselecteerde antwoord... laten we kijken of het goed was.",
+      "too-late": "Je was te laat.",
+      "too-late-with-answers": "Je was te laat — de juiste antwoorden worden hieronder getoond.",
+      "correct": "Goed gedaan! Dit antwoord is correct.",
+      "wrong": "Helaas, dit antwoord is niet correct.",
+      "fun-facts": {
+        "timed-out": "Je hebt niet eens op tijd geantwoord... de rest staat nu op je te wachten.",
+        "same-answer-one": "Jullie en Team {teamName} hadden precies hetzelfde antwoord!",
+        "same-answer-multiple": "Je stond er niet alleen voor — {count} andere teams kozen hetzelfde antwoord als jij.",
+        "only-correct": "Jullie waren het ENIGE team dat dit goed had. Neem een buiging. 🏆",
+        "everyone-correct": "Iedereen had dit goed — deze ronde geen opscheprechten.",
+        "only-wrong": "Niet lelijk bedoeld, maar jullie zijn het enige team dat dit fout had...",
+        "everyone-wrong": "Plot twist: helemaal niemand had dit goed.",
+        "unique-answer-correct": "Jullie gingen de gok aan met een antwoord dat niemand anders koos... en het pakte goed uit!",
+        "unique-answer-wrong": "Jullie waren het enige team dat dat antwoord koos. Gedurfd — het pakte niet goed uit.",
+        "slowest": "Misschien een tandje erbij? Jullie zijn nu het langzaamste team, iedereen wacht op jullie 🐌",
+        "fastest": "Bliksemsnel! Jullie zijn op dit moment het snelste team ⚡"
+      }
+    },
+    "leave-quiz": {
+      "title": "Weet je het zeker?",
+      "description": "Als je teruggaat, verlaat je de quiz.",
+      "cancel": "Annuleren",
+      "confirm": "Ja, verlaat de quiz"
+    },
+    "host": "Host screen",
+    "waiting-for-game": "Please wait for the game to start...",
+    "scan-to-join": "Scan to join the game",
+    "opponents": {
+      "title": "Your opponents"
+    },
+    "question": {
+      "question": "Question {indicationNr}",
+      "look-at-screen": "There is nothing to do here now...",
+      "host": {
+        "start-timer": "Start timer",
+        "show-answers": "Show answers",
+        "next-question": "Next question",
+        "timer-running": "Timer running...",
+        "show-rankings": "Show rankings",
+        "show-podium": "Show podium",
+        "play-video": "Play video",
+        "skip-video": "Skip video",
+        "skip-video-confirm": "Yes skip!",
+        "skip-video-cancel": "Cancel",
+        "play-answer": "Play answer"
+      }
+    }
+  },
+  "apiError": {
+    "retry": "Opnieuw proberen",
+    "codes": {
+      "BAD_REQUEST": {
+        "title": "Ongeldig verzoek",
+        "message": "Het verzoek kon niet worden verwerkt. Controleer wat je hebt ingevuld."
+      },
+      "UNAUTHORIZED": {
+        "title": "Niet ingelogd",
+        "message": "Je moet ingelogd zijn om dit te bekijken."
+      },
+      "FORBIDDEN": {
+        "title": "Geen toegang",
+        "message": "Je hebt geen toestemming om dit te bekijken."
+      },
+      "NOT_FOUND": {
+        "title": "Niet gevonden",
+        "message": "Wat je zoekt bestaat niet (meer)."
+      },
+      "VALIDATION_FAILED": {
+        "title": "Controleer je invoer",
+        "message": "Niet alle velden zijn goed ingevuld."
+      },
+      "INTERNAL_ERROR": {
+        "title": "Er ging iets mis",
+        "message": "De server liep tegen een probleem aan. Probeer het zo nog eens."
+      },
+      "NETWORK_ERROR": {
+        "title": "Geen verbinding",
+        "message": "We konden de server niet bereiken. Controleer je internetverbinding en probeer het opnieuw."
+      },
+      "INVALID_RESPONSE": {
+        "title": "Onverwacht antwoord",
+        "message": "De server stuurde gegevens die we niet konden lezen. Probeer het later nog eens."
+      },
+      "UNKNOWN": {
+        "title": "Er ging iets mis",
+        "message": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
+      },
+      "CONFLICT": {
+        "title": "Nu niet mogelijk",
+        "message": "Deze actie is op dit moment niet mogelijk."
+      }
+    }
+  },
+  "settings": {
+    "title": "Videobronnen",
+    "jellyfin-intro": "Koppel je eigen Jellyfin-server om de video's daarvan in videovragen af te spelen. Je API-sleutel wordt versleuteld opgeslagen en alleen door onze server gebruikt om clips naar je grote scherm te streamen; hij komt nooit in een browser.",
+    "jellyfin-connected": "Gekoppeld aan {server} (sleutel eindigt op {hint}).",
+    "server-url": "Server-URL",
+    "api-key": "API-sleutel",
+    "api-key-hint": "Jellyfin-dashboard → API-sleutels. Tip: maak een aparte sleutel voor de quiz, dan kun je die los intrekken.",
+    "connect": "Koppelen",
+    "replace": "Vervangen",
+    "disconnect": "Ontkoppelen",
+    "youtube-intro": "YouTube werkt zonder instellingen: gebruik openbare of verborgen video's, eventueel met een begin- en eindtijd per clip."
+  },
+  "admin": {
+    "common": {
+      "cancel": "Annuleren"
+    },
+    "nav": {
+      "label": "Dashboard",
+      "overview": "Overzicht",
+      "quizzes": "Quizzen",
+      "games": "Spellen",
+      "settings": "Instellingen",
+      "video-sources": "Videobronnen",
+      "open-menu": "Menu openen",
+      "close-menu": "Menu sluiten",
+      "sign-out": "Uitloggen"
+    },
+    "overview": {
+      "title": "Welkom terug, {name}",
+      "description": "Maak quizzen, start een spel en volg het live.",
+      "stat-quizzes": "Quizzen",
+      "stat-questions": "Vragen",
+      "stat-games": "Gespeelde spellen",
+      "stat-teams": "Deelgenomen teams",
+      "quizzes": "Jouw quizzen",
+      "recent-games": "Recente spellen",
+      "view-all": "Alles bekijken",
+      "empty-title": "Maak je eerste quiz",
+      "empty-body": "Voeg vragen, antwoorden en videoclips toe en start dan een spel voor je feest."
+    },
+    "quiz-status": {
+      "game-open": "Spel open",
+      "empty": "Leeg",
+      "incomplete": "{count} onvolledig",
+      "ready": "Klaar"
+    },
+    "quizzes": {
+      "title": "Quizzen",
+      "description": "Alles wat je kunt hosten. Klik op een quiz om de vragen te bewerken.",
+      "col-quiz": "Quiz",
+      "col-questions": "Vragen",
+      "col-languages": "Talen",
+      "col-status": "Status",
+      "col-updated": "Bijgewerkt",
+      "col-actions": "Acties",
+      "videos": "{count, plural, one {# video} other {# video's}}",
+      "edit": "Bewerken",
+      "start": "Starten",
+      "resume": "Hervatten",
+      "empty-title": "Nog geen quizzen",
+      "empty-body": "Maak een quiz om vragen toe te voegen."
+    },
+    "new-quiz": {
+      "button": "Nieuwe quiz",
+      "title": "Nieuwe quiz",
+      "name": "Naam",
+      "name-placeholder": "Kerstquiz 2026",
+      "languages": "Talen",
+      "languages-hint": "Spelers kiezen er een bij het meedoen. Je kunt ze later aanpassen.",
+      "create": "Quiz maken"
+    },
+    "languages": {
+      "default": "standaard",
+      "remove": "{language} verwijderen",
+      "add": "Taal toevoegen…",
+      "other-code": "Andere code (bijv. pt-BR)",
+      "add-code": "Toevoegen"
+    },
+    "game-status": {
+      "lobby": "Lobby",
+      "running": "Live",
+      "finished": "Afgelopen"
+    },
+    "games": {
+      "title": "Spellen",
+      "description": "Elke keer dat je een quiz speelt. Open spellen accepteren nog spelers.",
+      "open": "Open spellen",
+      "history": "Geschiedenis",
+      "col-quiz": "Quiz",
+      "col-code": "Code",
+      "col-status": "Status",
+      "col-teams": "Teams",
+      "col-started": "Gestart",
+      "col-actions": "Acties",
+      "host": "Hosten",
+      "big-screen": "Groot scherm",
+      "end": "Spel beëindigen",
+      "end-title": "Spel {code} beëindigen?",
+      "end-body": "Spelers kunnen niet meer meedoen of antwoorden. De scores blijven bewaard.",
+      "empty-title": "Nog geen spellen",
+      "empty-body": "Start een spel vanuit een van je quizzen; het verschijnt hier.",
+      "to-quizzes": "Naar quizzen"
+    },
+    "editor": {
+      "tabs": "Quizonderdelen",
+      "tab-questions": "Vragen",
+      "tab-settings": "Instellingen",
+      "tab-games": "Spellen",
+      "summary": "{count, plural, one {# vraag} other {# vragen}}",
+      "start-game": "Spel starten",
+      "resume-game": "Spel hervatten",
+      "start-blocked": "Maak eerst alle vragen af (nog {count})",
+      "saving": "Opslaan…",
+      "saved": "Alles opgeslagen",
+      "save-failed": "Niet opgeslagen, opnieuw",
+      "retry": "Opnieuw",
+      "locked-title": "Er loopt een spel",
+      "locked-body": "Je kunt teksten en antwoorden nog aanpassen, maar vragen toevoegen, verwijderen en verplaatsen kan pas als je het spel beëindigt onder Spellen.",
+      "incomplete-notice": "{count, plural, one {# vraag mist} other {# vragen missen}} nog tekst, antwoorden of clips voordat je een spel kunt starten.",
+      "empty-title": "Nog geen vragen",
+      "empty-body": "Begin met een meerkeuzevraag; je kunt er later een videovraag van maken.",
+      "add-first": "Eerste vraag toevoegen",
+      "add-question": "Vraag",
+      "add-video": "Videovraag",
+      "untitled": "Naamloze vraag",
+      "incomplete": "Onvolledig",
+      "complete": "Compleet",
+      "question-number": "Vraag {number}",
+      "move-up": "Omhoog",
+      "move-down": "Omlaag",
+      "duplicate": "Dupliceren",
+      "delete": "Verwijderen",
+      "delete-title": "Vraag {number} verwijderen?",
+      "delete-body": "De vraag en alle vertalingen worden verwijderd. Scores van afgelopen spellen blijven gelijk.",
+      "type": "Type",
+      "type-abcd": "Meerkeuze",
+      "type-video": "Video",
+      "duration": "Tijdslimiet (seconden)",
+      "duration-hint": "5 tot 600 seconden",
+      "language": "Taal",
+      "question-text": "Vraag",
+      "question-placeholder": "Wat wil je vragen?",
+      "answers": "Antwoorden",
+      "answers-hint": "Klik op een letter om het juiste antwoord te markeren. Dat geldt voor elke taal.",
+      "mark-correct": "Als juist markeren",
+      "mark-correct-letter": "Antwoord {letter} is juist",
+      "answer-letter": "Antwoord {letter}",
+      "answer-placeholder": "Antwoord {letter}",
+      "start-clip": "Startclip",
+      "start-clip-hint": "Speelt op het grote scherm vóór de vraag.",
+      "end-clip": "Eindclip",
+      "end-clip-hint": "Onthult het antwoord na de timer.",
+      "no-games-title": "Nog niet gespeeld",
+      "no-games-body": "Spellen van deze quiz verschijnen hier zodra je er een start."
+    },
+    "clips": {
+      "source": "Bron van de clip",
+      "provider-url": "Link",
+      "remove": "Clip verwijderen",
+      "loading": "Laden…",
+      "close": "Sluiten",
+      "change": "Wijzigen",
+      "jellyfin-not-connected": "Jellyfin is niet gekoppeld",
+      "jellyfin-not-connected-body": "Koppel je server één keer om er video’s uit te kiezen.",
+      "to-settings": "Naar Videobronnen",
+      "jellyfin-search": "Zoek in je Jellyfin-bibliotheek",
+      "jellyfin-recent": "Onlangs toegevoegd",
+      "jellyfin-none": "Geen video’s gevonden.",
+      "jellyfin-unknown": "Video niet gevonden op je server",
+      "youtube-link": "YouTube-link of video-id",
+      "youtube-invalid": "Dit is geen YouTube-videolink.",
+      "youtube-open": "Openen op YouTube",
+      "start-time": "Start op",
+      "end-time": "Stop op",
+      "end-time-placeholder": "einde video",
+      "time-invalid": "Gebruik seconden of m:ss, bijv. 1:30.",
+      "time-order": "De stoptijd moet na de starttijd liggen.",
+      "url": "Video-URL",
+      "url-hint": "Een openbaar MP4- of WebM-bestand, of een HLS-playlist (.m3u8).",
+      "url-invalid": "Vul een volledige http(s)-link in."
+    },
+    "settings-tab": {
+      "general": "Algemeen",
+      "title": "Naam van de quiz",
+      "save": "Opslaan",
+      "saved": "Opgeslagen.",
+      "languages": "Talen",
+      "languages-body": "Spelers kiezen een van deze talen bij het meedoen. De eerste is de standaard.",
+      "save-languages": "Talen opslaan",
+      "remove-languages-title": "Talen verwijderen?",
+      "remove-languages-body": "Alle vraagteksten in {languages} worden verwijderd.",
+      "remove-languages-confirm": "Verwijderen met teksten",
+      "danger": "Gevarenzone",
+      "delete-title": "Deze quiz verwijderen",
+      "delete-body": "{games, plural, =0 {Verwijdert de quiz en de vragen.} one {Verwijdert de quiz, de vragen en # spel.} other {Verwijdert de quiz, de vragen en # spellen.}}",
+      "delete": "Quiz verwijderen",
+      "delete-confirm-title": "“{title}” verwijderen?",
+      "delete-confirm-body": "{games, plural, =0 {Dit kan niet ongedaan worden gemaakt.} one {Dit verwijdert ook # spel met teams en scores. Dit kan niet ongedaan worden gemaakt.} other {Dit verwijdert ook # spellen met teams en scores. Dit kan niet ongedaan worden gemaakt.}}"
+    },
+    "video-sources": {
+      "description": "Waar de clips van je videovragen vandaan komen. Je kiest de bron per clip in de vragen-editor.",
+      "connected": "Gekoppeld",
+      "not-connected": "Niet gekoppeld",
+      "security": "Je sleutel wordt versleuteld en alleen op onze server gebruikt; browsers zien hem nooit.",
+      "no-setup": "Geen instellingen",
+      "url-title": "Videolink",
+      "url-body": "Elke openbare MP4-, WebM- of HLS-link werkt, bijvoorbeeld van je eigen opslag of CDN."
+    }
+  }
+}

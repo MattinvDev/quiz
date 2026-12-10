@@ -1,0 +1,58 @@
+:root {
+  // Colors
+  --white: #fff;
+  --black: #000000;
+
+  --beige-000: #fff;
+  --beige-200: #fff;
+  --beige-300: #ececef;
+  --beige-400: #e7e7ed;
+  --accent: #ff5a3c;
+  --card-border-color: rgba(23, 26, 41, 0.08);
+  --card-shadow: 0 1px 2px rgba(23, 26, 41, 0.04), 0 10px 28px -14px rgba(23, 26, 41, 0.16);
+  --card-shadow-soft: 0 1px 1px rgba(23, 26, 41, 0.03), 0 14px 30px -22px rgba(23, 26, 41, 0.22);
+
+  --gray-400: #9b93af;
+  --gray-500: #5d506a;
+  --gray-600: #413a4a;
+
+  --gray-blue-600: #3b4051;
+  --gray-blue-800: #414349;
+
+  --brown-100: #d1d0d0;
+  --brown-200: #8f8b85;
+  --brown-300: #6b696e;
+  --brown-400: #635d55;
+  --brown-600: #312e2c;
+
+  --orange: #e8c2bf;
+  --blue: #8eccdf;
+  --green: #9bdb9b;
+  // Deeper skill colours for icons on light backgrounds, where the pastels above fade away (light info pills)
+  --orange-strong: #b9726b;
+  --blue-strong: #3f8aa3;
+  --green-strong: #4f9a4f;
+  --red: #d35e6d;
+
+  --bordeaux-red: #af7171;
+  --bordeaux-red-600: #513b3b;
+  --bordeaux-red-800: #534242;
+
+  --loader-base: #bbb7b5;
+  --loader-highlight: #b1aba9;
+  --loader-text-base: var(--loader-base);
+  --loader-text-highlight: var(--loader-highlight);
+
+  // page-params
+  --gap-spacing: 24px;
+  --font-size: clamp(0.75rem, 0.25vw + 0.65rem, 1.25rem);
+
+  @media screen and (min-width: 700px) {
+    --gap-spacing: 32px;
+  }
+
+  // Global settings
+  --background-color: #fff;
+  --secondary-background-color: var(--beige-200);
+  --thirtiary-background-color: var(--beige-400);
+}

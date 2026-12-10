@@ -1,0 +1,57 @@
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1vw + 1.5rem, 5.5rem);
+  color: var(--brown-600);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 1vw + 1.5rem, 5.5rem);
+  color: var(--brown-600);
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0;
+  font-size: clamp(1.75rem, 0.75vw + 1.35rem, 4rem);
+  color: var(--brown-600);
+  line-height: 1.2;
+}
+
+h4 {
+  margin: 0;
+  font-size: clamp(1.5rem, 0.55vw + 1.2rem, 3rem);
+  color: var(--brown-600);
+  line-height: 1.2;
+  text-align: left;
+}
+
+h5 {
+  margin: 0;
+  text-align: left;
+  font-size: var(--font-size, 1rem);
+  color: var(--brown-600);
+  line-height: 1.2;
+}
+
+p,
+span,
+label,
+input,
+textarea {
+  margin: 0;
+  font-size: var(--font-size, 1rem);
+  color: var(--brown-300);
+}
+
+a {
+  font-size: var(--font-size, 1rem);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  font-size: var(--font-size, 1rem);
+  cursor: pointer;
+}
