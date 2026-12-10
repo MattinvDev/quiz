@@ -26,6 +26,8 @@ export const serverSessionSchema = z.object({
   /** Game uuid. */
   id: z.string(),
   quizTitle: z.string(),
+  /** Layout of the big screen, chosen in the quiz settings. */
+  screenLayout: z.enum(['stage', 'split']),
   joinCode: z.string(),
   /** Languages of the quiz content; the first one is the default. */
   languages: z.array(z.string()),

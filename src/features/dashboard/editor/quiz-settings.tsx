@@ -8,7 +8,7 @@ import { useState } from 'react';
 
 import { languageLabel } from '@/i18n/config';
 import { apiRequest } from '@/lib/api/client';
-import type { EditorQuiz } from '@/types/editor';
+import { type EditorQuiz, type ScreenLayout, screenLayouts } from '@/types/editor';
 import { okResponseSchema } from '@/types/quiz';
 
 import LanguagePicker from '../quizzes/language-picker';
@@ -18,18 +18,21 @@ import ConfirmDialog from '../ui/confirm-dialog';
 import { InputField } from '../ui/field';
 import { ErrorNotice, Notice } from '../ui/notice';
 
+export type QuizSettingsPatch = { title?: string; languages?: string[]; screenLayout?: ScreenLayout };
+
 type QuizSettingsProps = {
   quiz: EditorQuiz;
   gameCount: number;
-  onSave: (patch: { title?: string; languages?: string[] }) => Promise<unknown>;
+  onSave: (patch: QuizSettingsPatch) => Promise<unknown>;
 };
 
-/** Title, content languages and deleting the quiz. */
+/** Title, content languages, the big-screen layout and deleting the quiz. */
 const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
   const t = useTranslations('admin.settings-tab');
   const router = useRouter();
   const [title, setTitle] = useState(quiz.title);
   const [languages, setLanguages] = useState(quiz.languages);
+  const [screenLayout, setScreenLayout] = useState(quiz.screenLayout);
   const [confirmLanguages, setConfirmLanguages] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const save = useMutation({ mutationFn: onSave });
@@ -81,6 +84,42 @@ const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
               {t('save-languages')}
             </AdminButton>
           </div>
+        </div>
+      </Card>
+      <Card title={t('big-screen')}>
+        <div className="admin-stack">
+          <p className="quiz-settings__muted">{t('big-screen-body')}</p>
+          <fieldset className="screen-layouts" disabled={save.isPending}>
+            <legend className="sr-only">{t('big-screen')}</legend>
+            {screenLayouts.map((layout) => (
+              <label
+                key={layout}
+                className={`screen-layouts__option${layout === screenLayout ? ' screen-layouts__option--active' : ''}`}>
+                <input
+                  type="radio"
+                  className="sr-only"
+                  name="screen-layout"
+                  value={layout}
+                  checked={layout === screenLayout}
+                  onChange={() => {
+                    setScreenLayout(layout);
+                    save.mutate({ screenLayout: layout }, { onError: () => setScreenLayout(quiz.screenLayout) });
+                  }}
+                />
+                <span className={`screen-layouts__preview screen-layouts__preview--${layout}`} aria-hidden="true">
+                  <span className="screen-layouts__question" />
+                  <span className="screen-layouts__answers">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </span>
+                <strong>{t(`layout-${layout}`)}</strong>
+                <span className="quiz-settings__muted">{t(`layout-${layout}-body`)}</span>
+              </label>
+            ))}
+          </fieldset>
         </div>
       </Card>
       <Card title={t('danger')} className="quiz-settings__danger">

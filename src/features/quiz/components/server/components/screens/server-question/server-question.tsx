@@ -1,20 +1,18 @@
-import { AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { QuestionEnum } from '@/enums/quiz-question';
-import { QuizThemeEnum } from '@/enums/quiz-theme';
-import Answer from '@/features/quiz/components/server/components/screens/server-question/answer';
+import ScreenFrame from '@/features/quiz/components/server/components/screen-frame/screen-frame';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import QuizCountdown from '@/features/quiz/components/shared/quiz-countdown/quiz-countdown';
 import { QUIZ_MUSIC } from '@/features/quiz/config/music';
 import { useQuizQuestionAnswers } from '@/features/quiz/hooks/use-answer';
 import { useQuizServerUpdateSession } from '@/features/quiz/hooks/use-server';
 import { useBem } from '@/shared/hooks/useBem';
-import Container from '@components/main/page/components/container';
 import MediaPlayer from '@components/media-player/media-player';
-import TextBlock from '@components/text-block/text-block';
+
+import ScreenAnswer from './screen-answer';
+import useFitText from './use-fit-text';
 
 import './server-question.scss';
 
@@ -22,16 +20,35 @@ const COUNTDOWN_SONG_VOLUME = 0.4;
 const COUNTDOWN_SONG_FADE_IN_SECONDS = 0.8;
 const COUNTDOWN_SONG_FADE_OUT_SECONDS = 1.2;
 const COUNTDOWN_SONG_FADE_OUT_THRESHOLD_SECONDS = 3;
+const ANSWERS_POLL_MS = 2000;
+
+/** Up to this many characters a question gets the large size, up to the next the medium size; longer is small. */
+const QUESTION_LENGTHS = { large: 60, medium: 120 };
+/** From this many characters in any answer, the answers get a full row each (Stage) or a wider column (Split). */
+const LONG_ANSWER_LENGTH = 40;
+
+const questionSize = (text = '') =>
+  text.length <= QUESTION_LENGTHS.large ? 'large' : text.length <= QUESTION_LENGTHS.medium ? 'medium' : 'small';
 
 const ServerQuestion = () => {
-  const { bemClassName } = useBem('server-question');
-  const t = useTranslations('quiz.question');
-  const { serverSession, questions } = useQuizServerContext();
+  const { bemClassName, bemClassNames } = useBem('screen-question');
+  const t = useTranslations('quiz.screen');
+  const tQuestion = useTranslations('quiz.question');
+  const { serverSession, questions, clientSessions } = useQuizServerContext();
   const { mutate: updateSession } = useQuizServerUpdateSession();
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   const [didCountdownComplete, setDidCountdownComplete] = useState(false);
 
-  const { id, currentQuestion, currentQuestionEndTime, showAnswers, videoPlaying, videoFinished } = serverSession ?? {};
+  const {
+    id,
+    currentQuestion,
+    currentQuestionEndTime,
+    showAnswers,
+    videoPlaying,
+    videoFinished,
+    screenLayout = 'stage',
+  } = serverSession ?? {};
   const {
     type,
     text,
@@ -44,12 +61,19 @@ const ServerQuestion = () => {
     videoEndThumbnail,
   } = questions?.find(({ id: qId }) => qId === currentQuestion) ?? {};
 
-  const { data: clientAnswers } = useQuizQuestionAnswers(
+  const isTimerStarted = currentQuestionEndTime != undefined;
+  const { data: clientAnswers, refetch: refetchAnswers } = useQuizQuestionAnswers(
     { serverSessionId: id ?? '', questionId: currentQuestion ?? 0 },
-    typeof showAnswers === 'boolean' ? showAnswers : false,
+    !!id && !!currentQuestion && (isTimerStarted || !!showAnswers),
+    showAnswers ? false : ANSWERS_POLL_MS,
   );
 
-  const answerTotalsByIndex = useMemo(
+  // Polling stops at the reveal, so fetch once more: answers from the last two seconds must count in the votes.
+  useEffect(() => {
+    if (showAnswers) void refetchAnswers();
+  }, [showAnswers, refetchAnswers]);
+
+  const votesByIndex = useMemo(
     () =>
       (clientAnswers ?? []).reduce<Record<number, number>>((totals, { answerIndex }) => {
         totals[answerIndex] = (totals[answerIndex] ?? 0) + 1;
@@ -58,12 +82,22 @@ const ServerQuestion = () => {
       }, {}),
     [clientAnswers],
   );
+  const answeredCount = new Set((clientAnswers ?? []).map(({ clientId }) => clientId)).size;
+  const voteTotal = clientAnswers?.length ?? 0;
+  const winners = (clientSessions ?? []).filter((team) =>
+    clientAnswers?.some(({ clientId, answerIndex }) => clientId === team.id && answerIndex === correctAnswerIndex),
+  );
 
   const isVideoQuestion = type === QuestionEnum.Video;
   const isVideoActivelyPlaying = isVideoQuestion && !videoFinished && !!videoPlaying;
   const showQuestionContent =
-    type === QuestionEnum.Abcd ||
-    (isVideoQuestion && (videoFinished || (currentQuestionEndTime != undefined && !didCountdownComplete)));
+    type === QuestionEnum.Abcd || (isVideoQuestion && (videoFinished || (isTimerStarted && !didCountdownComplete)));
+  const showStartVideo = isVideoQuestion && !videoFinished && !isTimerStarted;
+  const showEndVideo = isVideoQuestion && !videoFinished && didCountdownComplete;
+  const hasLongAnswers = (answers ?? []).some((answer) => answer.length >= LONG_ANSWER_LENGTH);
+  const isRevealed = !!showAnswers;
+
+  useFitText(bodyRef, `${screenLayout}|${text}|${answers?.join('|')}|${isRevealed}`);
 
   const handleVideoFinished = () => {
     if (!id || videoFinished) return;
@@ -94,51 +128,99 @@ const ServerQuestion = () => {
     setDidCountdownComplete(false);
   }, [currentQuestionEndTime]);
 
+  const countdown = isTimerStarted && !isRevealed && (
+    <QuizCountdown
+      endTime={currentQuestionEndTime}
+      totalSeconds={duration}
+      onComplete={() => setDidCountdownComplete(true)}
+      withSong
+      songFilePaths={QUIZ_MUSIC.questionTracks}
+      songVolume={COUNTDOWN_SONG_VOLUME}
+      songFadeInSeconds={COUNTDOWN_SONG_FADE_IN_SECONDS}
+      songFadeOutSeconds={COUNTDOWN_SONG_FADE_OUT_SECONDS}
+      songFadeOutThresholdSeconds={COUNTDOWN_SONG_FADE_OUT_THRESHOLD_SECONDS}
+      withLastFiveSecondsCue
+    />
+  );
+  const teamCount = clientSessions?.length ?? 0;
+  const answeredText = t('answered', { count: answeredCount, total: teamCount });
+
   return (
-    <QuizPage theme={QuizThemeEnum.Yellow} freezeBackground={isVideoActivelyPlaying}>
-      <Container>
-        <div className={bemClassName()}>
-          <TextBlock
-            title={showQuestionContent ? text : t('question', { indicationNr: currentQuestion ?? '?' })}
-            subtitle={showQuestionContent ? t('question', { indicationNr: currentQuestion ?? '?' }) : undefined}
-            centered
-            titleAs="h2"
-          />
+    <ScreenFrame
+      label={tQuestion('question-of', { number: currentQuestion ?? 1, total: questions?.length ?? 1 })}
+      aside={
+        (isTimerStarted || isRevealed) &&
+        teamCount > 0 && (
+          <span className="screen__pill">
+            <span className="screen__dot" aria-hidden="true" />
+            {answeredText}
+          </span>
+        )
+      }
+      freezeBackground={isVideoActivelyPlaying}
+      className={bemClassNames(
+        bemClassName(),
+        bemClassName(null, screenLayout),
+        bemClassName(null, 'long-answers', hasLongAnswers),
+      )}>
+      {showQuestionContent && !showEndVideo && (
+        <div ref={bodyRef} className={bemClassName('body')}>
+          <div className={bemClassName('side')}>
+            <h1 className={bemClassNames(bemClassName('question'), bemClassName('question', questionSize(text)))}>
+              {text}
+            </h1>
+            {screenLayout === 'stage' && countdown}
+            {screenLayout === 'split' && (
+              <div className={bemClassName('foot')}>
+                {isRevealed ? (
+                  <div className={bemClassName('winners')}>
+                    <span className="screen__eyebrow">
+                      {winners.length > 0 ? t('got-it-right') : t('nobody-right')}
+                    </span>
+                    {winners.length > 0 && (
+                      <ul className="screen__chips">
+                        {winners.map((team) => (
+                          <li key={team.id} className="screen__chip">
+                            <span className="screen__dot" aria-hidden="true" />
+                            {team.name}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    {countdown}
+                    {isTimerStarted && teamCount > 0 && (
+                      <span className={bemClassName('answered')}>{answeredText}</span>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+          <ol className={bemClassName('answers')}>
+            {answers?.map((answer, index) => (
+              <ScreenAnswer
+                key={index}
+                text={answer}
+                answerIndex={index}
+                reveal={
+                  isRevealed
+                    ? {
+                        correct: index === correctAnswerIndex,
+                        votes: votesByIndex[index] ?? 0,
+                        share: voteTotal > 0 ? (votesByIndex[index] ?? 0) / voteTotal : 0,
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </ol>
         </div>
-      </Container>
-      {showQuestionContent && (
-        <>
-          <div className={bemClassName('content')}>
-            <AnimatePresence>
-              {answers?.map((answer, index) => (
-                <Answer
-                  key={answer}
-                  answer={answer}
-                  answerIndex={index}
-                  correctAnswerIndex={correctAnswerIndex}
-                  totalAnswers={answerTotalsByIndex[index] ?? 0}
-                />
-              ))}
-            </AnimatePresence>
-          </div>
-          <div className={bemClassName('countdown-wrapper')}>
-            <QuizCountdown
-              endTime={currentQuestionEndTime}
-              totalSeconds={duration}
-              onComplete={() => setDidCountdownComplete(true)}
-              withSong
-              songFilePaths={QUIZ_MUSIC.questionTracks}
-              songVolume={COUNTDOWN_SONG_VOLUME}
-              songFadeInSeconds={COUNTDOWN_SONG_FADE_IN_SECONDS}
-              songFadeOutSeconds={COUNTDOWN_SONG_FADE_OUT_SECONDS}
-              songFadeOutThresholdSeconds={COUNTDOWN_SONG_FADE_OUT_THRESHOLD_SECONDS}
-              withLastFiveSecondsCue
-            />
-          </div>
-        </>
       )}
 
-      {isVideoQuestion && !videoFinished && currentQuestionEndTime == undefined && (
+      {showStartVideo && (
         <div className={bemClassName('video')}>
           <MediaPlayer
             thumbnailImgSrc={videoStartThumbnail ?? undefined}
@@ -148,7 +230,7 @@ const ServerQuestion = () => {
           />
         </div>
       )}
-      {isVideoQuestion && !videoFinished && didCountdownComplete && (
+      {showEndVideo && (
         <div className={bemClassName('video')}>
           <MediaPlayer
             thumbnailImgSrc={videoEndThumbnail ?? undefined}
@@ -158,7 +240,7 @@ const ServerQuestion = () => {
           />
         </div>
       )}
-    </QuizPage>
+    </ScreenFrame>
   );
 };
 

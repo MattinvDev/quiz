@@ -92,6 +92,7 @@ export const getEditorQuiz = async (quizId: string): Promise<EditorQuiz> => {
     id: quiz.id,
     title: quiz.title,
     languages: quiz.languages,
+    screenLayout: quiz.theme.screenLayout ?? 'stage',
     hasRunningGame: await hasRunningGame(quiz.id),
     questions: (await loadQuestions(quiz.id)).map(toEditorQuestion),
   };
@@ -119,14 +120,18 @@ export const createQuiz = async (input: z.infer<typeof createQuizPayloadSchema>)
 };
 
 export const updateQuiz = async (quizId: string, input: z.infer<typeof updateQuizPayloadSchema>) => {
-  await requireQuizOwner(quizId);
+  const quiz = await requireQuizOwner(quizId);
 
   const languages = input.languages ? [...new Set(input.languages)] : undefined;
 
   await db.transaction(async (tx) => {
     await tx
       .update(quizzes)
-      .set({ ...(input.title ? { title: input.title } : {}), ...(languages ? { languages } : {}) })
+      .set({
+        ...(input.title ? { title: input.title } : {}),
+        ...(languages ? { languages } : {}),
+        ...(input.screenLayout ? { theme: { ...quiz.theme, screenLayout: input.screenLayout } } : {}),
+      })
       .where(eq(quizzes.id, quizId));
 
     if (languages) {

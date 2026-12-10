@@ -60,7 +60,6 @@
   "quiz": {
     "host": "Host screen",
     "waiting-for-game": "Please wait for the game to start...",
-    "scan-to-join": "Scan to join the game",
     "inactive": {
       "title": "This game has finished",
       "description": "This game session is no longer active.",
@@ -200,6 +199,19 @@
       "description": "Going back will take you out of the quiz.",
       "cancel": "Cancel",
       "confirm": "Yes, leave the quiz"
+    },
+    "screen": {
+      "teams": "Teams",
+      "teams-joined": "{count, plural, =0 {Waiting for teams} one {# team joined} other {# teams joined}}",
+      "lobby-title": "Grab your phone and join in",
+      "lobby-go-to": "Go to {host} and enter",
+      "or-scan": "or scan",
+      "answered": "{count} of {total} answered",
+      "got-it-right": "Got it right",
+      "nobody-right": "Nobody got this one",
+      "votes": "{count, plural, one {# vote} other {# votes}}",
+      "ranking": "Ranking",
+      "points": "{count, plural, one {# pt} other {# pts}}"
     }
   },
   "apiError": {
@@ -439,6 +451,12 @@
       "remove-languages-title": "Remove languages?",
       "remove-languages-body": "All question texts in {languages} will be deleted.",
       "remove-languages-confirm": "Remove and delete texts",
+      "big-screen": "Big screen",
+      "big-screen-body": "How a question looks on the screen everyone watches. You can change this at any time, also during a game.",
+      "layout-stage": "Stage",
+      "layout-stage-body": "The question on top and the answers in a grid below it. Lively; best for short to medium texts.",
+      "layout-split": "Split",
+      "layout-split-body": "The question on the left and the answers in a list on the right. Calm; best for long questions and answers.",
       "danger": "Danger zone",
       "delete-title": "Delete this quiz",
       "delete-body": "{games, plural, =0 {Removes the quiz and its questions.} one {Removes the quiz, its questions and # game.} other {Removes the quiz, its questions and # games.}}",

@@ -186,7 +186,6 @@
     },
     "host": "Host screen",
     "waiting-for-game": "Please wait for the game to start...",
-    "scan-to-join": "Scan to join the game",
     "opponents": {
       "title": "Your opponents"
     },
@@ -208,6 +207,19 @@
       "question-of": "Vraag {number} van {total}",
       "watch-title": "Kijk naar het grote scherm",
       "watch-text": "De antwoorden verschijnen hier zodra de clip is afgelopen."
+    },
+    "screen": {
+      "teams": "Teams",
+      "teams-joined": "{count, plural, =0 {Wachten op teams} one {# team doet mee} other {# teams doen mee}}",
+      "lobby-title": "Pak je telefoon en doe mee",
+      "lobby-go-to": "Ga naar {host} en vul in",
+      "or-scan": "of scan",
+      "answered": "{count} van {total} geantwoord",
+      "got-it-right": "Goed geantwoord",
+      "nobody-right": "Niemand had deze goed",
+      "votes": "{count, plural, one {# stem} other {# stemmen}}",
+      "ranking": "Stand",
+      "points": "{count, plural, one {# pt} other {# ptn}}"
     }
   },
   "apiError": {
@@ -447,6 +459,12 @@
       "remove-languages-title": "Talen verwijderen?",
       "remove-languages-body": "Alle vraagteksten in {languages} worden verwijderd.",
       "remove-languages-confirm": "Verwijderen met teksten",
+      "big-screen": "Groot scherm",
+      "big-screen-body": "Hoe een vraag eruitziet op het scherm waar iedereen naar kijkt. Je kunt dit altijd aanpassen, ook tijdens een spel.",
+      "layout-stage": "Podium",
+      "layout-stage-body": "De vraag bovenaan en de antwoorden in een raster eronder. Levendig; het best voor korte tot middellange teksten.",
+      "layout-split": "Gesplitst",
+      "layout-split-body": "De vraag links en de antwoorden in een lijst rechts. Rustig; het best voor lange vragen en antwoorden.",
       "danger": "Gevarenzone",
       "delete-title": "Deze quiz verwijderen",
       "delete-body": "{games, plural, =0 {Verwijdert de quiz en de vragen.} one {Verwijdert de quiz, de vragen en # spel.} other {Verwijdert de quiz, de vragen en # spellen.}}",

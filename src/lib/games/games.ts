@@ -74,6 +74,7 @@ const toServerSession = (game: GameRow & { quiz: QuizRow }, quizQuestions: Quest
   return {
     id: game.id,
     quizTitle: game.quiz.title,
+    screenLayout: game.quiz.theme.screenLayout ?? 'stage',
     joinCode: game.joinCode,
     languages: game.quiz.languages,
     currentQuestion: game.currentQuestionPosition === null ? null : game.currentQuestionPosition + 1,

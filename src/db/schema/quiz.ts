@@ -30,6 +30,8 @@ const timestamps = {
 export type QuizTheme = {
   primaryColor?: string;
   backgroundImageUrl?: string;
+  /** How the big screen lays out a question: answers under the question (`stage`) or beside it (`split`). */
+  screenLayout?: 'stage' | 'split';
 };
 
 /** A quiz as its owner builds it in the dashboard. Playing it creates a `games` row. */

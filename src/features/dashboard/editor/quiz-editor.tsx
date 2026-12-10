@@ -29,7 +29,7 @@ import { ErrorNotice, Notice } from '../ui/notice';
 import PageHeader from '../ui/page-header';
 import QuestionForm from './question-form';
 import QuestionList from './question-list';
-import QuizSettings from './quiz-settings';
+import QuizSettings, { type QuizSettingsPatch } from './quiz-settings';
 import { editorQueryKey, SaveState, useQuestionAutosave } from './use-question-autosave';
 
 import './quiz-editor.scss';
@@ -181,7 +181,7 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
     reorder(ids);
   };
 
-  const saveSettings = async (patch: { title?: string; languages?: string[] }) => {
+  const saveSettings = async (patch: QuizSettingsPatch) => {
     // Pending text edits go first, so a language change can't race with them.
     await autosave.flushAll();
 
@@ -191,6 +191,7 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
       ...current,
       title: saved.title,
       languages: saved.languages,
+      screenLayout: saved.screenLayout,
       questions: current.questions.map((question) => ({
         ...question,
         translations: Object.fromEntries(

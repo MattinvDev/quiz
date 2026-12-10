@@ -383,3 +383,96 @@
     border-color: color-mix(in srgb, var(--a-danger) 35%, var(--a-border));
   }
 }
+
+// Two tiles with a tiny drawing of the big screen: answers below the question, or beside it.
+.screen-layouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  &__option {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--a-border);
+    border-radius: 12px;
+    background: var(--a-surface);
+    cursor: pointer;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--a-accent) 45%, var(--a-border));
+    }
+
+    &--active {
+      border-color: var(--a-accent);
+      box-shadow: 0 0 0 1px var(--a-accent);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--a-accent);
+      outline-offset: 2px;
+    }
+
+    strong {
+      margin-block-start: 6px;
+    }
+  }
+
+  &__preview {
+    display: flex;
+    gap: 6%;
+    aspect-ratio: 16 / 9;
+    padding: 8%;
+    border-radius: 8px;
+    background: radial-gradient(circle at 15% 10%, #4a4f80, transparent 60%), #252a55;
+  }
+
+  &__question {
+    display: block;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  &__answers {
+    display: grid;
+    gap: 5px;
+
+    span {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  &__preview--stage {
+    flex-direction: column;
+
+    .screen-layouts__question {
+      block-size: 14%;
+      inline-size: 70%;
+    }
+
+    .screen-layouts__answers {
+      flex: 1;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__preview--split {
+    .screen-layouts__question {
+      flex: 1;
+      block-size: 30%;
+    }
+
+    .screen-layouts__answers {
+      flex: 1;
+    }
+  }
+}

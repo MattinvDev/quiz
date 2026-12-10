@@ -73,10 +73,17 @@ export const editorQuestionSchema = z.object({
 
 export type EditorQuestion = z.infer<typeof editorQuestionSchema>;
 
+export const screenLayouts = ['stage', 'split'] as const;
+
+export const screenLayoutSchema = z.enum(screenLayouts);
+
+export type ScreenLayout = z.infer<typeof screenLayoutSchema>;
+
 export const editorQuizSchema = z.object({
   id: z.uuid(),
   title: z.string(),
   languages: z.array(z.string()),
+  screenLayout: screenLayoutSchema,
   /** A game is in progress: adding, removing and reordering questions waits until it ends. */
   hasRunningGame: z.boolean(),
   questions: z.array(editorQuestionSchema),
@@ -89,7 +96,9 @@ export const createQuizPayloadSchema = z.object({
   languages: z.array(languageCodeSchema).min(1).max(MAX_LANGUAGES),
 });
 
-export const updateQuizPayloadSchema = createQuizPayloadSchema.partial();
+export const updateQuizPayloadSchema = createQuizPayloadSchema.partial().extend({
+  screenLayout: screenLayoutSchema.optional(),
+});
 
 /** Autosave of one question: the editor always sends the whole question. */
 export const updateQuestionPayloadSchema = editorQuestionSchema.omit({ id: true });

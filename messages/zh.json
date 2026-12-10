@@ -60,7 +60,6 @@
   "quiz": {
     "host": "主持人屏幕",
     "waiting-for-game": "请等待游戏开始...",
-    "scan-to-join": "扫码加入游戏",
     "inactive": {
       "title": "游戏已结束",
       "description": "此游戏会话已失效。",
@@ -205,6 +204,19 @@
       "description": "返回将使您离开问答。",
       "cancel": "取消",
       "confirm": "是的，离开问答"
+    },
+    "screen": {
+      "teams": "队伍",
+      "teams-joined": "{count, plural, =0 {等待队伍加入} other {已有 # 支队伍加入}}",
+      "lobby-title": "拿出手机，一起参加",
+      "lobby-go-to": "访问 {host} 并输入",
+      "or-scan": "或扫码",
+      "answered": "{count} / {total} 已作答",
+      "got-it-right": "答对的队伍",
+      "nobody-right": "这题没有人答对",
+      "votes": "{count} 票",
+      "ranking": "排名",
+      "points": "{count} 分"
     }
   },
   "apiError": {
@@ -444,6 +456,12 @@
       "remove-languages-title": "删除语言？",
       "remove-languages-body": "{languages} 的所有题目文字将被删除。",
       "remove-languages-confirm": "删除语言和文字",
+      "big-screen": "大屏幕",
+      "big-screen-body": "问题在大家观看的屏幕上的显示方式。你可以随时更改，游戏进行中也可以。",
+      "layout-stage": "舞台",
+      "layout-stage-body": "问题在上方，答案以网格排列在下方。生动活泼，适合短到中等长度的文字。",
+      "layout-split": "分屏",
+      "layout-split-body": "问题在左侧，答案以列表排列在右侧。简洁沉稳，适合较长的问题和答案。",
       "danger": "危险操作",
       "delete-title": "删除此测验",
       "delete-body": "{games, plural, =0 {删除测验及其题目。} other {删除测验、题目和 # 场游戏。}}",

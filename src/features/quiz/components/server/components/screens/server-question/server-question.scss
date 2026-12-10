@@ -1,48 +1,198 @@
-@use '../../../../../styling/quiz-glass' as quiz;
-
-.server-question {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--gap-spacing) * 2);
-
-  h3 {
-    font-size: clamp(2rem, 1vw + 1.5rem, 5.5rem);
-    margin-block-end: calc(var(--gap-spacing) / 2);
+// The question on the big screen, in two layouts picked in the quiz settings:
+// `stage`: question on top, answers in a 2×2 grid below (a list once answers get long);
+// `split`: question on the left, answers in a list on the right (a wider list once answers get long).
+// Text never gets cut off: sizes step down with the question length, and `useFitText` scales the rest (`--fit`).
+.screen-question {
+  &__body {
+    display: flex;
+    flex: 1;
+    min-block-size: 0;
+    overflow: hidden;
   }
 
-  &__content {
-    width: 100%;
-    max-width: 80%;
+  &__side {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  &__question {
+    flex: 1;
+    font-size: calc(var(--question-size) * var(--u) * var(--fit, 1));
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  &__answers {
     display: grid;
+    gap: calc(var(--u) * 1.3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Stage
+  &--stage &__body {
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--u) * 3 * var(--fit, 1));
+    padding-inline: calc(var(--u) * 2);
+  }
+
+  &--stage &__side {
+    align-items: center;
+    gap: calc(var(--u) * 3);
+  }
+
+  &--stage &__question {
+    --question-size: 4.4;
+
+    &--medium {
+      --question-size: 3.4;
+    }
+
+    &--small {
+      --question-size: 2.7;
+    }
+  }
+
+  &--stage &__answers {
+    --answer-size: 2.2;
+
     grid-template-columns: 1fr 1fr;
-    gap: var(--gap-spacing);
-    padding: calc(var(--gap-spacing) * 3) var(--gap-spacing);
+  }
+
+  &--stage.screen-question--long-answers &__answers {
+    --answer-size: 1.9;
+
+    grid-template-columns: 1fr;
+  }
+
+  // Split
+  &--split &__body {
+    gap: calc(var(--u) * 3.5);
+    padding-inline: calc(var(--u) * 1);
+  }
+
+  &--split &__side {
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--u) * 2);
+    padding-block: calc(var(--u) * 2) calc(var(--u) * 1);
+  }
+
+  &--split &__question {
+    --question-size: 3.9;
+
+    flex: none;
+
+    &--medium {
+      --question-size: 3.1;
+    }
+
+    &--small {
+      --question-size: 2.5;
+    }
+  }
+
+  &--split &__answers {
+    --answer-size: 1.9;
+
+    flex: none;
+    align-content: center;
+    inline-size: 42%;
+  }
+
+  &--split.screen-question--long-answers &__answers {
+    --answer-size: 1.7;
+
+    inline-size: 52%;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 1.6);
+    margin-block-start: auto;
+  }
+
+  &__answered {
+    font-size: calc(var(--u) * 1.6);
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  &__winners {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 1);
   }
 
   &__video {
-    position: relative;
-    block-size: calc(100vh - 220px);
-    inline-size: auto;
-    aspect-ratio: 16/9;
-    overflow: hidden;
-    border-radius: 20px;
-    border: 1px solid color-mix(in srgb, white 30%, transparent);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
-    transition: 0.3s all ease-in;
-    margin-block: var(--gap-spacing);
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-block-size: 0;
+
+    > * {
+      block-size: 100%;
+      max-inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: calc(var(--u) * 1.6);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+    }
   }
 
-  &__countdown-wrapper {
-    position: fixed;
-    bottom: calc(var(--gap-spacing) / 2);
-    left: 50%;
-    transform: translateX(-50%);
-    padding: calc(var(--gap-spacing) / 2) var(--gap-spacing);
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--gap-spacing) / 2);
-    z-index: 3;
+  // The shared countdown takes its colours from the page theme; on this screen it is white on glass.
+  .quiz-countdown {
+    flex: none;
+    margin: 0;
+
+    &__ring-wrapper {
+      inline-size: calc(var(--u) * 8.5);
+      block-size: calc(var(--u) * 8.5);
+    }
+
+    &__inner {
+      inline-size: calc(var(--u) * 6.8);
+      block-size: calc(var(--u) * 6.8);
+    }
+
+    &__number {
+      font-size: calc(var(--u) * 2.8);
+    }
+
+    &__ring-track {
+      stroke: rgba(255, 255, 255, 0.25);
+      opacity: 1;
+    }
+
+    &__label {
+      display: none;
+    }
+  }
+
+  .quiz-countdown:not(.quiz-countdown--warning, .quiz-countdown--critical) {
+    .quiz-countdown__ring-progress {
+      stroke: #fff;
+    }
+
+    .quiz-countdown__number {
+      color: #fff;
+    }
+  }
+
+  .quiz-countdown:not(.quiz-countdown--critical) .quiz-countdown__inner {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: none;
+  }
+
+  .quiz-countdown--warning .quiz-countdown__number {
+    color: #ffbf5e;
   }
 }

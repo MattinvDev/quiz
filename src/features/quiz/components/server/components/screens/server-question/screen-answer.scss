@@ -1,0 +1,119 @@
+.screen-answer {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.2);
+  min-inline-size: 0;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.5);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: calc(var(--u) * 1.6);
+  font-size: calc(var(--answer-size, 1.9) * var(--u) * var(--fit, 1));
+  font-weight: 600;
+  line-height: 1.25;
+  background: rgba(20, 22, 52, 0.42);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transition:
+    background 400ms,
+    border-color 400ms,
+    opacity 400ms,
+    transform 400ms;
+
+  &__letter {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75em;
+    block-size: 1.75em;
+    border-radius: 0.55em;
+    font-size: 0.85em;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--u) * 0.6);
+    min-inline-size: 0;
+  }
+
+  &__text {
+    overflow-wrap: anywhere;
+  }
+
+  &__bar {
+    display: block;
+    block-size: calc(var(--u) * 0.6);
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+
+    span {
+      display: block;
+      block-size: 100%;
+      border-radius: inherit;
+      background: #fff;
+      animation: screen-answer-bar 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      transform-origin: left;
+    }
+  }
+
+  &__votes {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.3em;
+    font-weight: 700;
+
+    svg {
+      inline-size: 1.1em;
+      block-size: 1.1em;
+    }
+  }
+
+  &--correct {
+    border-color: #5fe0ab;
+    background: #1f9d6b;
+    box-shadow: 0 0 calc(var(--u) * 4) rgba(95, 224, 171, 0.35);
+    animation: screen-answer-pop 500ms ease-out;
+
+    .screen-answer__letter {
+      color: #1f9d6b;
+      background: #fff;
+    }
+  }
+
+  &--other {
+    opacity: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    animation: none;
+
+    &__bar span {
+      animation: none;
+    }
+  }
+
+  @keyframes screen-answer-pop {
+    0% {
+      transform: scale(0.97);
+    }
+
+    60% {
+      transform: scale(1.03);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes screen-answer-bar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

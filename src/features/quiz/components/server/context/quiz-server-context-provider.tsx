@@ -19,13 +19,9 @@ const QuizServerContextProvider: FC<PropsWithChildren<QuizServerContextProviderP
   children = undefined,
 }) => {
   const { data: serverSession } = useQuizServerGetActiveSession(gameId);
-  const { id: serverSessionId, showTeams, showRankings, currentQuestion, revealPositions } = serverSession ?? {};
-  const hasAnyPodiumReveal = Boolean(revealPositions?.first || revealPositions?.second || revealPositions?.third);
-  const retrieveClientSessions =
-    (typeof showRankings === 'boolean' ? showRankings : false) ||
-    (typeof showTeams === 'boolean' ? showTeams : false) ||
-    hasAnyPodiumReveal;
-  const { data: clientSessions } = useClientSessions(serverSessionId, retrieveClientSessions);
+  const { id: serverSessionId, currentQuestion } = serverSession ?? {};
+  // Every screen shows teams: joining in the lobby, the answer counter, the rankings and podiums.
+  const { data: clientSessions } = useClientSessions(serverSessionId);
   const { data: questions } = useQuestion(gameId);
 
   const lastQuestionId = questions?.[questions.length - 1]?.id;

@@ -1,0 +1,121 @@
+// The big screen. `--u` is 1% of a 16:9 stage that fits the window, so a 1280×720 beamer and a 4K TV look alike.
+.screen {
+  --u: min(1vw, 1.778vh);
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  inline-size: 100%;
+  block-size: calc(100dvh - 2 * var(--gap-spacing));
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 3) calc(var(--u) * 1.6);
+  overflow: hidden;
+  color: #fff;
+
+  // The site-wide typography colours and sizes these tags; here they follow their container.
+  :where(h1, h2, h3, p, span, strong, li, ol, ul) {
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  &__top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--u) * 2);
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 1);
+    font-size: calc(var(--u) * 1.4);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &__logo-mark {
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--u) * 2.6);
+    block-size: calc(var(--u) * 2.6);
+    border-radius: calc(var(--u) * 0.8);
+    background: linear-gradient(135deg, #9da2ff, #666cbf);
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+
+    svg {
+      inline-size: 55%;
+      block-size: 55%;
+    }
+  }
+
+  // Outlined status pill in the top bar ("5 teams joined", "3 of 5 answered").
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 0.7);
+    padding: calc(var(--u) * 0.6) calc(var(--u) * 1.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: calc(var(--u) * 1.2);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &__dot {
+    inline-size: calc(var(--u) * 0.7);
+    block-size: calc(var(--u) * 0.7);
+    border-radius: 50%;
+    background: #5fe0ab;
+    box-shadow: 0 0 0 calc(var(--u) * 0.3) rgba(95, 224, 171, 0.2);
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  &__eyebrow {
+    font-size: calc(var(--u) * 1.1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    opacity: 0.65;
+  }
+
+  &__card {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: calc(var(--u) * 1.8);
+    background: rgba(20, 22, 52, 0.42);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  // A team name in a pill; the dot is green.
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 0.7);
+    padding: calc(var(--u) * 0.6) calc(var(--u) * 1.3);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    font-size: calc(var(--u) * 1.3);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--u) * 0.8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
