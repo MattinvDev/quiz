@@ -1,0 +1,57 @@
+// The shared `QuizCountdown` on the night-blue screens (phone answer bar, big screen): white on glass, amber when
+// time runs low, solid red with a white number at the end. Include it inside the screen's own block.
+@mixin glass-countdown {
+  .quiz-countdown {
+    margin: 0;
+  }
+
+  .quiz-countdown__ring-track {
+    stroke: rgba(255, 255, 255, 0.25);
+    opacity: 1;
+  }
+
+  .quiz-countdown__ring-progress {
+    stroke: #fff;
+  }
+
+  .quiz-countdown__inner {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .quiz-countdown__number {
+    color: #fff;
+  }
+
+  .quiz-countdown--warning {
+    .quiz-countdown__ring-progress {
+      stroke: #ffbf5e;
+    }
+
+    .quiz-countdown__inner {
+      background: rgba(255, 191, 94, 0.14);
+    }
+
+    .quiz-countdown__number {
+      color: #ffbf5e;
+    }
+  }
+
+  // After `--warning`: both classes are set at the end.
+  .quiz-countdown--critical {
+    .quiz-countdown__ring-progress {
+      stroke: #ff8fa0;
+    }
+
+    .quiz-countdown__inner {
+      background: #c43448;
+    }
+
+    .quiz-countdown__number {
+      color: #fff;
+    }
+  }
+}

@@ -1,3 +1,5 @@
+@use '../../../../../styling/glass-countdown' as countdown;
+
 // The question on the big screen, in two layouts picked in the quiz settings:
 // `stage`: question on top, answers in a 2×2 grid below (a list once answers get long);
 // `split`: question on the left, answers in a list on the right (a wider list once answers get long).
@@ -147,10 +149,9 @@
     }
   }
 
-  // The shared countdown takes its colours from the page theme; on this screen it is white on glass.
+  // The shared countdown, sized for the TV; colours from `glass-countdown`.
   .quiz-countdown {
     flex: none;
-    margin: 0;
 
     &__ring-wrapper {
       inline-size: calc(var(--u) * 8.5);
@@ -166,33 +167,10 @@
       font-size: calc(var(--u) * 2.8);
     }
 
-    &__ring-track {
-      stroke: rgba(255, 255, 255, 0.25);
-      opacity: 1;
-    }
-
     &__label {
       display: none;
     }
   }
 
-  .quiz-countdown:not(.quiz-countdown--warning, .quiz-countdown--critical) {
-    .quiz-countdown__ring-progress {
-      stroke: #fff;
-    }
-
-    .quiz-countdown__number {
-      color: #fff;
-    }
-  }
-
-  .quiz-countdown:not(.quiz-countdown--critical) .quiz-countdown__inner {
-    border-color: transparent;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: none;
-  }
-
-  .quiz-countdown--warning .quiz-countdown__number {
-    color: #ffbf5e;
-  }
+  @include countdown.glass-countdown;
 }
