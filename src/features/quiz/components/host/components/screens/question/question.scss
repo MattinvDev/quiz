@@ -73,6 +73,7 @@
   }
 
   &__letter {
+    position: relative;
     display: grid;
     flex: none;
     place-items: center;
@@ -87,6 +88,17 @@
       inline-size: 16px;
       block-size: 16px;
     }
+  }
+
+  // Tiny, low-contrast dot on the letter: enough for the host, easy to miss for anyone peeking.
+  &__hint {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-end: 3px;
+    inline-size: 4px;
+    block-size: 4px;
+    border-radius: 50%;
+    background: rgba(95, 224, 171, 0.55);
   }
 
   &__answer--correct &__letter {

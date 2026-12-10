@@ -247,21 +247,28 @@ const Question = ({ questionId }: QuestionProps) => {
       <ol className={bemClassName('answers')}>
         {answers?.map((answer, index) => {
           const isCorrect = index === correctAnswerIndex;
+          // Until the reveal, the host's screen may be seen by players: only a tiny dot marks the right answer.
+          const isRevealedCorrect = !!showAnswers && isCorrect;
 
           return (
             <li
               key={index}
               className={bemClassNames(
                 bemClassName('answer'),
-                bemClassName('answer', 'correct', isCorrect),
+                bemClassName('answer', 'correct', isRevealedCorrect),
                 bemClassName('answer', 'other', !!showAnswers && !isCorrect),
               )}>
               <span className={bemClassName('letter')}>
-                {isCorrect ? <Check aria-hidden="true" /> : String.fromCharCode(65 + index)}
+                {isRevealedCorrect ? <Check aria-hidden="true" /> : String.fromCharCode(65 + index)}
+                {isCorrect && !showAnswers && (
+                  <span className={bemClassName('hint')}>
+                    <span className="sr-only">{tPanel('correct')}</span>
+                  </span>
+                )}
               </span>
               <span className={bemClassName('text')}>{answer}</span>
               <span className={bemClassName('meta')}>
-                {showAnswers ? tPanel('votes', { count: votesByIndex[index] ?? 0 }) : isCorrect && tPanel('correct')}
+                {showAnswers && tPanel('votes', { count: votesByIndex[index] ?? 0 })}
               </span>
             </li>
           );
