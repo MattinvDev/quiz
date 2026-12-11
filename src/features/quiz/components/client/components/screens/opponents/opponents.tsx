@@ -19,7 +19,7 @@ const initials = (name: string) => {
   return letters.join('').toUpperCase();
 };
 
-/** The teams in the game while the host shows them: the team's own row on top in white, the others below. */
+/** The teams in the game while the host shows them: the team's own row on top in the theme's accent, the others below. */
 const Opponents = () => {
   const { bemClassName, bemClassNames } = useBem('player-opponents');
   const t = useTranslations('quiz.opponents');

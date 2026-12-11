@@ -13,7 +13,7 @@ type ScreenAnswerProps = {
   reveal?: { correct: boolean; votes: number; share: number };
 };
 
-/** One answer on the big screen: a glass card with its letter, and at the reveal its votes. */
+/** One answer on the big screen: a glass card with its letter, and at the reveal the share of teams that picked it. */
 const ScreenAnswer = ({ text, answerIndex, reveal }: ScreenAnswerProps) => {
   const { bemClassName, bemClassNames } = useBem('screen-answer');
   const t = useTranslations('quiz.screen');
@@ -28,19 +28,14 @@ const ScreenAnswer = ({ text, answerIndex, reveal }: ScreenAnswerProps) => {
       <span className={bemClassName('letter')} aria-hidden="true">
         {String.fromCharCode(65 + answerIndex)}
       </span>
-      <span className={bemClassName('body')}>
-        <span className={bemClassName('text')}>{text}</span>
-        {reveal && (
-          <span className={bemClassName('bar')} aria-hidden="true">
-            <span style={{ inlineSize: `${Math.round(reveal.share * 100)}%` }} />
-          </span>
-        )}
-      </span>
+      <span className={bemClassName('text')}>{text}</span>
       {reveal && (
         <span className={bemClassName('votes')}>
-          <span className="sr-only">{t('votes', { count: reveal.votes })}</span>
-          <span aria-hidden="true">{reveal.votes}</span>
-          {reveal.correct && <Check aria-hidden="true" />}
+          {reveal.correct && <Check className={bemClassName('check')} aria-hidden="true" />}
+          <span className={bemClassName('share')}>
+            <strong>{Math.round(reveal.share * 100)}%</strong>
+            <span>{t('votes', { count: reveal.votes })}</span>
+          </span>
         </span>
       )}
     </li>

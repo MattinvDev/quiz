@@ -1,3 +1,4 @@
+@use '../../../../../styling/quiz-theme' as theme;
 @use '../../../../../styling/glass-countdown' as countdown;
 
 // The question on the big screen, in two layouts picked in the quiz settings:
@@ -135,10 +136,10 @@
     flex: 1;
     min-block-size: calc(var(--u) * 12);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid theme.fg(25%);
     border-radius: calc(var(--u) * 1.6);
-    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+    background: var(--quiz-card);
+    box-shadow: 0 24px 60px -24px var(--quiz-shadow);
   }
 
   &__picture-backdrop,
@@ -189,9 +190,9 @@
       max-inline-size: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid theme.fg(25%);
       border-radius: calc(var(--u) * 1.6);
-      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 60px -24px var(--quiz-shadow);
     }
   }
 

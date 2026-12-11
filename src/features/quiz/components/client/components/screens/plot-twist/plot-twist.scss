@@ -1,3 +1,5 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 $column-width: 560px;
 
 // A plot twist on the player frame (`PlayerLayout`): the announcement, then the team's own result and the teams it
@@ -29,7 +31,7 @@ $column-width: 560px;
     font-size: clamp(1.6rem, 6vw, 2.2rem);
     font-weight: 700;
     line-height: 1.15;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__body {
@@ -58,8 +60,8 @@ $column-width: 560px;
       transform 150ms;
 
     &:hover:not(:disabled, .player__row--own) {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: color-mix(in srgb, var(--quiz-glass) 58%, transparent);
+      border-color: theme.fg(35%);
+      background: var(--quiz-card-hover);
     }
 
     &:active:not(:disabled) {
@@ -67,7 +69,7 @@ $column-width: 560px;
     }
 
     &:focus-visible {
-      outline: 3px solid #c3c6ff;
+      outline: 3px solid var(--quiz-accent);
       outline-offset: 2px;
     }
   }
@@ -90,12 +92,12 @@ $column-width: 560px;
     }
 
     &--good {
-      border-color: #5fe0ab;
+      border-color: var(--quiz-good);
       background: rgba(31, 157, 107, 0.55);
     }
 
     &--bad {
-      border-color: #ff8fa0;
+      border-color: var(--quiz-bad);
       background: rgba(196, 52, 72, 0.55);
     }
   }
@@ -113,11 +115,11 @@ $column-width: 560px;
     text-align: end;
 
     &--up {
-      color: #5fe0ab;
+      color: var(--quiz-good);
     }
 
     &--down {
-      color: #ff8fa0;
+      color: var(--quiz-bad);
     }
   }
 

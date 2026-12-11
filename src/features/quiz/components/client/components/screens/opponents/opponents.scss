@@ -1,3 +1,5 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 $column-width: 560px;
 
 // The teams in the game on the player frame (`PlayerLayout`): one `player__row` per team, the team's own on top.
@@ -17,7 +19,7 @@ $column-width: 560px;
     font-size: clamp(1.45rem, 5vw, 2rem);
     font-weight: 700;
     line-height: 1.2;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__count {

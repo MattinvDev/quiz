@@ -1,3 +1,4 @@
+@use '../../../../../../styling/quiz-theme' as theme;
 @use '../../../../../../styling/quiz-glass' as quiz;
 
 .answer {
@@ -45,7 +46,7 @@
   &:hover:not(:disabled) {
     @include quiz.quiz-glass($base-color: var(--quiz-blue), $tint: 90%, $opacity: 100%, $blur: 8px);
     border-radius: 20px;
-    color: var(--white);
+    color: theme.fg();
     transform: translateY(-2px);
   }
 
@@ -60,13 +61,13 @@
 
   &--selected {
     @include quiz.quiz-glass($base-color: var(--quiz-blue), $tint: 90%, $opacity: 100%, $blur: 8px);
-    color: var(--white);
+    color: theme.fg();
     transform: translateY(-2px);
   }
 
   &--correct {
     @include quiz.quiz-glass($base-color: var(--quiz-green), $tint: 90%, $opacity: 100%, $blur: 8px);
-    color: var(--white);
+    color: #fff;
     pointer-events: none;
     box-shadow: 0 6px 20px color-mix(in srgb, var(--quiz-green) 45%, transparent);
     animation: answer-correct-pop 0.4s ease-out;
@@ -74,7 +75,7 @@
 
   &--wrong {
     @include quiz.quiz-glass($base-color: var(--quiz-red-600), $tint: 90%, $opacity: 100%, $blur: 8px);
-    color: var(--white);
+    color: #fff;
     pointer-events: none;
   }
 

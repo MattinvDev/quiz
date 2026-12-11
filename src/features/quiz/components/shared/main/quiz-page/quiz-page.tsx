@@ -1,10 +1,10 @@
 'use client';
 
-import React, { CSSProperties, PropsWithChildren } from 'react';
+import React, { PropsWithChildren } from 'react';
 
 import { QuizThemeEnum } from '@/enums/quiz-theme';
 import { useBem } from '@/shared/hooks/useBem';
-import { QUIZ_BACKGROUNDS } from '@/types/quiz-backgrounds';
+import { DEFAULT_QUIZ_BACKGROUND, isLightQuizBackground, quizThemeStyle } from '@/types/quiz-backgrounds';
 import Page from '@components/main/page/page';
 
 import '../../../../styling/quiz-variables.scss';
@@ -14,7 +14,7 @@ import './quiz-page.scss';
 
 type QuizPageProps = {
   className?: string;
-  /** A fixed theme; without one the page takes the quiz's background colour. */
+  /** A fixed theme; without one the page takes the quiz's theme (night blue outside a game). */
   theme?: QuizThemeEnum;
   /** Pauses the animated background (blobs, shine, backdrop blur) to save resources, e.g. while a video is playing. */
   freezeBackground?: boolean;
@@ -22,11 +22,8 @@ type QuizPageProps = {
 
 const QuizPage = ({ children, className, theme, freezeBackground = false }: PropsWithChildren<QuizPageProps>) => {
   const { bemClassName, bemClassNames } = useBem('quiz');
-  const background = useQuizBackground();
-  const style =
-    theme === undefined && background
-      ? ({ '--quiz-theme-color': QUIZ_BACKGROUNDS[background] } as CSSProperties)
-      : undefined;
+  const background = useQuizBackground() ?? DEFAULT_QUIZ_BACKGROUND;
+  const style = theme === undefined ? quizThemeStyle(background) : undefined;
   return (
     <Page variant="quiz">
       <div
@@ -34,6 +31,7 @@ const QuizPage = ({ children, className, theme, freezeBackground = false }: Prop
           bemClassName(),
           theme ?? QuizThemeEnum.Blue,
           bemClassName(null, 'frozen', freezeBackground),
+          bemClassName(null, 'light', theme === undefined && isLightQuizBackground(background)),
           className,
         )}
         style={style}>

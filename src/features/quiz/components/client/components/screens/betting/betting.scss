@@ -1,7 +1,9 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 $column-width: 560px;
 
-// The final wager on the player frame (`PlayerLayout`): one glass button per amount, the picked one white (like a
-// picked answer), and the white pill to place the bet.
+// The final wager on the player frame (`PlayerLayout`): one glass button per amount, the picked one in the accent
+// (like a picked answer), and the accent pill to place the bet.
 .player-betting {
   &.player__main {
     align-items: stretch;
@@ -23,7 +25,7 @@ $column-width: 560px;
     font-size: clamp(1.6rem, 6vw, 2.2rem);
     font-weight: 700;
     line-height: 1.15;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__body {
@@ -45,13 +47,13 @@ $column-width: 560px;
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid theme.fg(18%);
     border-radius: 18px;
     font: inherit;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #fff;
-    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+    color: theme.fg();
+    background: var(--quiz-card);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     cursor: pointer;
@@ -61,8 +63,8 @@ $column-width: 560px;
       transform 150ms;
 
     &:hover:not(&--selected) {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: color-mix(in srgb, var(--quiz-glass) 58%, transparent);
+      border-color: theme.fg(35%);
+      background: var(--quiz-card-hover);
     }
 
     &:active {
@@ -70,15 +72,15 @@ $column-width: 560px;
     }
 
     &:has(:focus-visible) {
-      outline: 3px solid #c3c6ff;
+      outline: 3px solid var(--quiz-accent);
       outline-offset: 2px;
     }
 
     &--selected {
-      border-color: #fff;
+      border-color: var(--quiz-accent);
       color: var(--quiz-ink);
-      background: #fff;
-      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+      background: var(--quiz-accent);
+      box-shadow: 0 10px 28px -12px var(--quiz-shadow);
     }
   }
 

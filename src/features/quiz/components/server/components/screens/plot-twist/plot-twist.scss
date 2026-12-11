@@ -98,7 +98,7 @@
     border-radius: 999px;
     font-size: calc(var(--u) * 1.8);
     font-weight: 800;
-    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 10px 28px -12px var(--quiz-shadow);
 
     &--up {
       color: #0d4d34;

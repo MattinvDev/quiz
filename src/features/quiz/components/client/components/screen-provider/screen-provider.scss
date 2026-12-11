@@ -1,3 +1,4 @@
+@use '../../../../styling/quiz-theme' as theme;
 @use '../../../../styling/quiz-glass' as quiz;
 
 // Restyles the shared `DetailModal` with the wedding quiz's glassmorphism look so it matches
@@ -7,14 +8,14 @@
 .quiz-confirm-modal {
   .detail-modal__modal {
     @include quiz.quiz-glass($tint: 20%, $opacity: 90%, $blur: 24px, $shadow: 0 8px 32px rgba(0, 0, 0, 0.25));
-    background: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 20%, black 45%);
+    background: theme.veil(16%);
   }
 
   .detail-modal__close-button {
-    background: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 20%, black 45%);
+    background: theme.veil(16%);
 
     svg {
-      color: var(--white);
+      color: theme.fg();
     }
   }
 
@@ -30,7 +31,7 @@
 
     h1,
     p {
-      color: var(--white);
+      color: theme.fg();
     }
   }
 

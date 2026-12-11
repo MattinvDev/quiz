@@ -236,12 +236,12 @@
     },
     "answers": {
       "submit": "提交答案",
-      "submitted": "答案已提交",
+      "submitted": "答案已锁定",
       "assisted-submit": "我们已帮您提交了所选答案... 让我们看看是否正确。",
-      "too-late": "你们的速度太慢了。",
-      "too-late-with-answers": "速度太慢了！正确答案已显示。",
-      "correct": "回答正确！我们将为您加1分。",
-      "wrong": "很遗憾，回答错误... 本轮不予加分。",
+      "too-late": "你们没有及时作答。",
+      "too-late-with-answers": "正确答案已在上方显示。",
+      "correct": "干得好，加1分。",
+      "wrong": "本轮不得分。",
       "fun-facts": {
         "timed-out": "你们甚至都没能及时作答……现在大家都在等你们呢。",
         "same-answer-one": "你们和 {teamName} 队的答案一模一样！",
@@ -255,9 +255,9 @@
         "slowest": "要不要加把劲？你们现在是最慢的队伍，大家都在等你们呢 🐌",
         "fastest": "速度惊人！你们目前是最快的队伍 ⚡"
       },
-      "correct-title": "回答正确！🎉",
+      "correct-title": "回答正确！",
       "wrong-title": "这次没答对",
-      "too-late-title": "太慢了 🐌"
+      "too-late-title": "太慢了"
     },
     "leave-quiz": {
       "title": "你确定吗？",
@@ -274,7 +274,7 @@
       "answered": "{count} / {total} 已作答",
       "got-it-right": "答对的队伍",
       "nobody-right": "这题没有人答对",
-      "votes": "{count} 票",
+      "votes": "{count} 支队伍",
       "ranking": "排名",
       "points": "{count} 分"
     },
@@ -604,7 +604,12 @@
         "ember": "余烬",
         "berry": "莓红",
         "plum": "梅紫",
-        "slate": "石板灰"
+        "slate": "石板灰",
+        "peach": "蜜桃",
+        "lemon": "柠檬",
+        "mint": "薄荷",
+        "sky": "天空",
+        "lilac": "丁香"
       },
       "layout-stage": "舞台",
       "layout-stage-body": "问题在上方，答案以网格排列在下方。生动活泼，适合短到中等长度的文字。",

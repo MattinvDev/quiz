@@ -236,12 +236,12 @@
     },
     "answers": {
       "submit": "Submit answer",
-      "submitted": "Answer submitted",
+      "submitted": "Answer locked in",
       "assisted-submit": "We helped you with submitting your selected answer... let's find out if it was correct.",
-      "too-late": "You were too slow.",
-      "too-late-with-answers": "You were too slow! The correct answer is shown.",
-      "correct": "You answered correctly! We will give you one extra point.",
-      "wrong": "That sadly was the wrong answer... We will not give you any points this round.",
+      "too-late": "You didn't answer in time.",
+      "too-late-with-answers": "The right answer is shown above.",
+      "correct": "Nice one, that's a point.",
+      "wrong": "No points this round.",
       "fun-facts": {
         "timed-out": "You didn't even manage to answer in time... everyone else is waiting on you now.",
         "same-answer-one": "You and Team {teamName} had the exact same answer!",
@@ -255,9 +255,9 @@
         "slowest": "Maybe pick up the pace a little? You're currently the slowest team, everyone's waiting on you 🐌",
         "fastest": "Lightning fast! You're currently the quickest team out there ⚡"
       },
-      "correct-title": "Correct! 🎉",
+      "correct-title": "Correct!",
       "wrong-title": "Not this time",
-      "too-late-title": "Too slow 🐌"
+      "too-late-title": "Too slow"
     },
     "leave-quiz": {
       "title": "Are you sure?",
@@ -274,7 +274,7 @@
       "answered": "{count} of {total} answered",
       "got-it-right": "Got it right",
       "nobody-right": "Nobody got this one",
-      "votes": "{count, plural, one {# vote} other {# votes}}",
+      "votes": "{count, plural, one {# team} other {# teams}}",
       "ranking": "Ranking",
       "points": "{count, plural, one {# pt} other {# pts}}"
     },
@@ -604,7 +604,12 @@
         "ember": "Ember",
         "berry": "Berry",
         "plum": "Plum",
-        "slate": "Slate"
+        "slate": "Slate",
+        "peach": "Peach",
+        "lemon": "Lemon",
+        "mint": "Mint",
+        "sky": "Sky",
+        "lilac": "Lilac"
       },
       "layout-stage": "Stage",
       "layout-stage-body": "The question on top and the answers in a grid below it. Lively; best for short to medium texts.",

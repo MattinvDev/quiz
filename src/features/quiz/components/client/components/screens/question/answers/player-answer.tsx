@@ -14,7 +14,7 @@ type PlayerAnswerProps = {
   onClick?: () => void;
 };
 
-/** One answer on the team's phone: a glass card with a letter badge (A–D). */
+/** One answer on the team's phone: a soft glass card with its letter (A–D) in front. */
 const PlayerAnswer = ({ text, answerIndex, state, onClick }: PlayerAnswerProps) => {
   const { bemClassName, bemClassNames } = useBem('player-answer');
   const letter = String.fromCharCode(65 + answerIndex);

@@ -1,0 +1,24 @@
+// The colours of the active quiz theme, as `.quiz` sets them (see `quiz-page.scss` and `types/quiz-backgrounds.ts`).
+// Use these instead of white, so a screen works on the dark themes and on the light ones (dark text, white cards):
+// - `fg()`: the text colour, for text, lines and outlines; `fg(35%)` is it at 35% opacity.
+// - `veil()`: a see-through fill. On dark themes it is the text colour at that opacity; on light themes it is white
+//   and much stronger, so a quiet `veil(8%)` card becomes a clear white card.
+// - `var(--quiz-accent)` with `var(--quiz-on-accent)` on top: the one bright thing (picked answer, main button).
+// - `var(--quiz-good)`, `var(--quiz-bad)`, `var(--quiz-warn)`: green, red and yellow readable on the background.
+// Outside a `.quiz` page (the host screen) they fall back to white.
+
+@function fg($opacity: 100%) {
+  @if $opacity == 100% {
+    @return var(--quiz-fg, #fff);
+  }
+
+  @return color-mix(in srgb, var(--quiz-fg, #fff) $opacity, transparent);
+}
+
+@function veil($opacity) {
+  @return color-mix(
+    in srgb,
+    var(--quiz-veil, #fff) calc(min(94%, #{$opacity} * var(--quiz-veil-boost, 1))),
+    transparent
+  );
+}

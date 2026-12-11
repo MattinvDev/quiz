@@ -1,15 +1,17 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 .screen-answer {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 1.2);
   min-inline-size: 0;
-  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.5);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: calc(var(--u) * 1.9) calc(var(--u) * 1.8);
+  border: 1px solid theme.fg(18%);
   border-radius: calc(var(--u) * 1.6);
   font-size: calc(var(--answer-size, 1.9) * var(--u) * var(--fit, 1));
   font-weight: 600;
   line-height: 1.25;
-  background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+  background: var(--quiz-card);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   transition:
@@ -27,57 +29,59 @@
     border-radius: 0.55em;
     font-size: 0.85em;
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  &__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: calc(var(--u) * 0.6);
-    min-inline-size: 0;
+    background: theme.veil(14%);
   }
 
   &__text {
+    flex: 1;
+    min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  &__bar {
-    display: block;
-    block-size: calc(var(--u) * 0.6);
-    overflow: hidden;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-
-    span {
-      display: block;
-      block-size: 100%;
-      border-radius: inherit;
-      background: #fff;
-      animation: screen-answer-bar 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-      transform-origin: left;
-    }
-  }
-
+  // At the reveal, on the end: a check on the right one, then the share as a big percentage with the teams under it.
   &__votes {
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 0.3em;
-    font-weight: 700;
+    gap: 0.5em;
+    animation: screen-answer-votes 500ms ease-out both;
+  }
 
-    svg {
-      inline-size: 1.1em;
-      block-size: 1.1em;
+  &__check {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+
+  &__share {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-inline-size: 3.8em;
+    line-height: 1.1;
+
+    strong {
+      font-size: 1.3em;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    span {
+      margin-block-start: 0.15em;
+      font-size: 0.7em;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0.75;
     }
   }
 
   &--correct {
-    border-color: #5fe0ab;
+    border-color: var(--quiz-good);
     background: #1f9d6b;
     // A soft glow under the card; small enough that the screen's edge never cuts it off.
     box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 2.4) calc(var(--u) * -0.8) rgba(95, 224, 171, 0.5);
     animation: screen-answer-pop 500ms ease-out;
+
+    color: #fff;
 
     .screen-answer__letter {
       color: #1f9d6b;
@@ -93,7 +97,7 @@
     transition: none;
     animation: none;
 
-    &__bar span {
+    &__votes {
       animation: none;
     }
   }
@@ -112,9 +116,10 @@
     }
   }
 
-  @keyframes screen-answer-bar {
+  @keyframes screen-answer-votes {
     from {
-      transform: scaleX(0);
+      opacity: 0;
+      transform: translateX(0.4em);
     }
   }
 }

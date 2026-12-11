@@ -1,6 +1,8 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 $column-width: 560px;
 
-// The end of the game on the player frame (`PlayerLayout`): the winner in a white row, the team's own place in a card
+// The end of the game on the player frame (`PlayerLayout`): the winner in an accent row, the team's own place in a card
 // (white with confetti for the winners), then every team as a `player__row`.
 .player-podium {
   &.player__main {
@@ -27,10 +29,10 @@ $column-width: 560px;
 
     &--won {
       padding-block: 32px;
-      border-color: #fff;
+      border-color: var(--quiz-accent);
       color: var(--quiz-ink);
-      background: #fff;
-      box-shadow: 0 24px 60px -24px rgba(157, 162, 255, 0.8);
+      background: var(--quiz-accent);
+      box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--quiz-accent) 80%, transparent);
     }
   }
 
@@ -85,7 +87,7 @@ $column-width: 560px;
     font-size: clamp(1.45rem, 5vw, 2rem);
     font-weight: 700;
     line-height: 1.2;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__watch {

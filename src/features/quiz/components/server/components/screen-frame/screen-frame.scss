@@ -1,3 +1,5 @@
+@use '../../../../styling/quiz-theme' as theme;
+
 // The big screen. `--u` is 1% of a 16:9 stage that fits the window, so a 1280×720 beamer and a 4K TV look alike.
 .screen {
   --u: min(1vw, 1.778vh);
@@ -11,7 +13,7 @@
   block-size: calc(100dvh - 2 * var(--gap-spacing));
   padding: calc(var(--u) * 1.2) calc(var(--u) * 3) calc(var(--u) * 1.6);
   overflow: hidden;
-  color: #fff;
+  color: theme.fg();
 
   // The site-wide typography colours and sizes these tags; here they follow their container.
   :where(h1, h2, h3, p, span, strong, li, ol, ul) {
@@ -43,11 +45,11 @@
     align-items: center;
     gap: calc(var(--u) * 0.7);
     padding: calc(var(--u) * 0.6) calc(var(--u) * 1.4);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid theme.fg(30%);
     border-radius: 999px;
     font-size: calc(var(--u) * 1.2);
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.08);
+    background: theme.veil(8%);
   }
 
   &__dot {
@@ -74,12 +76,12 @@
   }
 
   &__card {
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid theme.fg(18%);
     border-radius: calc(var(--u) * 1.8);
-    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+    background: var(--quiz-card);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 24px 60px -24px var(--quiz-shadow);
   }
 
   // A team name in a pill; the dot is green.
@@ -88,11 +90,11 @@
     align-items: center;
     gap: calc(var(--u) * 0.7);
     padding: calc(var(--u) * 0.6) calc(var(--u) * 1.3);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid theme.fg(18%);
     border-radius: 999px;
     font-size: calc(var(--u) * 1.3);
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.1);
+    background: theme.veil(10%);
   }
 
   &__chips {

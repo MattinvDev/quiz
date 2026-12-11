@@ -1,3 +1,4 @@
+@use '../../../styling/quiz-theme' as theme;
 @use '../../../styling/quiz-glass' as quiz;
 
 .quiz-countdown {
@@ -24,7 +25,7 @@
   }
 
   &__ring-track {
-    stroke: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 35%, white 65%);
+    stroke: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 35%, theme.fg() 65%);
     opacity: 0.5;
   }
 
@@ -155,7 +156,7 @@
     }
 
     .quiz-countdown__number {
-      color: var(--white);
+      color: theme.fg();
     }
 
     .quiz-countdown__label {

@@ -1,3 +1,5 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 // The phone while the team waits for the first question (`PlayerLayout`): a "you're in" card and the teams so far.
 .player-wait {
   &.player__main {
@@ -32,7 +34,7 @@
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.15;
-    color: #fff;
+    color: theme.fg();
     overflow-wrap: anywhere;
   }
 
@@ -49,7 +51,7 @@
       inline-size: 8px;
       block-size: 8px;
       border-radius: 50%;
-      background: #fff;
+      background: var(--quiz-accent);
       animation: player-wait-dot 1.2s ease-in-out infinite;
 
       &:nth-child(2) {
@@ -79,12 +81,12 @@
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 0.95rem;
-    background: rgba(255, 255, 255, 0.12);
+    background: theme.veil(12%);
 
     &--own {
       font-weight: 700;
       color: var(--quiz-ink);
-      background: #fff;
+      background: var(--quiz-accent);
     }
   }
 }

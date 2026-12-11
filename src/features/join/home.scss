@@ -1,3 +1,5 @@
+@use '../quiz/styling/quiz-theme' as theme;
+
 // The home page's own parts; the frame, card and button come from player-layout.scss.
 .home {
   &__intro {
@@ -12,12 +14,12 @@
     a {
       font-weight: 700;
       text-decoration: underline;
-      text-decoration-color: rgba(255, 255, 255, 0.4);
+      text-decoration-color: theme.fg(40%);
       text-underline-offset: 3px;
       transition: text-decoration-color 150ms;
 
       &:hover {
-        text-decoration-color: #fff;
+        text-decoration-color: theme.fg();
       }
     }
   }

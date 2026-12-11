@@ -4,14 +4,14 @@ import { useMutation } from '@tanstack/react-query';
 import { Download, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { CSSProperties, useState } from 'react';
+import { useState } from 'react';
 
 import { languageLabel } from '@/i18n/config';
 import { apiRequest } from '@/lib/api/client';
 import { type EditorQuiz, type ScreenLayout, screenLayouts } from '@/types/editor';
 import type { PlotTwistSettings } from '@/types/plot-twists';
 import { okResponseSchema } from '@/types/quiz';
-import { QUIZ_BACKGROUNDS, type QuizBackground, quizBackgrounds } from '@/types/quiz-backgrounds';
+import { type QuizBackground, quizBackgrounds, quizThemeStyle } from '@/types/quiz-backgrounds';
 
 import { useExportQuiz } from '../hooks/use-quiz-file';
 import LanguagePicker from '../quizzes/language-picker';
@@ -106,7 +106,7 @@ const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
               <label
                 key={key}
                 className={`quiz-backgrounds__option${key === background ? ' quiz-backgrounds__option--active' : ''}`}
-                style={{ '--swatch': QUIZ_BACKGROUNDS[key] } as CSSProperties}>
+                style={quizThemeStyle(key)}>
                 <input
                   type="radio"
                   className="sr-only"
@@ -126,7 +126,7 @@ const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
         </div>
       </Card>
       <Card title={t('big-screen')}>
-        <div className="admin-stack" style={{ '--swatch': QUIZ_BACKGROUNDS[background] } as CSSProperties}>
+        <div className="admin-stack" style={quizThemeStyle(background)}>
           <p className="quiz-settings__muted">{t('big-screen-body')}</p>
           <fieldset className="screen-layouts" disabled={save.isPending}>
             <legend className="sr-only">{t('big-screen')}</legend>

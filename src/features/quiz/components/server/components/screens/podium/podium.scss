@@ -1,5 +1,7 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 // The end of the game on the big screen: three columns (2nd, 1st, 3rd), each a glass plinth with the team's card on top. The
-// winner's card is white, like the top three's badges elsewhere. Sizes are multiples of `--u`.
+// winner's card is in the theme's accent, like the top three's badges elsewhere. Sizes are multiples of `--u`.
 .screen-podium {
   display: flex;
   flex: 1;
@@ -51,7 +53,7 @@
   }
 
   &__mystery {
-    border: 2px dashed rgba(255, 255, 255, 0.25);
+    border: 2px dashed theme.fg(25%);
     border-radius: calc(var(--u) * 1.8);
     font-size: calc(var(--u) * 4);
     font-weight: 700;
@@ -80,19 +82,19 @@
     border-radius: 999px;
     font-size: calc(var(--u) * 1.5);
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.14);
+    background: theme.veil(14%);
   }
 
   &__plinth {
     display: grid;
     place-items: start center;
     padding-block-start: calc(var(--u) * 1.2);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid theme.fg(18%);
     border-block-end: none;
     border-radius: calc(var(--u) * 1.4) calc(var(--u) * 1.4) 0 0;
     font-size: calc(var(--u) * 5);
     font-weight: 800;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+    background: linear-gradient(to bottom, theme.veil(16%), theme.veil(3%));
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
@@ -110,14 +112,14 @@
   }
 
   &__column--first &__team {
-    border-color: #fff;
+    border-color: var(--quiz-accent);
     color: var(--quiz-ink);
-    background: #fff;
-    box-shadow: 0 24px 60px -20px rgba(157, 162, 255, 0.7);
+    background: var(--quiz-accent);
+    box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--quiz-accent) 70%, transparent);
   }
 
   &__column--first &__score {
-    color: #fff;
+    color: var(--quiz-accent);
     background: var(--quiz-ink);
   }
 }
@@ -135,7 +137,7 @@
   &__story {
     font-size: calc(var(--u) * 1.9);
     font-weight: 700;
-    color: #5fe0ab;
+    color: var(--quiz-good);
   }
 
   &__rest {

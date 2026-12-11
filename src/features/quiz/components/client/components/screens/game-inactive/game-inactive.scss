@@ -1,3 +1,5 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 // The phone once the game is over (`PlayerLayout`): the recap reuses the podium's look (`player-podium`); a phone
 // without a team gets one centred card.
 .player-ended {
@@ -29,7 +31,7 @@
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.15;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__body {

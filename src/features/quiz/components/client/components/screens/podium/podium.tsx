@@ -17,7 +17,7 @@ import './podium.scss';
 /**
  * The end of the game on the team's phone. While the host reveals the podium on the big screen it points there; once
  * first place is out it shows the winner, the team's own final place (and what the plot twists did to it), then every
- * team by its final score. The winning team gets a white card with confetti instead.
+ * team by its final score. The winning team gets a card in the theme's accent with confetti instead.
  */
 const Podium = () => {
   const { bemClassName, bemClassNames } = useBem('player-podium');

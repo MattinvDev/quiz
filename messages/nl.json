@@ -197,12 +197,12 @@
     },
     "answers": {
       "submit": "Verstuur",
-      "submitted": "Antwoord verstuurd",
+      "submitted": "Antwoord vastgezet",
       "assisted-submit": "We hebben je geholpen met het versturen van je geselecteerde antwoord... laten we kijken of het goed was.",
-      "too-late": "Je was te laat.",
-      "too-late-with-answers": "Je was te laat — de juiste antwoorden worden hieronder getoond.",
-      "correct": "Goed gedaan! Dit antwoord is correct.",
-      "wrong": "Helaas, dit antwoord is niet correct.",
+      "too-late": "Je hebt niet op tijd geantwoord.",
+      "too-late-with-answers": "Het juiste antwoord staat hierboven.",
+      "correct": "Netjes, dat is een punt.",
+      "wrong": "Geen punten deze ronde.",
       "fun-facts": {
         "timed-out": "Je hebt niet eens op tijd geantwoord... de rest staat nu op je te wachten.",
         "same-answer-one": "Jullie en Team {teamName} hadden precies hetzelfde antwoord!",
@@ -216,9 +216,9 @@
         "slowest": "Misschien een tandje erbij? Jullie zijn nu het langzaamste team, iedereen wacht op jullie 🐌",
         "fastest": "Bliksemsnel! Jullie zijn op dit moment het snelste team ⚡"
       },
-      "correct-title": "Goed! 🎉",
+      "correct-title": "Goed!",
       "wrong-title": "Helaas",
-      "too-late-title": "Te laat 🐌"
+      "too-late-title": "Te laat"
     },
     "leave-quiz": {
       "title": "Weet je het zeker?",
@@ -276,7 +276,7 @@
       "answered": "{count} van {total} geantwoord",
       "got-it-right": "Goed geantwoord",
       "nobody-right": "Niemand had deze goed",
-      "votes": "{count, plural, one {# stem} other {# stemmen}}",
+      "votes": "{count, plural, one {# team} other {# teams}}",
       "ranking": "Stand",
       "points": "{count, plural, one {# pt} other {# ptn}}"
     },
@@ -606,7 +606,12 @@
         "ember": "Gloed",
         "berry": "Bes",
         "plum": "Pruim",
-        "slate": "Leisteen"
+        "slate": "Leisteen",
+        "peach": "Perzik",
+        "lemon": "Citroen",
+        "mint": "Munt",
+        "sky": "Lucht",
+        "lilac": "Lila"
       },
       "layout-stage": "Podium",
       "layout-stage-body": "De vraag bovenaan en de antwoorden in een raster eronder. Levendig; het best voor korte tot middellange teksten.",

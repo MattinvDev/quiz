@@ -1,3 +1,5 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 $column-width: 560px;
 
 // The ranking on the player frame (`PlayerLayout`): `player__row`s with the place, score and movement of every team.
@@ -17,7 +19,7 @@ $column-width: 560px;
     font-size: clamp(1.45rem, 5vw, 2rem);
     font-weight: 700;
     line-height: 1.2;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__score {
@@ -43,11 +45,11 @@ $column-width: 560px;
     }
 
     &--up {
-      color: #5fe0ab;
+      color: var(--quiz-good);
     }
 
     &--down {
-      color: #ff8fa0;
+      color: var(--quiz-bad);
     }
 
     &--same {

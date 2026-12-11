@@ -14,7 +14,7 @@ import './wait-for-game.scss';
 
 /**
  * The team's phone after joining, until the host starts the first question: a card that confirms the team is in, and
- * the teams that have joined so far (polled, so new ones pop in), the team's own first and in white.
+ * the teams that have joined so far (polled, so new ones pop in), the team's own first and in the theme's accent.
  */
 const WaitForGame = () => {
   const { bemClassName, bemClassNames } = useBem('player-wait');

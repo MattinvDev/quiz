@@ -1,12 +1,44 @@
 .quiz {
-  --_quiz-theme-color: var(--quiz-theme-color, var(--quiz-blue));
-  --_quiz-glass-mix: 30%;
-  --_quiz-glass-light: color-mix(in srgb, var(--_quiz-theme-color) 75%, white 25%);
-  --_quiz-glass-dark: color-mix(in srgb, var(--_quiz-theme-color) 80%, black 20%);
-  --_quiz-glass-pop: color-mix(in srgb, var(--_quiz-theme-color) 55%, white 45%);
-  // Glass cards and the text on white rows follow the quiz's background colour.
-  --quiz-glass: color-mix(in srgb, var(--_quiz-theme-color) 55%, black);
-  --quiz-ink: var(--_quiz-theme-color);
+  // The theme: `QuizPage` sets the base, glow, accent and text colours from `types/quiz-backgrounds.ts`; the fallbacks
+  // are night blue. Use them through `styling/quiz-theme` (`fg()`, `veil()`) rather than white.
+  --_quiz-theme-color: var(--quiz-theme-color, #171a33);
+  --quiz-fg: #eef0ff;
+  --quiz-glow: #4f56b8;
+  --quiz-accent: #c9ccff;
+  --quiz-on-accent: #171a33;
+  --quiz-veil: var(--quiz-fg);
+  --quiz-veil-boost: 1;
+  --quiz-good: #5fe0ab;
+  --quiz-bad: #ff8fa0;
+  --quiz-warn: #ffd166;
+  --quiz-shadow: rgba(0, 0, 0, 0.55);
+  // Cards that need to stay readable on anything (the result card): the base, darkened.
+  --quiz-glass: color-mix(in srgb, var(--_quiz-theme-color) 70%, black);
+  // Glass cards and rows (join steps, team rows, bets).
+  --quiz-card: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+  --quiz-card-hover: color-mix(in srgb, var(--quiz-glass) 58%, transparent);
+  // Text on the accent (kept for the older screens that call it ink).
+  --quiz-ink: var(--quiz-on-accent);
+  // The moving blobs: the glow, and the glow mixed into the base, over a darker base.
+  --_quiz-glass-pop: var(--quiz-glow);
+  --_quiz-glass-light: color-mix(in srgb, var(--quiz-glow) 55%, var(--_quiz-theme-color));
+  --_quiz-glass-dark: color-mix(in srgb, var(--_quiz-theme-color) 70%, black);
+
+  color: var(--quiz-fg);
+
+  // Pale themes: dark text, white cards, darker greens and reds, a soft shadow.
+  &--light {
+    --quiz-veil: #fff;
+    --quiz-veil-boost: 7;
+    --quiz-good: #16855a;
+    --quiz-bad: #c43448;
+    --quiz-warn: #c47f00;
+    --quiz-shadow: rgba(40, 30, 60, 0.2);
+    --quiz-glass: color-mix(in srgb, var(--_quiz-theme-color) 35%, white);
+    --quiz-card: rgba(255, 255, 255, 0.7);
+    --quiz-card-hover: rgba(255, 255, 255, 0.88);
+    --_quiz-glass-dark: color-mix(in srgb, var(--quiz-glow) 40%, white);
+  }
 
   position: relative;
 
@@ -242,35 +274,8 @@
   h2,
   h3,
   h4,
-  h5 {
-    color: var(--white);
-  }
-
+  h5,
   p {
-    color: var(--white);
-  }
-
-  &.yellow {
-    --quiz-theme-color: var(--quiz-yellow);
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5 {
-      color: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 30%, black 70%);
-    }
-
-    p {
-      color: color-mix(in srgb, var(--_quiz-theme-color, var(--quiz-blue)) 30%, black 70%);
-    }
-  }
-
-  &.red {
-    --quiz-theme-color: var(--quiz-red);
-  }
-
-  &.purple {
-    --quiz-theme-color: var(--purple-500);
+    color: var(--quiz-fg);
   }
 }

@@ -1,3 +1,5 @@
+@use '../quiz/styling/quiz-theme' as theme;
+
 .code-input {
   display: flex;
   flex-direction: column;
@@ -7,7 +9,7 @@
   &__label {
     font-size: 1rem;
     font-weight: 600;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__field {
@@ -37,7 +39,7 @@
     gap: clamp(6px, 1.6vw, 10px);
     font-size: clamp(1.4rem, 5vw, 1.8rem);
     font-weight: 700;
-    color: #fff;
+    color: theme.fg();
   }
 
   &__box {
@@ -45,21 +47,21 @@
     place-items: center;
     inline-size: clamp(40px, 11vw, 52px);
     block-size: clamp(52px, 14vw, 64px);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid theme.fg(28%);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.1);
+    background: theme.veil(10%);
     transition:
       border-color 150ms,
       box-shadow 150ms,
       background 150ms;
 
     &--filled {
-      background: rgba(255, 255, 255, 0.16);
+      background: theme.veil(16%);
     }
 
     &--active {
-      border-color: #c3c6ff;
-      box-shadow: 0 0 0 4px rgba(157, 162, 255, 0.35);
+      border-color: var(--quiz-accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--quiz-accent) 35%, transparent);
     }
   }
 }

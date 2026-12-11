@@ -1,3 +1,4 @@
+import { Check, Hourglass, Lightbulb, Lock, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useCallback, useEffect, useReducer } from 'react';
 
@@ -188,6 +189,8 @@ const Answers = ({ id, answers, translations, correctAnswerIndex, duration }: Qu
       : t('wrong');
   const isResultShown = hasTimedOutWithoutAnswer || isAnswerEvaluated;
   const isGoodResult = isAnswerEvaluated && isCorrectAnswer;
+  const resultTone = hasTimedOutWithoutAnswer ? 'slow' : isGoodResult ? 'good' : 'bad';
+  const ResultIcon = hasTimedOutWithoutAnswer ? Hourglass : isGoodResult ? Check : X;
 
   return (
     <>
@@ -249,15 +252,22 @@ const Answers = ({ id, answers, translations, correctAnswerIndex, duration }: Qu
             </div>
           )}
           {isResultShown && (
-            <output
-              className={bemClassNames(bemClassName('result'), bemClassName('result', isGoodResult ? 'good' : 'bad'))}>
+            <output className={bemClassNames(bemClassName('result'), bemClassName('result', resultTone))}>
               <span className={bemClassName('result-head')}>
-                <strong>{resultTitle}</strong>
-                {showAnswers && <span className={bemClassName('score')}>{isGoodResult ? '+1 pt' : '+0 pts'}</span>}
+                <span className={bemClassName('result-icon')} aria-hidden="true">
+                  <ResultIcon strokeWidth={3} />
+                </span>
+                <span className={bemClassName('result-copy')}>
+                  <strong>{resultTitle}</strong>
+                  <span className={bemClassName('result-text')}>{resultText}</span>
+                </span>
+                {showAnswers && <span className={bemClassName('score')}>{isGoodResult ? '+1' : '+0'}</span>}
               </span>
-              <span className={bemClassName('result-text')}>{resultText}</span>
               {showAnswers && funFact && (
-                <span className={bemClassName('fun-fact')}>{tFunFact(funFact.key, funFact.values)}</span>
+                <span className={bemClassName('fun-fact')}>
+                  <Lightbulb className={bemClassName('fun-fact-icon')} aria-hidden="true" />
+                  {tFunFact(funFact.key, funFact.values)}
+                </span>
               )}
             </output>
           )}
@@ -267,10 +277,10 @@ const Answers = ({ id, answers, translations, correctAnswerIndex, duration }: Qu
   );
 };
 
-/** A short line with a green dot: "Answer submitted". */
+/** An outlined pill with a lock in the place of the submit button: "Answer locked in". */
 const Status = ({ children }: { children: React.ReactNode }) => (
   <output className="player-answers__status">
-    <span className="player-answers__status-dot" aria-hidden="true" />
+    <Lock className="player-answers__status-icon" aria-hidden="true" strokeWidth={2.5} />
     {children}
   </output>
 );

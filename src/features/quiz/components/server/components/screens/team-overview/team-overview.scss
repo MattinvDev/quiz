@@ -1,3 +1,5 @@
+@use '../../../../../styling/quiz-theme' as theme;
+
 .team-overview {
   display: flex;
   flex: 1;
@@ -54,7 +56,7 @@
 
     &--top .team-overview__rank {
       color: var(--quiz-ink);
-      background: #fff;
+      background: var(--quiz-accent);
     }
   }
 
@@ -67,7 +69,7 @@
     border-radius: 0.55em;
     font-size: 0.85em;
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.14);
+    background: theme.veil(14%);
   }
 
   &__name {

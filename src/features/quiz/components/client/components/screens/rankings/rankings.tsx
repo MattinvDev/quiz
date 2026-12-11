@@ -12,7 +12,7 @@ import { useBem } from '@/shared/hooks/useBem';
 
 import './rankings.scss';
 
-/** The ranking on the team's phone: every team by score, the team's own row in white, and how far each moved. */
+/** The ranking on the team's phone: every team by score, the team's own row in the theme's accent, and how far each moved. */
 const Rankings = () => {
   const { bemClassName, bemClassNames } = useBem('player-ranking');
   const t = useTranslations('quiz.rankings');

@@ -431,16 +431,14 @@
     aspect-ratio: 16 / 9;
     padding: 8%;
     border-radius: 8px;
-    // `--swatch`: the quiz's background colour, so the preview matches the game.
-    background:
-      radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--swatch, #252a55) 75%, white 25%), transparent 60%),
-      var(--swatch, #252a55);
+    // The quiz's theme (`quizThemeStyle`), so the preview matches the game: the base lit by its glow.
+    background: radial-gradient(circle at 15% 10%, var(--quiz-glow), transparent 65%), var(--quiz-theme-color);
   }
 
   &__question {
     display: block;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.85);
+    background: color-mix(in srgb, var(--quiz-fg) 85%, transparent);
   }
 
   &__answers {
@@ -448,9 +446,15 @@
     gap: 5px;
 
     span {
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid color-mix(in srgb, var(--quiz-fg) 25%, transparent);
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.12);
+      background: color-mix(in srgb, var(--quiz-fg) 12%, transparent);
+    }
+
+    // One answer in the theme's accent, like a picked answer.
+    span:first-child {
+      border-color: transparent;
+      background: var(--quiz-accent);
     }
   }
 
@@ -480,7 +484,7 @@
   }
 }
 
-// Background colours of the game screens: a round swatch with its name per colour.
+// Themes of the game screens: a round swatch (the base lit by its glow, with an accent dot) and its name.
 .quiz-backgrounds {
   display: flex;
   flex-wrap: wrap;
@@ -520,8 +524,22 @@
   &__swatch {
     inline-size: 24px;
     block-size: 24px;
+    position: relative;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--swatch) 70%, white 30%), var(--swatch) 70%);
+    background: radial-gradient(circle at 30% 25%, var(--quiz-glow), var(--quiz-theme-color) 75%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-end: -1px;
+      inset-inline-end: -1px;
+      inline-size: 9px;
+      block-size: 9px;
+      border: 2px solid var(--a-surface);
+      border-radius: 50%;
+      background: var(--quiz-accent);
+    }
   }
 }
 
