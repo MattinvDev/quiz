@@ -32,7 +32,7 @@ const HostShell = ({ eyebrow, title, children, actions }: HostShellProps) => {
   const { serverSession, isFinalQuestion, clientSessions } = useQuizHostContext();
   const runSheetRef = useRef<HTMLDialogElement>(null);
   const teamsRef = useRef<HTMLDialogElement>(null);
-  const onScreen = getOnScreen(serverSession, isFinalQuestion, clientSessions);
+  const onScreen = getOnScreen(serverSession, isFinalQuestion);
   const onScreenLabel =
     onScreen.view === 'question' ? t('view-question', { number: onScreen.number }) : t(`view-${onScreen.view}`);
 

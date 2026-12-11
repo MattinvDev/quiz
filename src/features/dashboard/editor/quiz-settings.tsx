@@ -4,12 +4,14 @@ import { useMutation } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { CSSProperties, useState } from 'react';
 
 import { languageLabel } from '@/i18n/config';
 import { apiRequest } from '@/lib/api/client';
 import { type EditorQuiz, type ScreenLayout, screenLayouts } from '@/types/editor';
+import type { PlotTwistSettings } from '@/types/plot-twists';
 import { okResponseSchema } from '@/types/quiz';
+import { QUIZ_BACKGROUNDS, type QuizBackground, quizBackgrounds } from '@/types/quiz-backgrounds';
 
 import LanguagePicker from '../quizzes/language-picker';
 import AdminButton from '../ui/admin-button';
@@ -18,7 +20,13 @@ import ConfirmDialog from '../ui/confirm-dialog';
 import { InputField } from '../ui/field';
 import { ErrorNotice, Notice } from '../ui/notice';
 
-export type QuizSettingsPatch = { title?: string; languages?: string[]; screenLayout?: ScreenLayout };
+export type QuizSettingsPatch = {
+  title?: string;
+  languages?: string[];
+  screenLayout?: ScreenLayout;
+  background?: QuizBackground;
+  plotTwists?: PlotTwistSettings;
+};
 
 type QuizSettingsProps = {
   quiz: EditorQuiz;
@@ -26,13 +34,14 @@ type QuizSettingsProps = {
   onSave: (patch: QuizSettingsPatch) => Promise<unknown>;
 };
 
-/** Title, content languages, the big-screen layout and deleting the quiz. */
+/** Title, content languages, the background colour, the big-screen layout and deleting the quiz. */
 const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
   const t = useTranslations('admin.settings-tab');
   const router = useRouter();
   const [title, setTitle] = useState(quiz.title);
   const [languages, setLanguages] = useState(quiz.languages);
   const [screenLayout, setScreenLayout] = useState(quiz.screenLayout);
+  const [background, setBackground] = useState(quiz.background);
   const [confirmLanguages, setConfirmLanguages] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const save = useMutation({ mutationFn: onSave });
@@ -86,8 +95,36 @@ const QuizSettings = ({ quiz, gameCount, onSave }: QuizSettingsProps) => {
           </div>
         </div>
       </Card>
-      <Card title={t('big-screen')}>
+      <Card title={t('background')}>
         <div className="admin-stack">
+          <p className="quiz-settings__muted">{t('background-body')}</p>
+          <fieldset className="quiz-backgrounds" disabled={save.isPending}>
+            <legend className="sr-only">{t('background')}</legend>
+            {quizBackgrounds.map((key) => (
+              <label
+                key={key}
+                className={`quiz-backgrounds__option${key === background ? ' quiz-backgrounds__option--active' : ''}`}
+                style={{ '--swatch': QUIZ_BACKGROUNDS[key] } as CSSProperties}>
+                <input
+                  type="radio"
+                  className="sr-only"
+                  name="quiz-background"
+                  value={key}
+                  checked={key === background}
+                  onChange={() => {
+                    setBackground(key);
+                    save.mutate({ background: key }, { onError: () => setBackground(quiz.background) });
+                  }}
+                />
+                <span className="quiz-backgrounds__swatch" aria-hidden="true" />
+                {t(`backgrounds.${key}`)}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </Card>
+      <Card title={t('big-screen')}>
+        <div className="admin-stack" style={{ '--swatch': QUIZ_BACKGROUNDS[background] } as CSSProperties}>
           <p className="quiz-settings__muted">{t('big-screen-body')}</p>
           <fieldset className="screen-layouts" disabled={save.isPending}>
             <legend className="sr-only">{t('big-screen')}</legend>

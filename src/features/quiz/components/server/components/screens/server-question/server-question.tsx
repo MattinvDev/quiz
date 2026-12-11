@@ -58,7 +58,16 @@ const ServerQuestion = () => {
     videoEnd,
     videoStartThumbnail,
     videoEndThumbnail,
+    image,
   } = questions?.find(({ id: qId }) => qId === currentQuestion) ?? {};
+  // A picture needs room beside the answers, so a question with one always uses the split layout.
+  const layout = image ? 'split' : screenLayout;
+  const nextImage = questions?.find(({ id: qId }) => qId === (currentQuestion ?? 0) + 1)?.image;
+
+  // Load the next question's picture now, so it is there the moment that question shows.
+  useEffect(() => {
+    if (nextImage) new Image().src = nextImage;
+  }, [nextImage]);
 
   const isTimerStarted = currentQuestionEndTime != undefined;
   const { data: clientAnswers, refetch: refetchAnswers } = useQuizQuestionAnswers(
@@ -96,7 +105,7 @@ const ServerQuestion = () => {
   const hasLongAnswers = (answers ?? []).some((answer) => answer.length >= LONG_ANSWER_LENGTH);
   const isRevealed = !!showAnswers;
 
-  useFitText(bodyRef, `${screenLayout}|${text}|${answers?.join('|')}|${isRevealed}`);
+  useFitText(bodyRef, `${layout}|${image}|${text}|${answers?.join('|')}|${isRevealed}`);
 
   const handleVideoFinished = () => {
     if (!id || videoFinished) return;
@@ -159,7 +168,8 @@ const ServerQuestion = () => {
       freezeBackground={isVideoActivelyPlaying}
       className={bemClassNames(
         bemClassName(),
-        bemClassName(null, screenLayout),
+        bemClassName(null, layout),
+        bemClassName(null, 'with-image', !!image),
         bemClassName(null, 'long-answers', hasLongAnswers),
       )}>
       {showQuestionContent && !showEndVideo && (
@@ -168,8 +178,16 @@ const ServerQuestion = () => {
             <h1 className={bemClassNames(bemClassName('question'), bemClassName('question', questionSize(text)))}>
               {text}
             </h1>
-            {screenLayout === 'stage' && countdown}
-            {screenLayout === 'split' && (
+            {image && (
+              <div className={bemClassName('picture')}>
+                {/* oxlint-disable-next-line nextjs/no-img-element -- private uploads behind our owner-only route or arbitrary links, not optimisable */}
+                <img src={image} alt="" aria-hidden="true" className={bemClassName('picture-backdrop')} />
+                {/* oxlint-disable-next-line nextjs/no-img-element -- private uploads behind our owner-only route or arbitrary links, not optimisable */}
+                <img src={image} alt="" className={bemClassName('picture-image')} />
+              </div>
+            )}
+            {layout === 'stage' && countdown}
+            {layout === 'split' && (
               <div className={bemClassName('foot')}>
                 {isRevealed ? (
                   <div className={bemClassName('winners')}>

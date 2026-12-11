@@ -51,6 +51,20 @@ $card-width: 400px;
     }
   }
 
+  // The team's name in the top bar during a game.
+  &__team {
+    max-inline-size: 50%;
+    padding: 6px 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
   // Outlined pill in the top bar (Sign in, Back, Other code).
   &__top-link {
     display: inline-flex;
@@ -122,7 +136,7 @@ $card-width: 400px;
     padding: 24px clamp(16px, 5vw, 28px);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 24px;
-    background: rgba(20, 22, 52, 0.42);
+    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
@@ -136,7 +150,7 @@ $card-width: 400px;
     font: inherit;
     font-size: 1.05rem;
     font-weight: 700;
-    color: #2a2b55;
+    color: var(--quiz-ink);
     background: #fff;
     box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
     cursor: pointer;
@@ -168,6 +182,72 @@ $card-width: 400px;
   &__hint {
     font-size: 0.85rem;
     opacity: 0.65;
+  }
+
+  // A glass row in a list of teams (opponents, ranking), built like an answer card: a badge, a name, extras on the end.
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px 10px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  // Quiet glass badge, like the A-D letters: a place or a team's initials.
+  &__badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  &__row-name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // The top three of a ranking, as on the big screen.
+  &__row--top &__badge {
+    color: var(--quiz-ink);
+    background: #fff;
+  }
+
+  // The team's own row: white, like a picked answer.
+  &__row--own {
+    border-color: #fff;
+    color: var(--quiz-ink);
+    background: #fff;
+    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+  }
+
+  &__row--own &__badge,
+  &__row--own.player__row--top &__badge {
+    color: #fff;
+    background: var(--quiz-ink);
   }
 
   &__error {

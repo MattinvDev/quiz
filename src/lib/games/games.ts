@@ -6,7 +6,9 @@ import { answers, games, MediaSource, questions, questionTranslations, quizzes, 
 import { QuestionEnum } from '@/enums/quiz-question';
 import { HttpError } from '@/lib/api/server';
 import { getSession } from '@/lib/auth/session';
+import { questionImageUrl } from '@/lib/media/images';
 import { quizPlayIssues } from '@/lib/quizzes/quizzes';
+import { activePlotTwists } from '@/types/plot-twists';
 import type {
   Answer,
   AnswerPost,
@@ -17,6 +19,7 @@ import type {
   ServerSession,
   UpdateSessionPayload,
 } from '@/types/quiz';
+import { DEFAULT_QUIZ_BACKGROUND } from '@/types/quiz-backgrounds';
 
 import { createJoinCode, createTeamToken, hashTeamToken, teamTokenMatches } from './tokens';
 
@@ -27,7 +30,7 @@ type GameRow = typeof games.$inferSelect;
 type QuizRow = typeof quizzes.$inferSelect;
 type QuestionRow = typeof questions.$inferSelect & { translations: (typeof questionTranslations.$inferSelect)[] };
 
-const loadGame = async (gameId: string) => {
+export const loadGame = async (gameId: string) => {
   const game = await db.query.games.findFirst({ where: eq(games.id, gameId), with: { quiz: true } });
 
   if (!game) throw new HttpError(404, 'Game not found.');
@@ -75,6 +78,7 @@ const toServerSession = (game: GameRow & { quiz: QuizRow }, quizQuestions: Quest
     id: game.id,
     quizTitle: game.quiz.title,
     screenLayout: game.quiz.theme.screenLayout ?? 'stage',
+    background: game.quiz.theme.background ?? DEFAULT_QUIZ_BACKGROUND,
     joinCode: game.joinCode,
     languages: game.quiz.languages,
     currentQuestion: game.currentQuestionPosition === null ? null : game.currentQuestionPosition + 1,
@@ -86,6 +90,8 @@ const toServerSession = (game: GameRow & { quiz: QuizRow }, quizQuestions: Quest
     showAnswers: game.showAnswers,
     showRankings: game.showRankings,
     revealPositions: game.revealPositions,
+    plotTwists: activePlotTwists(game.plotTwists),
+    bettingOpen: game.bettingOpen,
     currentCorrectAnswerIndex: game.showAnswers && current ? current.correctAnswerIndex : null,
   };
 };
@@ -112,6 +118,7 @@ const toQuestion = (row: QuestionRow, number: number, languages: string[], withC
     videoEndThumbnail: row.media?.end
       ? (row.media.endThumbnailUrl ?? defaultThumbnail(row.id, 'end', row.media.end))
       : null,
+    image: row.type === 'abcd' ? questionImageUrl(row.id, row.image) : null,
   };
 };
 
@@ -160,25 +167,29 @@ const teamColumns = {
   name: teams.name,
   language: teams.language,
   score: sql<number>`count(*) filter (where ${answers.isCorrect})`.mapWith(Number),
+  // Questions are numbered by position, so "before the current question" is a lower position.
+  previousScore:
+    sql<number>`count(*) filter (where ${answers.isCorrect} and ${questions.position} < ${games.currentQuestionPosition})`.mapWith(
+      Number,
+    ),
   totalSecondsUsed: sql<number>`coalesce(sum(${answers.secondsUsed}), 0)`.mapWith(Number),
 };
 
-export const listTeams = async (gameId: string): Promise<ClientSession[]> =>
+/** Teams with their answers and the answers' questions, for `teamColumns`. */
+const selectTeams = () =>
   db
     .select(teamColumns)
     .from(teams)
+    .innerJoin(games, eq(games.id, teams.gameId))
     .leftJoin(answers, eq(answers.teamId, teams.id))
-    .where(eq(teams.gameId, gameId))
-    .groupBy(teams.id)
-    .orderBy(asc(teams.createdAt));
+    .leftJoin(questions, eq(questions.id, answers.questionId))
+    .$dynamic();
+
+export const listTeams = async (gameId: string): Promise<ClientSession[]> =>
+  selectTeams().where(eq(teams.gameId, gameId)).groupBy(teams.id, games.id).orderBy(asc(teams.createdAt));
 
 export const getTeam = async (teamId: string): Promise<ClientSession> => {
-  const [team] = await db
-    .select(teamColumns)
-    .from(teams)
-    .leftJoin(answers, eq(answers.teamId, teams.id))
-    .where(eq(teams.id, teamId))
-    .groupBy(teams.id);
+  const [team] = await selectTeams().where(eq(teams.id, teamId)).groupBy(teams.id, games.id);
 
   if (!team) throw new HttpError(404, 'Team not found.');
 
@@ -248,7 +259,14 @@ export const updateGame = async (game: GameRow & { quiz: QuizRow }, payload: Omi
     set.finishedAt = new Date();
   }
 
-  for (const key of ['videoPlaying', 'videoFinished', 'showTeams', 'showAnswers', 'showRankings'] as const) {
+  for (const key of [
+    'videoPlaying',
+    'videoFinished',
+    'showTeams',
+    'showAnswers',
+    'showRankings',
+    'bettingOpen',
+  ] as const) {
     if (payload[key] !== undefined) set[key] = payload[key];
   }
 
@@ -291,7 +309,7 @@ export const createGame = async (quizId: string, ownerId: string) => {
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const [game] = await db
       .insert(games)
-      .values({ quizId, joinCode: createJoinCode() })
+      .values({ quizId, joinCode: createJoinCode(), plotTwists: quiz.plotTwists })
       .onConflictDoNothing({ target: games.joinCode })
       .returning({ id: games.id });
 

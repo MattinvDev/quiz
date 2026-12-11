@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+import { plotTwistKeySchema, plotTwistSettingSchema, plotTwistSettingsSchema } from '@/types/plot-twists';
+import { quizBackgroundSchema } from '@/types/quiz-backgrounds';
+
 /**
  * Contract of the dashboard's quiz editor (`/api/quizzes`, `/api/questions`). Unlike the game API (`types/quiz.ts`)
  * it works with real uuids and the stored media sources, because only the owner ever sees it.
@@ -50,6 +53,21 @@ export const questionMediaSchema = z.object({
     .optional(),
 });
 
+/** Largest picture upload; the editor shrinks pictures to `MAX_IMAGE_SIDE` first, so real files stay far below it. */
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+export const MAX_IMAGE_SIDE = 1920;
+
+export const questionImageSchema = z.discriminatedUnion('provider', [
+  z.object({
+    provider: z.literal('upload'),
+    url: z.url({ protocol: /^https$/ }).max(2000),
+    pathname: z.string().min(1).max(500),
+  }),
+  z.object({ provider: z.literal('url'), url: z.url({ protocol: /^https?$/ }).max(2000) }),
+]);
+
+export type QuestionImageInput = z.infer<typeof questionImageSchema>;
+
 export const editorTranslationSchema = z.object({
   text: z.string().max(1000),
   answers: z.array(z.string().max(300)).length(ANSWER_COUNT),
@@ -67,6 +85,8 @@ export const editorQuestionSchema = z.object({
     .min(0)
     .max(ANSWER_COUNT - 1),
   media: questionMediaSchema.nullable(),
+  /** Only ABCD questions have one. */
+  image: questionImageSchema.nullable(),
   /** Keyed by language code; a language the quiz has but the question lacks is simply missing. */
   translations: z.record(z.string(), editorTranslationSchema),
 });
@@ -84,8 +104,13 @@ export const editorQuizSchema = z.object({
   title: z.string(),
   languages: z.array(z.string()),
   screenLayout: screenLayoutSchema,
+  background: quizBackgroundSchema,
+  /** Every plot twist with its setting, defaults filled in. */
+  plotTwists: z.record(plotTwistKeySchema, plotTwistSettingSchema),
   /** A game is in progress: adding, removing and reordering questions waits until it ends. */
   hasRunningGame: z.boolean(),
+  /** Blob folder for the owner's picture uploads; `null` when uploads are off and the editor only takes a link. */
+  imageFolder: z.string().nullable(),
   questions: z.array(editorQuestionSchema),
 });
 
@@ -98,6 +123,9 @@ export const createQuizPayloadSchema = z.object({
 
 export const updateQuizPayloadSchema = createQuizPayloadSchema.partial().extend({
   screenLayout: screenLayoutSchema.optional(),
+  background: quizBackgroundSchema.optional(),
+  /** Only the twists that change; the others keep their setting. */
+  plotTwists: plotTwistSettingsSchema.optional(),
 });
 
 /** Autosave of one question: the editor always sends the whole question. */

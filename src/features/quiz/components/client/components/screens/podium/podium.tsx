@@ -1,89 +1,131 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import { MonitorPlay } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useMemo } from 'react';
 
-import { QuizThemeEnum } from '@/enums/quiz-theme';
+import PlayerLayout from '@/features/join/player-layout';
 import useQuizClientContext from '@/features/quiz/components/client/context/use-quiz-client-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
-import Teams from '@/features/quiz/components/shared/teams/teams';
-import Container from '@components/main/page/components/container';
-import TextBlock from '@components/text-block/text-block';
+import Confetti from '@/features/quiz/components/shared/confetti/confetti';
+import { useEnding } from '@/features/quiz/hooks/use-ending';
+import { standings } from '@/features/quiz/utils/ending';
+import { useBem } from '@/shared/hooks/useBem';
 
+import './podium.scss';
+
+/**
+ * The end of the game on the team's phone. While the host reveals the podium on the big screen it points there; once
+ * first place is out it shows the winner, the team's own final place (and what the plot twists did to it), then every
+ * team by its final score. The winning team gets a white card with confetti instead.
+ */
 const Podium = () => {
-  const { clientSessions, clientId, serverSession } = useQuizClientContext();
-  const { revealPositions } = serverSession ?? {};
-  const tPodium = useTranslations('quiz.podium');
+  const { bemClassName, bemClassNames } = useBem('player-podium');
+  const t = useTranslations('quiz.podium');
+  const tResults = useTranslations('quiz.team-overview');
+  const tRankings = useTranslations('quiz.rankings');
+  const { clientSessions, clientId, clientSession, serverSession } = useQuizClientContext();
+  const { data: ending } = useEnding(serverSession?.id, true);
 
-  const sortedSessions = useMemo(
-    () => (clientSessions ? [...clientSessions].sort((a, b) => b.score - a.score) : []),
-    [clientSessions],
-  );
+  const final = useMemo(() => standings(clientSessions, ending?.totals), [clientSessions, ending?.totals]);
+  const before = useMemo(() => [...(clientSessions ?? [])].sort((a, b) => b.score - a.score), [clientSessions]);
+  // First place is always revealed last; wait for the totals so the order is the one after the twists.
+  const revealed = final.length > 0 && Boolean(ending) && Boolean(serverSession?.revealPositions.first);
+  const winner = final[0];
+  const place = final.findIndex(({ id }) => id === clientId) + 1;
+  const placeBefore = before.findIndex(({ id }) => id === clientId) + 1;
+  const moved = placeBefore - place;
+  const twistsPlayed = ending?.twists.some(({ status }) => status === 'revealed') ?? false;
+  const isWinner = place === 1;
+  const isLast = place > 0 && place === final.length && final.length > 1;
 
-  const revealClientPodium = useMemo(() => {
-    const revealedTeamCount = Math.min(sortedSessions.length, 3);
-
-    if (revealedTeamCount >= 3) {
-      return Boolean(revealPositions?.first && revealPositions?.second && revealPositions?.third);
-    }
-
-    if (revealedTeamCount === 2) {
-      return Boolean(revealPositions?.first && revealPositions?.second);
-    }
-
-    if (revealedTeamCount === 1) {
-      return Boolean(revealPositions?.first);
-    }
-
-    return false;
-  }, [revealPositions?.first, revealPositions?.second, revealPositions?.third, sortedSessions.length]);
-
-  const rank = useMemo(() => {
-    if (!clientId) return undefined;
-
-    const teamIndex = sortedSessions.findIndex((session) => session.id === clientId);
-
-    return teamIndex >= 0 ? teamIndex + 1 : undefined;
-  }, [clientId, sortedSessions]);
-
-  const rankLabel = useMemo(() => {
-    if (!rank) return tPodium('position-unknown');
-    if (rank === 1) return tPodium('position-first');
-    if (rank === 2) return tPodium('position-second');
-    if (rank === 3) return tPodium('position-third');
-    if (rank === sortedSessions.length && sortedSessions.length > 1) return tPodium('position-last');
-
-    return tPodium('position-nth', { position: rank });
-  }, [rank, sortedSessions.length, tPodium]);
-
-  const quoteKey = useMemo(() => {
-    if (!rank) return 'quote-generic';
-    if (rank === 1) return 'quote-first';
-    if (rank === 2) return 'quote-second';
-    if (rank === 3) return 'quote-third';
-    if (rank === sortedSessions.length && sortedSessions.length > 1) return 'quote-last';
-
-    return 'quote-mid';
-  }, [rank, sortedSessions.length]);
+  const placeText = !place
+    ? t('position-unknown')
+    : place <= 3
+      ? t(place === 1 ? 'position-first' : place === 2 ? 'position-second' : 'position-third')
+      : isLast
+        ? t('position-last')
+        : t('position-nth', { position: place });
+  const quoteKey = !place
+    ? 'quote-generic'
+    : place === 2
+      ? 'quote-second'
+      : place === 3
+        ? 'quote-third'
+        : isLast
+          ? 'quote-last'
+          : 'quote-mid';
 
   return (
-    <QuizPage theme={QuizThemeEnum.Purple}>
-      <Container flex centered>
-        {!revealClientPodium && (
-          <TextBlock title={serverSession?.quizTitle} description={tPodium('look-at-main-screen')} centered />
-        )}
-        {revealClientPodium && (
-          <>
-            <TextBlock
-              title={tPodium('you-finished', { position: rankLabel })}
-              description={tPodium(quoteKey)}
-              centered
-            />
-            <Teams teams={sortedSessions} showRankings highlightId={clientId} />
-          </>
-        )}
-      </Container>
-    </QuizPage>
+    <PlayerLayout
+      logoLink={false}
+      mainClassName={bemClassName()}
+      aside={clientSession?.name && <span className="player__team">{clientSession.name}</span>}>
+      <p className="player__eyebrow">{tResults('final-results')}</p>
+      {revealed && winner ? (
+        <>
+          {!isWinner && (
+            <div className={bemClassNames('player__row', 'player__row--own', bemClassName('winner'))}>
+              <span aria-hidden="true">🏆</span>
+              <span className="player__row-name">{winner.name}</span>
+              <span className={bemClassName('score')}>{tRankings('points', { count: winner.score })}</span>
+            </div>
+          )}
+          <motion.div
+            className={bemClassNames('player__card', bemClassName('hero'), bemClassName('hero', 'won', isWinner))}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.2, 0.95, 0.25, 1] }}>
+            {isWinner && <Confetti />}
+            {place > 0 && (
+              <span className={bemClassName('place')}>
+                {isWinner ? '🏆' : `#${place}`}
+                {!isWinner && <small>{t('of-total', { total: final.length })}</small>}
+              </span>
+            )}
+            <strong className={bemClassName('finished')}>
+              {isWinner ? t('you-won') : t('you-finished', { position: placeText })}
+            </strong>
+            {!isWinner && <span className={bemClassName('line')}>{t(quoteKey)}</span>}
+            {twistsPlayed && placeBefore > 0 && (
+              <span className={bemClassName('line')}>
+                {moved > 0
+                  ? t('twists-won-places', { count: moved })
+                  : moved < 0
+                    ? t('twists-cost-places', { count: -moved })
+                    : t('twists-same-place')}
+              </span>
+            )}
+          </motion.div>
+          <ol className="player__rows">
+            {final.map((team, index) => (
+              <motion.li
+                key={team.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 + index * 0.04 }}
+                className={bemClassNames(
+                  'player__row',
+                  index < 3 && 'player__row--top',
+                  team.id === clientId && 'player__row--own',
+                )}
+                aria-current={team.id === clientId ? 'true' : undefined}>
+                <span className="player__badge">{index + 1}</span>
+                <span className="player__row-name">{team.name}</span>
+                <span className={bemClassName('score')}>{tRankings('points', { count: team.score })}</span>
+              </motion.li>
+            ))}
+          </ol>
+          <p className={bemClassName('thanks')}>{t('thanks')}</p>
+        </>
+      ) : (
+        <div className={`player__card ${bemClassName('watch')}`}>
+          <MonitorPlay aria-hidden="true" />
+          <h1 className={bemClassName('title')}>{serverSession?.quizTitle}</h1>
+          <p>{t('look-at-main-screen')}</p>
+        </div>
+      )}
+    </PlayerLayout>
   );
 };
 

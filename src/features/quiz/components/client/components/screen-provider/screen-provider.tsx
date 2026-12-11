@@ -4,16 +4,16 @@ import { AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 
-import Corrections from '@/features/quiz/components/client/components/screens/corrections/corrections';
+import Betting from '@/features/quiz/components/client/components/screens/betting/betting';
 import GameInactive from '@/features/quiz/components/client/components/screens/game-inactive/game-inactive';
 import Opponents from '@/features/quiz/components/client/components/screens/opponents/opponents';
+import PlotTwist from '@/features/quiz/components/client/components/screens/plot-twist/plot-twist';
 import Podium from '@/features/quiz/components/client/components/screens/podium/podium';
 import Question from '@/features/quiz/components/client/components/screens/question/question';
 import Rankings from '@/features/quiz/components/client/components/screens/rankings/rankings';
-import SpeedPodium from '@/features/quiz/components/client/components/screens/speed-podium/speed-podium';
-import UltimateWinner from '@/features/quiz/components/client/components/screens/ultimate-winner/ultimate-winner';
 import WaitForGame from '@/features/quiz/components/client/components/screens/wait-for-game/wait-for-game';
 import useQuizClientContext from '@/features/quiz/components/client/context/use-quiz-client-context';
+import { QuizBackgroundProvider } from '@/features/quiz/components/shared/main/quiz-page/quiz-background';
 import useConfirmLeaveQuiz from '@/features/quiz/hooks/use-confirm-leave-quiz';
 import Button from '@components/button/Button';
 import Variant from '@components/button/enums';
@@ -23,18 +23,9 @@ import TextBlock from '@components/text-block/text-block';
 import './screen-provider.scss';
 
 const ScreenProvider = () => {
-  const { serverSession, isFinalQuestion, clientSession, clientSessions } = useQuizClientContext();
-  const { id, currentQuestion, showTeams, showRankings, active, revealPositions } = serverSession ?? {};
+  const { serverSession, isFinalQuestion, clientSession } = useQuizClientContext();
+  const { id, currentQuestion, showTeams, showRankings, active, revealPositions, bettingOpen } = serverSession ?? {};
   const { sessionId } = clientSession ?? {};
-  const revealedTeamCount = Math.min(clientSessions?.length ?? 0, 3);
-  const allBasicRevealed =
-    revealedTeamCount >= 3
-      ? Boolean(revealPositions?.first && revealPositions?.second && revealPositions?.third)
-      : revealedTeamCount === 2
-        ? Boolean(revealPositions?.first && revealPositions?.second)
-        : revealedTeamCount === 1
-          ? Boolean(revealPositions?.first)
-          : false;
   const { isConfirmOpen, cancelLeave, confirmLeave } = useConfirmLeaveQuiz();
   const t = useTranslations('quiz.leave-quiz');
 
@@ -44,20 +35,16 @@ const ScreenProvider = () => {
       return <GameInactive />;
     }
 
+    if (bettingOpen) {
+      return <Betting />;
+    }
+
     if (isFinalQuestion && showRankings) {
       return <Podium />;
     }
 
-    if (isFinalQuestion && revealPositions?.ultimateWinner) {
-      return <UltimateWinner />;
-    }
-
-    if (isFinalQuestion && revealPositions?.correction) {
-      return <Corrections />;
-    }
-
-    if (isFinalQuestion && allBasicRevealed && !showRankings) {
-      return <SpeedPodium />;
+    if (isFinalQuestion && revealPositions?.twist !== undefined) {
+      return <PlotTwist />;
     }
 
     if (showRankings) {
@@ -80,7 +67,7 @@ const ScreenProvider = () => {
   };
 
   return (
-    <>
+    <QuizBackgroundProvider value={serverSession?.background}>
       {renderScreen()}
       <AnimatePresence>
         {isConfirmOpen && (
@@ -97,7 +84,7 @@ const ScreenProvider = () => {
           </DetailModal>
         )}
       </AnimatePresence>
-    </>
+    </QuizBackgroundProvider>
   );
 };
 

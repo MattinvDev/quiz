@@ -1,0 +1,70 @@
+$column-width: 560px;
+
+// The ranking on the player frame (`PlayerLayout`): `player__row`s with the place, score and movement of every team.
+.player-ranking {
+  &.player__main {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    inline-size: min(100%, $column-width);
+    margin-inline: auto;
+    padding-block: 20px 16px;
+    text-align: start;
+  }
+
+  &__title {
+    margin: 0 0 6px;
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  &__score {
+    flex: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__movement {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    min-inline-size: 36px;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    svg {
+      inline-size: 14px;
+      block-size: 14px;
+    }
+
+    &--up {
+      color: #5fe0ab;
+    }
+
+    &--down {
+      color: #ff8fa0;
+    }
+
+    &--same {
+      opacity: 0.4;
+    }
+  }
+
+  // On the white own row the movement colours get darker, as on a picked answer.
+  .player__row--own &__movement--up {
+    color: #1f9d6b;
+  }
+
+  .player__row--own &__movement--down {
+    color: #c43448;
+  }
+
+  &__empty {
+    opacity: 0.8;
+  }
+}

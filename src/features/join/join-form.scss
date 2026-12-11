@@ -119,7 +119,7 @@ $card-width: 400px; // same as the card in player-layout.scss
     border-radius: 20px;
     font-size: 1.05rem;
     font-weight: 600;
-    background: rgba(20, 22, 52, 0.36);
+    background: color-mix(in srgb, var(--quiz-glass) 36%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     cursor: pointer;
@@ -139,7 +139,7 @@ $card-width: 400px; // same as the card in player-layout.scss
 
     &--active {
       border-color: transparent;
-      color: #2a2b55;
+      color: var(--quiz-ink);
       background: #fff;
     }
   }

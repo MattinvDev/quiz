@@ -21,6 +21,7 @@ const useQuizServerUpdateSession = () => {
     mutationFn: (payload: UpdateSessionPayload) => updateServerSession(payload),
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['activeServerSession'] });
+      void queryClient.invalidateQueries({ queryKey: ['gameEnding'] });
     },
   });
 };

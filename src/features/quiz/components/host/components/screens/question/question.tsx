@@ -1,5 +1,5 @@
 import { parseISO } from 'date-fns';
-import { ArrowRight, Check, Clapperboard, Eye, FastForward, Play, Timer, Trophy } from 'lucide-react';
+import { ArrowRight, Check, Clapperboard, Eye, FastForward, Play, Timer, Trophy, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useEffect, useMemo, useState } from 'react';
 
@@ -7,6 +7,8 @@ import { QuestionEnum } from '@/enums/quiz-question';
 import HostShell from '@/features/quiz/components/host/components/host-shell/host-shell';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
 import QuizCountdown from '@/features/quiz/components/shared/quiz-countdown/quiz-countdown';
+import { useQuizServerUpdateSession } from '@/features/quiz/hooks/use-server';
+import { endingSteps, hasFinalWager, hasPlotTwists } from '@/features/quiz/utils/ending';
 import { useBem } from '@/shared/hooks/useBem';
 
 import useQuestionActions from './use-question-actions';
@@ -22,6 +24,9 @@ type Step = 'video' | 'timer' | 'reveal' | 'ranking';
 const Question = ({ questionId }: QuestionProps) => {
   const t = useTranslations('quiz.question.host');
   const tPanel = useTranslations('quiz.host-panel');
+  const tWager = useTranslations('quiz.wager');
+  const tTwists = useTranslations('quiz.plot-twists');
+  const { mutate: updateSession, isPending: isEnding } = useQuizServerUpdateSession();
   const { bemClassName, bemClassNames } = useBem('host-question');
   const { questions, serverSession, clientSessions, isFinalQuestion, currentAnswers } = useQuizHostContext();
   const { id, currentQuestionEndTime, showAnswers, videoPlaying, videoFinished } = serverSession ?? {};
@@ -29,6 +34,7 @@ const Question = ({ questionId }: QuestionProps) => {
   const { text, answers, duration, correctAnswerIndex, type } = question ?? {};
   const questionIndex = questions?.findIndex(({ id: qId }) => qId === questionId) ?? -1;
   const nextQuestion = questions?.[questionIndex + 1];
+  const opensBetting = hasFinalWager(serverSession) && questionIndex + 2 === questions?.length;
 
   const {
     handleForceVideoAnswerFinished,
@@ -45,6 +51,7 @@ const Question = ({ questionId }: QuestionProps) => {
     duration,
     nextQuestionId: nextQuestion?.id,
     videoFinished,
+    opensBetting,
   });
 
   const [countdownCompleted, setCountdownCompleted] = useState(false);
@@ -142,15 +149,22 @@ const Question = ({ questionId }: QuestionProps) => {
 
   const renderActions = () => {
     if (showAnswers) {
+      // After the last question: the plot twists, then the podium with the final scores (or the podium at once).
       return isFinalQuestion || !nextQuestion ? (
-        <button type="button" className="host__go" onClick={handleShowRankings} disabled={isPending}>
-          <Trophy aria-hidden="true" />
-          {t('show-podium')}
+        <button
+          type="button"
+          className="host__go"
+          onClick={() =>
+            serverSession && updateSession({ id: serverSession.id, ...endingSteps(serverSession).start() })
+          }
+          disabled={isPending || isEnding || !serverSession}>
+          {hasPlotTwists(serverSession) ? <Zap aria-hidden="true" /> : <Trophy aria-hidden="true" />}
+          {hasPlotTwists(serverSession) ? tTwists('start') : t('show-podium')}
         </button>
       ) : (
         <>
           <button type="button" className="host__go" onClick={handleNextQuestion} disabled={isPending}>
-            {t('next-question')}
+            {opensBetting ? tWager('host-open') : t('next-question')}
             <ArrowRight aria-hidden="true" />
           </button>
           <button type="button" className="host__secondary" onClick={handleShowRankings} disabled={isPending}>

@@ -1,0 +1,40 @@
+.quiz-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  // The pieces fall the full height of this box (`cqh`).
+  container-type: size;
+
+  &__piece {
+    position: absolute;
+    inset-block-start: -8%;
+    inline-size: 0.6em;
+    block-size: 1.1em;
+    border-radius: 999px;
+    opacity: 0;
+    animation-name: quiz-confetti-fall;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes quiz-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(110cqh) rotate(540deg);
+  }
+}

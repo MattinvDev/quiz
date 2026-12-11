@@ -24,7 +24,7 @@
     display: flex;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 22px;
-    background: rgba(20, 22, 52, 0.62);
+    background: color-mix(in srgb, var(--quiz-glass) 62%, transparent);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);

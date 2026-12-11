@@ -23,7 +23,7 @@ src/features/quiz/  the game screens, ported from the wedding quiz: client (play
                     (big screen), shared; hooks (React Query) -> services/quiz-service.ts -> /api
 src/features/dashboard/  the back-office: shell (sidebar layout), ui (its design system: tokens, buttons, fields,
                     table, pills, dialog), overview, quizzes, games, editor (question editor, clip picker,
-                    autosave, music tab), music (song library, uploads), settings (video sources)
+                    autosave, music tab, ending tab with the plot twists), music (song library, uploads), settings (video sources)
 src/features/       also join (home + join form), auth (sign in/up)
 src/types/quiz.ts   zod schemas: the game API contract, used by route handlers and screens alike
 src/types/editor.ts zod schemas of the editor API (quizzes, questions, Jellyfin search) and `questionIssues`
@@ -87,13 +87,19 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
   streamed through `/api/media/jellyfin/<questionId>/<start|end>/...`, which adds the owner's key server-side and strips
   it from playlists), `youtube` (video id, optional start/end seconds; YouTube IFrame API) or `url` (MP4/HLS). The
   questions API turns them into a `MediaClip` (Jellyfin becomes a proxy `url`); `MediaPlayer` picks the player.
+- Question pictures (`questions.image`, ABCD only): a private Blob upload (`images/<userId>/...`, token from
+  `/api/images/upload`, shrunk to 1920px WebP in the browser first) or a link. The big screen loads uploads through the
+  owner-only `/api/media/questions/<id>/image` and always uses the split layout for them. A duplicated question shares
+  the file; `releaseImages` only deletes a file once no question uses it.
 - Jellyfin API keys have full admin rights on the user's server: they live encrypted in `integrations`
   (`SECRETS_ENCRYPTION_KEY`, AES-256-GCM) and must never reach a browser or a log. Every outbound fetch to a
   user-entered URL goes through `assertAllowedServerUrl` (https, no private addresses in production).
 - Back-office styling: only the `--a-*` tokens and classes of `features/dashboard/ui/ui.scss` (light and dark follow
   the system). Never the quiz's glass styles there; the game screens keep their own look.
 - Game screens: the player pages use `PlayerLayout` (`features/join`), the big screen uses `ScreenFrame`
-  (`server/components/screen-frame`), both on the night-blue background with glass cards. The host uses `HostShell`
+  (`server/components/screen-frame`), both with glass cards on the quiz's background colour (`quizzes.theme.background`,
+  a key of `QUIZ_BACKGROUNDS`; the screen providers pass it to `QuizPage`). Tint glass and text on white with
+  `--quiz-glass` and `--quiz-ink`, never a fixed blue. The host uses `HostShell`
   (`host/components/host-shell`): a dark control room on a PC that folds into a phone remote below 1024px, with one
   bright `host__go` button per step. Host and big screen always poll, so several devices stay in step. Big-screen
   sizes are multiples of `--u` (1% of a 16:9 stage), so a beamer and a 4K TV look alike. Its question layout
@@ -114,5 +120,12 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
 - The big screen gets its songs from the owner-only `/api/games/<id>/music`: each screen's songs are shuffled with the
   game id as seed, question N plays song N of that order, every other screen the first. So the pick never changes on
   a reload, and no song repeats until all have played. The public game state never carries song URLs.
+- Plot twists come after the last question, before the podium, which then shows the final scores
+  (`types/plot-twists.ts`, rules in `lib/games/plot-twist-rules.ts`). A quiz stores which are on and their points
+  (`quizzes.plot_twists`); a game copies that when it starts, so editing the quiz never changes a running game.
+  Results are never stored: `/api/games/<id>/ending` works them out from the answers, bets (`teams.wager`) and votes
+  (`teams.sabotage_vote_id`) each time, in a fixed order, and only the owner sees a twist's result before the host
+  reveals it. Twist progress (current twist, revealed, skipped, `twistsDone`) lives in `revealPositions`. The final
+  wager has its own step between the last two questions (`games.betting_open`).
 - Server-only environment goes through `src/lib/env.ts` (zod-validated). Don't commit `.env*` files except
   `.env.example`.

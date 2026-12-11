@@ -8,15 +8,15 @@ import React from 'react';
 import HostShell from '@/features/quiz/components/host/components/host-shell/host-shell';
 import RankingList from '@/features/quiz/components/host/components/screens/shared/ranking-list';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
-import { getCorrectedClientSessions } from '@/features/quiz/utils/speed-corrections';
+import { useEnding } from '@/features/quiz/hooks/use-ending';
+import { standings } from '@/features/quiz/utils/ending';
 
 /** The game has ended: the final scores and the way back to the dashboard. */
 const GameOver = () => {
   const { clientSessions, serverSession } = useQuizHostContext();
-  // The speed corrections are never stored; once shown, they are part of the final score.
-  const teams = serverSession?.revealPositions?.correction
-    ? getCorrectedClientSessions(clientSessions)
-    : clientSessions;
+  // Final scores: every plot twist that was revealed before the game ended counts.
+  const { data: ending } = useEnding(serverSession?.id, true);
+  const teams = standings(clientSessions, ending?.totals);
   const t = useTranslations('quiz.host-panel');
 
   return (
@@ -29,7 +29,7 @@ const GameOver = () => {
           {t('to-dashboard')}
         </Link>
       }>
-      <RankingList teams={teams ?? []} />
+      <RankingList teams={teams} />
     </HostShell>
   );
 };

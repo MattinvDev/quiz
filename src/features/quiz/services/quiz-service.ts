@@ -1,6 +1,7 @@
 import { isNotFoundError } from '@/lib/api/api-error';
 import { apiRequest } from '@/lib/api/client';
 import { gameMusicSchema } from '@/types/music';
+import { endingSchema, teamChoicesSchema } from '@/types/plot-twists';
 import {
   AnswerPost,
   AnswersGet,
@@ -69,3 +70,37 @@ export const postAnswer = ({ serverSessionId, ...answer }: AnswerPost & { server
 /** All answers to one question in a game; `[]` while nobody answered yet. */
 export const getAnswers = ({ serverSessionId, questionId }: AnswersGet) =>
   apiRequest(`/api/games/${serverSessionId}/answers`, answerListSchema, { query: { question: questionId } });
+
+/** The plot twists and the scores after them; the owner also gets results that are not revealed yet. */
+export const getEnding = (gameId: string) => apiRequest(`/api/games/${gameId}/ending`, endingSchema);
+
+/** The team's bet on the last question, while betting is open. */
+export const postWager = ({ gameId, clientId, amount }: { gameId: string; clientId: string; amount: number }) =>
+  apiRequest(`/api/games/${gameId}/wager`, okResponseSchema, {
+    method: 'POST',
+    body: { clientId, amount },
+    headers: clientTokenHeaders(clientId),
+  });
+
+/** The team's vote in the sabotage twist, while it is open. */
+export const postSabotageVote = ({
+  gameId,
+  clientId,
+  targetId,
+}: {
+  gameId: string;
+  clientId: string;
+  targetId: string;
+}) =>
+  apiRequest(`/api/games/${gameId}/vote`, okResponseSchema, {
+    method: 'POST',
+    body: { clientId, targetId },
+    headers: clientTokenHeaders(clientId),
+  });
+
+/** The team's own bet and vote. */
+export const getTeamChoices = ({ gameId, clientId }: { gameId: string; clientId: string }) =>
+  apiRequest(`/api/games/${gameId}/choices`, teamChoicesSchema, {
+    query: { team: clientId },
+    headers: clientTokenHeaders(clientId),
+  });

@@ -53,7 +53,7 @@
     font-weight: 600;
 
     &--top .team-overview__rank {
-      color: #2a2b55;
+      color: var(--quiz-ink);
       background: #fff;
     }
   }

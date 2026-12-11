@@ -18,7 +18,7 @@ type ScreenFrameProps = {
 };
 
 /**
- * Frame of the big screen (lobby, questions, teams): the night-blue quiz background, a top bar and a 16:9-friendly
+ * Frame of the big screen (lobby, questions, teams): the animated background in the quiz's colour, a top bar and a 16:9-friendly
  * stage. Sizes follow `--u`, one hundredth of the usable width, so the screen looks the same on any TV.
  */
 const ScreenFrame = ({ label, aside, freezeBackground, className, children }: ScreenFrameProps) => {

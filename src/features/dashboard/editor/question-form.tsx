@@ -13,12 +13,15 @@ import { InputField, TextareaField } from '../ui/field';
 import Pill from '../ui/pill';
 import Segmented from '../ui/segmented';
 import ClipPicker from './clip-picker';
+import ImagePicker from './image-picker';
 
 type QuestionFormProps = {
   question: EditorQuestion;
   number: number;
   total: number;
   languages: string[];
+  /** Blob folder for picture uploads; `null` when uploads are off. */
+  imageFolder: string | null;
   locked: boolean;
   onChange: (recipe: (question: EditorQuestion) => EditorQuestion) => void;
   onMove: (delta: -1 | 1) => void;
@@ -38,6 +41,7 @@ const QuestionForm = ({
   number,
   total,
   languages,
+  imageFolder,
   locked,
   onChange,
   onMove,
@@ -179,6 +183,16 @@ const QuestionForm = ({
         rows={3}
         onChange={(event) => setTranslation({ text: event.target.value })}
       />
+
+      {question.type === 'abcd' && (
+        <ImagePicker
+          key={`image-${question.id}`}
+          questionId={question.id}
+          value={question.image}
+          imageFolder={imageFolder}
+          onChange={(image) => onChange((current) => ({ ...current, image }))}
+        />
+      )}
 
       <fieldset className={bemClassName('answers')}>
         <legend className="admin-field__label">{t('answers')}</legend>

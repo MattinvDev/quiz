@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 import { QuestionEnum } from '@/enums/quiz-question';
+import { activePlotTwistSchema, plotTwistKeySchema } from '@/types/plot-twists';
+import { quizBackgroundSchema } from '@/types/quiz-backgrounds';
 
 /**
  * API contract between the route handlers in `src/app/api` and the quiz screens. The server builds these shapes and the
@@ -14,10 +16,14 @@ export const revealPositionsSchema = z.object({
   first: z.boolean().optional(),
   second: z.boolean().optional(),
   third: z.boolean().optional(),
-  slowest: z.boolean().optional(),
-  fastest: z.boolean().optional(),
-  correction: z.boolean().optional(),
-  ultimateWinner: z.boolean().optional(),
+  /** Index of the current plot twist in `plotTwists`; set once the twists start. */
+  twist: z.number().int().min(0).optional(),
+  /** The current twist's result is shown. */
+  twistRevealed: z.boolean().optional(),
+  /** Twists the host skipped: they change no scores. */
+  skippedTwists: z.array(plotTwistKeySchema).optional(),
+  /** Every plot twist has been played (or there were none): the podium shows the final scores. */
+  twistsDone: z.boolean().optional(),
 });
 
 export type RevealPositions = z.infer<typeof revealPositionsSchema>;
@@ -28,6 +34,8 @@ export const serverSessionSchema = z.object({
   quizTitle: z.string(),
   /** Layout of the big screen, chosen in the quiz settings. */
   screenLayout: z.enum(['stage', 'split']),
+  /** Background colour of the game screens, chosen in the quiz settings. */
+  background: quizBackgroundSchema,
   joinCode: z.string(),
   /** Languages of the quiz content; the first one is the default. */
   languages: z.array(z.string()),
@@ -42,6 +50,10 @@ export const serverSessionSchema = z.object({
   showAnswers: z.boolean(),
   showRankings: z.boolean(),
   revealPositions: revealPositionsSchema,
+  /** The plot twists that end this game, in reveal order. */
+  plotTwists: z.array(activePlotTwistSchema),
+  /** Teams are placing their final wager, before the last question. */
+  bettingOpen: z.boolean(),
   /** Correct answer of the current question, only sent once answers are shown (players can't peek before that). */
   currentCorrectAnswerIndex: z.number().int().nullable(),
 });
@@ -66,6 +78,7 @@ export const updateSessionPayloadSchema = z.object({
   showAnswers: z.boolean().optional(),
   showRankings: z.boolean().optional(),
   revealPositions: revealPositionsSchema.optional(),
+  bettingOpen: z.boolean().optional(),
 });
 
 export type UpdateSessionPayload = z.input<typeof updateSessionPayloadSchema>;
@@ -107,6 +120,8 @@ export const questionSchema = z.object({
   videoEnd: mediaClipSchema.nullable(),
   videoStartThumbnail: z.string().nullable(),
   videoEndThumbnail: z.string().nullable(),
+  /** Picture of an ABCD question for the big screen (our media route for uploads); `null` without one. */
+  image: z.string().nullable(),
 });
 
 export const questionListSchema = z.array(questionSchema);
@@ -120,7 +135,10 @@ export const clientSessionSchema = z.object({
   sessionId: z.string(),
   name: z.string(),
   language: z.string().nullable(),
+  /** Correct answers. */
   score: z.number().int(),
+  /** Correct answers before the current question: the score the ranking moved from. */
+  previousScore: z.number().int(),
   totalSecondsUsed: z.number().int(),
 });
 

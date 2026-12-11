@@ -1,0 +1,45 @@
+$column-width: 560px;
+
+// The teams in the game on the player frame (`PlayerLayout`): one `player__row` per team, the team's own on top.
+.player-opponents {
+  &.player__main {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    inline-size: min(100%, $column-width);
+    margin-inline: auto;
+    padding-block: 20px 16px;
+    text-align: start;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  &__count {
+    margin-block-end: 6px;
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+
+  &__you {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+  }
+
+  &__hint {
+    margin-block-start: auto;
+    padding-block-start: 12px;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0.65;
+  }
+}

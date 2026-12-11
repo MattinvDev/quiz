@@ -2,42 +2,30 @@
 
 import React from 'react';
 
-import Corrections from '@/features/quiz/components/server/components/screens/corrections/corrections';
+import Betting from '@/features/quiz/components/server/components/screens/betting/betting';
+import PlotTwist from '@/features/quiz/components/server/components/screens/plot-twist/plot-twist';
 import Podium from '@/features/quiz/components/server/components/screens/podium/podium';
 import ServerQuestion from '@/features/quiz/components/server/components/screens/server-question/server-question';
-import SpeedPodium from '@/features/quiz/components/server/components/screens/speed-podium/speed-podium';
 import StartScreen from '@/features/quiz/components/server/components/screens/start-screen/start-screen';
 import TeamOverview from '@/features/quiz/components/server/components/screens/team-overview/team-overview';
-import UltimateWinner from '@/features/quiz/components/server/components/screens/ultimate-winner/ultimate-winner';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
+import { QuizBackgroundProvider } from '@/features/quiz/components/shared/main/quiz-page/quiz-background';
 
-const ScreenProvider = () => {
-  const { serverSession, isFinalQuestion, clientSessions } = useQuizServerContext();
-  const { currentQuestion, showTeams, showRankings, revealPositions } = serverSession ?? {};
-  const revealedTeamCount = Math.min(clientSessions?.length ?? 0, 3);
-  const allBasicRevealed =
-    revealedTeamCount >= 3
-      ? Boolean(revealPositions?.first && revealPositions?.second && revealPositions?.third)
-      : revealedTeamCount === 2
-        ? Boolean(revealPositions?.first && revealPositions?.second)
-        : revealedTeamCount === 1
-          ? Boolean(revealPositions?.first)
-          : false;
+const Screen = () => {
+  const { serverSession, isFinalQuestion } = useQuizServerContext();
+  const { currentQuestion, showTeams, showRankings, revealPositions, bettingOpen } = serverSession ?? {};
+
+  // The order matches the host's `getOnScreen`.
+  if (bettingOpen) {
+    return <Betting />;
+  }
 
   if (isFinalQuestion && showRankings) {
     return <Podium />;
   }
 
-  if (isFinalQuestion && revealPositions?.ultimateWinner) {
-    return <UltimateWinner />;
-  }
-
-  if (isFinalQuestion && revealPositions?.correction) {
-    return <Corrections />;
-  }
-
-  if (isFinalQuestion && allBasicRevealed && !showRankings) {
-    return <SpeedPodium />;
+  if (isFinalQuestion && revealPositions?.twist !== undefined) {
+    return <PlotTwist />;
   }
 
   if (showRankings) {
@@ -53,6 +41,16 @@ const ScreenProvider = () => {
   }
 
   return <ServerQuestion />;
+};
+
+const ScreenProvider = () => {
+  const { serverSession } = useQuizServerContext();
+
+  return (
+    <QuizBackgroundProvider value={serverSession?.background}>
+      <Screen />
+    </QuizBackgroundProvider>
+  );
 };
 
 export default ScreenProvider;
