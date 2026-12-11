@@ -45,7 +45,7 @@ const GameInactive = () => {
     const Icon = ended ? Flag : SearchX;
 
     return (
-      <PlayerLayout mainClassName={bemClassName()}>
+      <PlayerLayout title={serverSession?.quizTitle} mainClassName={bemClassName()}>
         <div className={bemClassNames('player__card', bemClassName('card'))}>
           <Icon aria-hidden="true" className={bemClassName('icon')} />
           {ended && serverSession?.quizTitle && <p className="player__eyebrow">{serverSession.quizTitle}</p>}
@@ -59,6 +59,7 @@ const GameInactive = () => {
 
   return (
     <PlayerLayout
+      title={serverSession?.quizTitle}
       mainClassName={bemClassNames(podiumClassName(), bemClassName(null, 'recap'))}
       aside={clientSession?.name && <span className="player__team">{clientSession.name}</span>}>
       <p className="player__eyebrow">{t('eyebrow', { title: serverSession?.quizTitle ?? '' })}</p>

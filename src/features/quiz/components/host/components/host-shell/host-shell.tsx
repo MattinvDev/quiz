@@ -59,7 +59,7 @@ const HostShell = ({ eyebrow, title, children, actions }: HostShellProps) => {
     <div className={bemClassName()}>
       <header className={bemClassName('top')}>
         <span className={bemClassName('mark')}>
-          <LogoMark />
+          <LogoMark variant="bare" />
         </span>
         <span className={bemClassName('quiz')}>{serverSession?.quizTitle}</span>
         <span className="host__chip">

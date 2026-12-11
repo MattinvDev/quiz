@@ -37,21 +37,6 @@
     letter-spacing: 0.02em;
   }
 
-  &__logo-mark {
-    display: grid;
-    place-items: center;
-    inline-size: calc(var(--u) * 2.6);
-    block-size: calc(var(--u) * 2.6);
-    border-radius: calc(var(--u) * 0.8);
-    background: linear-gradient(135deg, #9da2ff, #666cbf);
-    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
-
-    svg {
-      inline-size: 100%;
-      block-size: 100%;
-    }
-  }
-
   // Outlined status pill in the top bar ("5 teams joined", "3 of 5 answered").
   &__pill {
     display: inline-flex;

@@ -1,13 +1,12 @@
 import { ReactNode } from 'react';
 
-import LogoMark from '@/components/logo-mark/logo-mark';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import { useBem } from '@/shared/hooks/useBem';
 
 import './screen-frame.scss';
 
 type ScreenFrameProps = {
-  /** Left of the top bar, next to the logo mark: the quiz title or the question number. */
+  /** Left of the top bar: the quiz title or the question number (no logo: the quiz is the show). */
   label?: ReactNode;
   /** Right of the top bar: a status pill. */
   aside?: ReactNode;
@@ -28,12 +27,7 @@ const ScreenFrame = ({ label, aside, freezeBackground, className, children }: Sc
     <QuizPage freezeBackground={freezeBackground}>
       <div className={bemClassNames(bemClassName(), className)}>
         <header className={bemClassName('top')}>
-          <span className={bemClassName('label')}>
-            <span className={bemClassName('logo-mark')}>
-              <LogoMark />
-            </span>
-            {label}
-          </span>
+          <span className={bemClassName('label')}>{label}</span>
           {aside}
         </header>
         <main className={bemClassName('main')}>{children}</main>

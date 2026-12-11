@@ -14,6 +14,11 @@ type PlayerLayoutProps = {
   aside?: ReactNode;
   /** Off during a game, so a tap on the logo can't take a team out of it. */
   logoLink?: boolean;
+  /**
+   * Once a team is in a game: the quiz's name takes the place of the logo and app name, so the game is the focus (and
+   * a tap can't leave it).
+   */
+  title?: string;
   /** Extra class on `<main>`, for pages that lay it out differently (the question screen). */
   mainClassName?: string;
   children: ReactNode;
@@ -23,7 +28,7 @@ type PlayerLayoutProps = {
  * Frame of the pages a player sees (home, join, the question screen): the animated quiz background, a top bar with the
  * logo, and a centred column. Its stylesheet also holds the shared pieces (`player__card`, `player__button`, ...).
  */
-const PlayerLayout = ({ aside, logoLink = true, mainClassName, children }: PlayerLayoutProps) => {
+const PlayerLayout = ({ aside, logoLink = true, title, mainClassName, children }: PlayerLayoutProps) => {
   const { bemClassName, bemClassNames } = useBem('player');
   const logo = (
     <>
@@ -36,7 +41,9 @@ const PlayerLayout = ({ aside, logoLink = true, mainClassName, children }: Playe
     <QuizPage>
       <div className={bemClassName()}>
         <header className={bemClassName('top')}>
-          {logoLink ? (
+          {title ? (
+            <span className={bemClassNames(bemClassName('logo'), bemClassName('logo', 'title'))}>{title}</span>
+          ) : logoLink ? (
             <Link href="/" className={bemClassName('logo')}>
               {logo}
             </Link>

@@ -25,6 +25,7 @@ const Betting = () => {
 
   return (
     <PlayerLayout
+      title={serverSession?.quizTitle}
       logoLink={false}
       mainClassName={bemClassName()}
       aside={clientSession?.name && <span className="player__team">{clientSession.name}</span>}>

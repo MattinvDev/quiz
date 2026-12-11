@@ -59,6 +59,7 @@ const JoinSteps = ({ joinCode, game }: { joinCode: string; game: NonNullable<Joi
 
   return (
     <PlayerLayout
+      title={game.quizTitle}
       aside={
         step === 'language' ? (
           <button type="button" className="player__top-link" onClick={() => setStep('name')}>
@@ -71,7 +72,6 @@ const JoinSteps = ({ joinCode, game }: { joinCode: string; game: NonNullable<Joi
           </Link>
         )
       }>
-      <span className="player__eyebrow">{game.quizTitle}</span>
       {hasLanguageStep && (
         <p className={bemClassName('steps')}>
           <span className="sr-only">{t('step', { current: step === 'name' ? 1 : 2, total: 2 })}</span>

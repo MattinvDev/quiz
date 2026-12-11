@@ -44,10 +44,36 @@ $card-width: 400px;
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
   }
 
+  // The quiz's name in place of the logo during a game; long names end in an ellipsis.
+  &__logo--title {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-size: 1.15rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   // Centred on the fighters rather than on the whole mark: the bolt above them would otherwise lift the name.
   &__logo-name {
     font-size: 1.35rem;
     transform: translateY(5px);
+  }
+
+  // Smaller on a phone, so the logo and name don't crowd the button next to them.
+  @media (max-width: 600px) {
+    &__logo {
+      gap: 8px;
+    }
+
+    &__logo-mark {
+      block-size: 34px;
+    }
+
+    &__logo-name {
+      font-size: 1.1rem;
+      transform: translateY(4px);
+    }
   }
 
   // The team's name in the top bar during a game.

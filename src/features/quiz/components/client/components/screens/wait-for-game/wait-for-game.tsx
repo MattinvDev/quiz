@@ -25,6 +25,7 @@ const WaitForGame = () => {
 
   return (
     <PlayerLayout
+      title={serverSession?.quizTitle}
       logoLink={false}
       mainClassName={bemClassName()}
       aside={clientSession?.name && <span className="player__team">{clientSession.name}</span>}>
@@ -32,7 +33,6 @@ const WaitForGame = () => {
         <span className={bemClassName('check')}>
           <Check aria-hidden="true" strokeWidth={3} />
         </span>
-        {serverSession?.quizTitle && <p className="player__eyebrow">{serverSession.quizTitle}</p>}
         <h1 className={bemClassName('title')}>
           {clientSession?.name ? t('title-team', { team: clientSession.name }) : t('title')}
         </h1>

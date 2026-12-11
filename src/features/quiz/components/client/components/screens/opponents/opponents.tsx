@@ -30,10 +30,10 @@ const Opponents = () => {
 
   return (
     <PlayerLayout
+      title={serverSession?.quizTitle}
       logoLink={false}
       mainClassName={bemClassName()}
       aside={clientSession?.name && <span className="player__team">{clientSession.name}</span>}>
-      {serverSession?.quizTitle && <p className="player__eyebrow">{serverSession.quizTitle}</p>}
       <h1 className={bemClassName('title')}>{t('title')}</h1>
       <p className={bemClassName('count')}>{t('count', { count: opponents.length })}</p>
       <ul className="player__rows">

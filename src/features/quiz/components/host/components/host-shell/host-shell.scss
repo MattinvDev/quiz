@@ -43,18 +43,16 @@ $wide: 1024px;
     -webkit-backdrop-filter: blur(14px);
   }
 
+  // The logo as on the player pages: the bare mark straight on the dark top bar.
   &__mark {
     display: grid;
     flex: none;
     place-items: center;
-    inline-size: 30px;
-    block-size: 30px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #9da2ff, #666cbf);
+    color: #fff;
 
     svg {
-      inline-size: 100%;
-      block-size: 100%;
+      inline-size: auto;
+      block-size: 30px;
     }
   }
 
@@ -352,6 +350,13 @@ $wide: 1024px;
 
     &__live {
       order: 5;
+    }
+
+    // On a phone the remote is busy enough: what's on the big screen also shows in the step bar below.
+    @media (max-width: 640px) {
+      &__live {
+        display: none;
+      }
     }
 
     // On a narrow phone the name would shrink to one letter; the chips matter more.
