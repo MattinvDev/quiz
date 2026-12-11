@@ -1,0 +1,224 @@
+// Sign in and create account on the player frame (`PlayerLayout`): the pitch on the left, the form card on the right.
+// Below 860px only the pitch's eyebrow and title stay, above the form.
+.auth {
+  &.player__main {
+    padding-block: 24px 40px;
+    text-align: start;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 420px);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+    inline-size: min(100%, 1040px);
+  }
+
+  &__pitch {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    strong {
+      display: block;
+      font-weight: 700;
+    }
+  }
+
+  &__feature-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 38px;
+    block-size: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+  }
+
+  &__feature-body {
+    display: block;
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+
+  // A tiny big screen: the question bar and four answer cards.
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-inline-size: 420px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+  }
+
+  &__preview-question {
+    display: block;
+    block-size: 12px;
+    inline-size: 70%;
+    margin-inline: auto;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  &__preview-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__preview-answer {
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+
+    .player__badge {
+      transform: scale(0.8);
+    }
+  }
+
+  &__card {
+    gap: 14px;
+    inline-size: 100%;
+  }
+
+  &__card-title {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  &__input {
+    inline-size: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    // 16px or more, so iOS does not zoom in on focus.
+    font: inherit;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+
+    &:focus {
+      border-color: #c3c6ff;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(157, 162, 255, 0.35);
+    }
+
+    // Keeps the glass look when the browser fills in a saved login.
+    &:-webkit-autofill {
+      -webkit-text-fill-color: #fff;
+      box-shadow: 0 0 0 100px color-mix(in srgb, var(--quiz-glass) 90%, white) inset;
+      caret-color: #fff;
+    }
+  }
+
+  .player__button {
+    margin-block-start: 4px;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+  }
+
+  // "Forgot password?" under the password field when signing in.
+  &__forgot {
+    align-self: flex-end;
+    margin-block-start: -6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0.8;
+    text-underline-offset: 3px;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &__switch {
+    font-size: 0.95rem;
+    text-align: center;
+    opacity: 0.85;
+
+    a {
+      font-weight: 700;
+      color: #fff;
+      text-underline-offset: 3px;
+    }
+  }
+
+  @media (max-width: 859px) {
+    &__grid {
+      grid-template-columns: minmax(0, 420px);
+      justify-content: center;
+      gap: 20px;
+    }
+
+    &__pitch {
+      gap: 8px;
+      text-align: center;
+    }
+
+    &__title {
+      font-size: 1.8rem;
+    }
+
+    &__features,
+    &__preview {
+      display: none;
+    }
+  }
+}

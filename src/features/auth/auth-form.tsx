@@ -1,16 +1,16 @@
 'use client';
 
+import { ArrowRight, Music, Shuffle, Smartphone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
+import PlayerLayout from '@/features/join/player-layout';
 import { authClient } from '@/lib/auth/auth-client';
-import Button from '@components/button/Button';
-import { TextField } from '@components/form-field/form-field';
-import Container from '@components/main/page/components/container';
-import TextBlock from '@components/text-block/text-block';
+import { useBem } from '@/shared/hooks/useBem';
+
+import './auth-form.scss';
 
 type AuthFormProps = {
   mode: 'sign-in' | 'sign-up';
@@ -19,9 +19,21 @@ type AuthFormProps = {
 /** Only same-site paths, so `?next=` can't send people to another site after signing in. */
 const safeNext = (next: string | null) => (next?.startsWith('/') && !next.startsWith('//') ? next : '/dashboard');
 
+const FEATURES = [
+  { key: 'phones', icon: Smartphone },
+  { key: 'personal', icon: Music },
+  { key: 'twists', icon: Shuffle },
+] as const;
+
+/**
+ * Sign in and create account, on the player frame: what the app does on the left (on a phone only its title, above the
+ * form), the form in a glass card on the right.
+ */
 const AuthForm = ({ mode }: AuthFormProps) => {
+  const { bemClassName, bemClassNames } = useBem('auth');
   const t = useTranslations('auth');
   const router = useRouter();
+  const id = useId();
   const next = safeNext(useSearchParams().get('next'));
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -50,55 +62,112 @@ const AuthForm = ({ mode }: AuthFormProps) => {
     router.refresh();
   };
 
+  const field = (
+    key: 'name' | 'email' | 'password',
+    value: string,
+    onChange: (value: string) => void,
+    props: React.InputHTMLAttributes<HTMLInputElement>,
+    hint?: string,
+  ) => (
+    <div className={bemClassName('field')}>
+      <label htmlFor={`${id}-${key}`} className={bemClassName('label')}>
+        {t(key)}
+      </label>
+      <input
+        id={`${id}-${key}`}
+        className={bemClassName('input')}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-describedby={hint ? `${id}-${key}-hint` : undefined}
+        required
+        {...props}
+      />
+      {hint && (
+        <span id={`${id}-${key}-hint`} className="player__hint">
+          {hint}
+        </span>
+      )}
+    </div>
+  );
+
   return (
-    <QuizPage>
-      <Container flex centered>
-        <TextBlock title={t(mode)} centered />
-        <div className="panel">
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void submit();
-            }}>
-            {isSignUp && (
-              <TextField
-                label={t('name')}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                autoComplete="name"
-                required
-              />
-            )}
-            <TextField
-              label={t('email')}
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
-              required
-            />
-            <TextField
-              label={t('password')}
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete={isSignUp ? 'new-password' : 'current-password'}
-              minLength={isSignUp ? 10 : undefined}
-              hint={isSignUp ? t('password-hint') : undefined}
-              required
-            />
-            {error && <p role="alert">{t('failed', { message: error })}</p>}
-            <Button type="submit" disabled={isPending}>
-              {t(mode)}
-            </Button>
-          </form>
-          <p>
+    <PlayerLayout
+      mainClassName={bemClassName()}
+      aside={
+        <Link href="/" className="player__top-link">
+          {t('join-game')}
+          <ArrowRight aria-hidden="true" />
+        </Link>
+      }>
+      <div className={bemClassName('grid')}>
+        <section className={bemClassName('pitch')}>
+          <p className="player__eyebrow">{t('eyebrow')}</p>
+          <h1 className={bemClassName('title')}>{t('pitch-title')}</h1>
+          <ul className={bemClassName('features')}>
+            {FEATURES.map(({ key, icon: Icon }) => (
+              <li key={key} className={bemClassName('feature')}>
+                <span className={bemClassName('feature-icon')}>
+                  <Icon aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>{t(`feature-${key}`)}</strong>
+                  <span className={bemClassName('feature-body')}>{t(`feature-${key}-body`)}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className={bemClassName('preview')} aria-hidden="true">
+            <span className={bemClassName('preview-question')} />
+            <span className={bemClassName('preview-answers')}>
+              {['A', 'B', 'C', 'D'].map((letter) => (
+                <span key={letter} className={bemClassNames(bemClassName('preview-answer'))}>
+                  <span className="player__badge">{letter}</span>
+                </span>
+              ))}
+            </span>
+          </div>
+        </section>
+
+        <form
+          className={bemClassNames('player__card', bemClassName('card'))}
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit();
+          }}>
+          <h2 className={bemClassName('card-title')}>{t(isSignUp ? 'create-title' : 'welcome-back')}</h2>
+          {isSignUp && field('name', name, setName, { autoComplete: 'name', maxLength: 100 })}
+          {field('email', email, setEmail, { type: 'email', autoComplete: 'email' })}
+          {field(
+            'password',
+            password,
+            setPassword,
+            {
+              type: 'password',
+              autoComplete: isSignUp ? 'new-password' : 'current-password',
+              minLength: isSignUp ? 10 : undefined,
+            },
+            isSignUp ? t('password-hint') : undefined,
+          )}
+          {!isSignUp && (
+            <Link href="/forgot-password" className={bemClassName('forgot')}>
+              {t('forgot')}
+            </Link>
+          )}
+          {error && (
+            <p role="alert" className="player__error">
+              {t('failed', { message: error })}
+            </p>
+          )}
+          <button type="submit" className="player__button" disabled={isPending}>
+            {t(mode)}
+          </button>
+          <p className={bemClassName('switch')}>
             {isSignUp ? t('have-account') : t('no-account')}{' '}
             <Link href={otherHref}>{t(isSignUp ? 'sign-in' : 'sign-up')}</Link>
           </p>
-        </div>
-      </Container>
-    </QuizPage>
+        </form>
+      </div>
+    </PlayerLayout>
   );
 };
 

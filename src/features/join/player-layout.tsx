@@ -1,9 +1,9 @@
 'use client';
 
-import { Zap } from 'lucide-react';
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
+import LogoMark from '@/components/logo-mark/logo-mark';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import { useBem } from '@/shared/hooks/useBem';
 
@@ -27,10 +27,8 @@ const PlayerLayout = ({ aside, logoLink = true, mainClassName, children }: Playe
   const { bemClassName, bemClassNames } = useBem('player');
   const logo = (
     <>
-      <span className={bemClassName('logo-mark')}>
-        <Zap aria-hidden="true" />
-      </span>
-      Quiz
+      <LogoMark variant="bare" className={bemClassName('logo-mark')} />
+      <span className={bemClassName('logo-name')}>Quizzy Battles</span>
     </>
   );
 

@@ -1,0 +1,144 @@
+$column-width: 560px;
+
+// A plot twist on the player frame (`PlayerLayout`): the announcement, then the team's own result and the teams it
+// hit as `player__row`s. During the sabotage twist the rows are buttons to vote with.
+.player-twist {
+  &.player__main {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    inline-size: min(100%, $column-width);
+    margin-inline: auto;
+    padding-block: 20px 16px;
+    text-align: start;
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  &__body {
+    font-size: 1rem;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+
+  &__subtitle {
+    margin-block-start: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  // A team row as a button (the vote).
+  &__choice {
+    inline-size: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background 150ms,
+      border-color 150ms,
+      transform 150ms;
+
+    &:hover:not(:disabled, .player__row--own) {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: color-mix(in srgb, var(--quiz-glass) 58%, transparent);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #c3c6ff;
+      outline-offset: 2px;
+    }
+  }
+
+  &__hint {
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  // The team's own result, coloured like the answer result after a reveal.
+  &__result {
+    inline-size: 100%;
+    gap: 4px;
+    text-align: center;
+
+    strong {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    &--good {
+      border-color: #5fe0ab;
+      background: rgba(31, 157, 107, 0.55);
+    }
+
+    &--bad {
+      border-color: #ff8fa0;
+      background: rgba(196, 52, 72, 0.55);
+    }
+  }
+
+  &__detail {
+    flex: none;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  &__delta {
+    flex: none;
+    min-inline-size: 3ch;
+    font-weight: 700;
+    text-align: end;
+
+    &--up {
+      color: #5fe0ab;
+    }
+
+    &--down {
+      color: #ff8fa0;
+    }
+  }
+
+  .player__row--own &__delta--up {
+    color: #1f9d6b;
+  }
+
+  .player__row--own &__delta--down {
+    color: #c43448;
+  }
+
+  &__watch {
+    align-items: center;
+    align-self: center;
+    margin-block: auto;
+    text-align: center;
+
+    svg {
+      inline-size: 40px;
+      block-size: 40px;
+      opacity: 0.85;
+    }
+  }
+}

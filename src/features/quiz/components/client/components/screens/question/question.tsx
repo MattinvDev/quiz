@@ -36,7 +36,7 @@ const Question = ({ questionId }: QuestionProps) => {
     <PlayerLayout
       logoLink={false}
       mainClassName={bemClassName()}
-      aside={clientSession?.name && <span className={bemClassName('team')}>{clientSession.name}</span>}>
+      aside={clientSession?.name && <span className="player__team">{clientSession.name}</span>}>
       <p className="player__eyebrow">
         {questions?.length ? t('question-of', { number: questionId, total: questions.length }) : null}
       </p>

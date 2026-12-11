@@ -5,7 +5,7 @@ import { db } from '@/db';
 import { games } from '@/db/schema';
 import JoinForm from '@/features/join/join-form';
 
-export const metadata: Metadata = { title: 'Join | Quiz' };
+export const metadata: Metadata = { title: 'Join | Quizzy Battles' };
 
 export default async function JoinPage({ params }: PageProps<'/join/[code]'>) {
   const joinCode = decodeURIComponent((await params).code)

@@ -1,0 +1,99 @@
+$column-width: 560px;
+
+// The final wager on the player frame (`PlayerLayout`): one glass button per amount, the picked one white (like a
+// picked answer), and the white pill to place the bet.
+.player-betting {
+  &.player__main {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    inline-size: min(100%, $column-width);
+    margin-inline: auto;
+    padding-block: 20px 16px;
+    text-align: start;
+  }
+
+  &__emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  &__body {
+    font-size: 1rem;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+
+  &__amounts {
+    margin: 0;
+    padding: 0;
+    border: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 10px;
+  }
+
+  &__amount {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    font: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    cursor: pointer;
+    transition:
+      background 150ms,
+      border-color 150ms,
+      transform 150ms;
+
+    &:hover:not(&--selected) {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: color-mix(in srgb, var(--quiz-glass) 58%, transparent);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid #c3c6ff;
+      outline-offset: 2px;
+    }
+
+    &--selected {
+      border-color: #fff;
+      color: var(--quiz-ink);
+      background: #fff;
+      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  &__placed {
+    inline-size: 100%;
+    gap: 4px;
+    text-align: center;
+
+    strong {
+      font-size: 1.2rem;
+    }
+
+    span {
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+  }
+}

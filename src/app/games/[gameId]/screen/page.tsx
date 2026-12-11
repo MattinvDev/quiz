@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import Server from '@/features/quiz/components/server/server';
 import { requireOwnedGamePage } from '@/lib/games/page-access';
 
-export const metadata: Metadata = { title: 'Quiz' };
+export const metadata: Metadata = { title: 'Quizzy Battles' };
 
 /** The big screen (beamer/TV): questions, videos, rankings and the join QR code; only for the quiz owner. */
 export default async function ScreenPage({ params }: PageProps<'/games/[gameId]/screen'>) {

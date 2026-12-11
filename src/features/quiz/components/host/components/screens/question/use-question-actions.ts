@@ -7,9 +7,17 @@ type UseQuestionActionsParams = {
   duration?: number;
   nextQuestionId?: number;
   videoFinished?: boolean | null;
+  /** The next question is the last one and the final wager is on: "next" opens the betting first. */
+  opensBetting?: boolean;
 };
 
-const useQuestionActions = ({ id, duration, nextQuestionId, videoFinished }: UseQuestionActionsParams) => {
+const useQuestionActions = ({
+  id,
+  duration,
+  nextQuestionId,
+  videoFinished,
+  opensBetting,
+}: UseQuestionActionsParams) => {
   const { mutate, isPending } = useQuizServerUpdateSession();
 
   const handleForceVideoFinished = useCallback(() => {
@@ -65,6 +73,12 @@ const useQuestionActions = ({ id, duration, nextQuestionId, videoFinished }: Use
   const handleNextQuestion = useCallback(() => {
     if (!id) return;
 
+    if (opensBetting) {
+      mutate({ id, bettingOpen: true, showRankings: false });
+
+      return;
+    }
+
     mutate({
       id,
       currentQuestion: nextQuestionId ?? null,
@@ -72,7 +86,7 @@ const useQuestionActions = ({ id, duration, nextQuestionId, videoFinished }: Use
       showAnswers: false,
       showRankings: false,
     });
-  }, [id, mutate, nextQuestionId]);
+  }, [id, mutate, nextQuestionId, opensBetting]);
 
   const handleShowRankings = useCallback(() => {
     if (!id) return;

@@ -30,12 +30,13 @@ import PageHeader from '../ui/page-header';
 import QuestionForm from './question-form';
 import QuestionList from './question-list';
 import QuizMusicTab from './quiz-music';
+import QuizPlotTwists from './quiz-plot-twists';
 import QuizSettings, { type QuizSettingsPatch } from './quiz-settings';
 import { editorQueryKey, SaveState, useQuestionAutosave } from './use-question-autosave';
 
 import './quiz-editor.scss';
 
-type Tab = 'questions' | 'music' | 'settings' | 'games';
+type Tab = 'questions' | 'music' | 'ending' | 'settings' | 'games';
 
 type QuizEditorProps = { initialQuiz: EditorQuiz; games: GameSummary[] };
 
@@ -45,6 +46,7 @@ const blankQuestion = (id: string, type: 'abcd' | 'video', languages: string[]):
   durationSeconds: 20,
   correctAnswerIndex: 0,
   media: null,
+  image: null,
   translations: Object.fromEntries(
     languages.map((language) => [language, { text: '', answers: Array.from({ length: ANSWER_COUNT }, () => '') }]),
   ),
@@ -193,6 +195,8 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
       title: saved.title,
       languages: saved.languages,
       screenLayout: saved.screenLayout,
+      background: saved.background,
+      plotTwists: saved.plotTwists,
       questions: current.questions.map((question) => ({
         ...question,
         translations: Object.fromEntries(
@@ -206,6 +210,7 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
   const tabs: { value: Tab; label: string; count?: number }[] = [
     { value: 'questions', label: t('tab-questions'), count: quiz.questions.length },
     { value: 'music', label: t('tab-music') },
+    { value: 'ending', label: t('tab-ending') },
     { value: 'settings', label: t('tab-settings') },
     { value: 'games', label: t('tab-games'), count: games.length },
   ];
@@ -320,6 +325,7 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
                       number={selectedIndex + 1}
                       total={quiz.questions.length}
                       languages={quiz.languages}
+                      imageFolder={quiz.imageFolder}
                       locked={locked}
                       onChange={(recipe) => autosave.editQuestion(selected.id, recipe)}
                       onMove={move}
@@ -334,6 +340,8 @@ const QuizEditor = ({ initialQuiz, games }: QuizEditorProps) => {
         )}
 
         {tab === 'music' && <QuizMusicTab quizId={quiz.id} />}
+
+        {tab === 'ending' && <QuizPlotTwists quiz={quiz} onSave={saveSettings} />}
 
         {tab === 'settings' && <QuizSettings quiz={quiz} gameCount={games.length} onSave={saveSettings} />}
 

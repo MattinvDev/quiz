@@ -1,19 +1,24 @@
 'use client';
 
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { LayoutDashboard, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 
 import { useBem } from '@/shared/hooks/useBem';
 
 import CodeInput, { CODE_LENGTH } from './code-input';
+import GlitchWord from './glitch-word';
 import PlayerLayout from './player-layout';
 
 import './home.scss';
 
-/** Landing page: players type the game code; hosts get a small way in to sign up or open their dashboard. */
+/** The text of a rich-text tag's content (the title's `<word>` holds plain text). */
+const plainText = (chunks: ReactNode) =>
+  (Array.isArray(chunks) ? chunks : [chunks]).filter((chunk): chunk is string => typeof chunk === 'string').join('');
+
+/** Landing page: players type the game code; the top bar's button takes hosts to sign-up or their dashboard. */
 const Home = ({ signedIn }: { signedIn: boolean }) => {
   const { bemClassName } = useBem('home');
   const t = useTranslations('home');
@@ -23,11 +28,14 @@ const Home = ({ signedIn }: { signedIn: boolean }) => {
   return (
     <PlayerLayout
       aside={
-        <Link href={signedIn ? '/dashboard' : '/sign-in'} className="player__top-link">
-          {signedIn ? t('dashboard') : t('sign-in')}
+        <Link href={signedIn ? '/dashboard' : '/sign-up'} className="player__top-link player__top-link--primary">
+          {signedIn ? <LayoutDashboard aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
+          {signedIn ? t('dashboard') : t('host')}
         </Link>
       }>
-      <h1 className="player__title">{t('title')}</h1>
+      <h1 className="player__title">
+        {t.rich('title', { word: (chunks) => <GlitchWord>{plainText(chunks)}</GlitchWord> })}
+      </h1>
       <p className={`player__intro ${bemClassName('intro')}`}>{t('intro')}</p>
 
       <form
@@ -44,18 +52,11 @@ const Home = ({ signedIn }: { signedIn: boolean }) => {
         <p className="player__hint">{t('code-hint')}</p>
       </form>
 
-      <Link href={signedIn ? '/dashboard' : '/sign-up'} className={bemClassName('host')}>
-        <span className={bemClassName('host-icon')}>
-          <Sparkles aria-hidden="true" />
-        </span>
-        <span className={bemClassName('host-text')}>
-          <strong>{t('host-title')}</strong> {t('host-text')}
-        </span>
-        <span className={bemClassName('host-cta')}>
-          {signedIn ? t('host-cta-signed-in') : t('host-cta')}
-          <ArrowRight aria-hidden="true" />
-        </span>
-      </Link>
+      {!signedIn && (
+        <p className={bemClassName('sign-in')}>
+          {t('signin-prompt')} <Link href="/sign-in">{t('sign-in')}</Link>
+        </p>
+      )}
     </PlayerLayout>
   );
 };

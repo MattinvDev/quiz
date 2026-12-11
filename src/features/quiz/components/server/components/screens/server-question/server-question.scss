@@ -3,6 +3,8 @@
 // The question on the big screen, in two layouts picked in the quiz settings:
 // `stage`: question on top, answers in a 2×2 grid below (a list once answers get long);
 // `split`: question on the left, answers in a list on the right (a wider list once answers get long).
+// A question with a picture always uses `split`, the picture under the question (never cropped: a blurred copy fills
+// the frame around it).
 // Text never gets cut off: sizes step down with the question length, and `useFitText` scales the rest (`--fit`).
 .screen-question {
   &__body {
@@ -113,6 +115,48 @@
     --answer-size: 1.7;
 
     inline-size: 52%;
+  }
+
+  // With a picture the question gets a step smaller, so the picture keeps most of the column.
+  &--with-image &__question {
+    --question-size: 3.1;
+
+    &--medium {
+      --question-size: 2.5;
+    }
+
+    &--small {
+      --question-size: 2.1;
+    }
+  }
+
+  &__picture {
+    position: relative;
+    flex: 1;
+    min-block-size: calc(var(--u) * 12);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: calc(var(--u) * 1.6);
+    background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  &__picture-backdrop,
+  &__picture-image {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  &__picture-backdrop {
+    object-fit: cover;
+    filter: blur(calc(var(--u) * 2)) brightness(0.6);
+    transform: scale(1.15);
+  }
+
+  &__picture-image {
+    object-fit: contain;
   }
 
   &__foot {

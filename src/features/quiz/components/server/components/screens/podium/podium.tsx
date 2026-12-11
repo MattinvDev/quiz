@@ -2,137 +2,132 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import React, { useMemo } from 'react';
 
-import { QuizThemeEnum } from '@/enums/quiz-theme';
+import ScreenFrame from '@/features/quiz/components/server/components/screen-frame/screen-frame';
 import useQuizServerContext from '@/features/quiz/components/server/context/use-quiz-server-context';
-import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
+import Confetti from '@/features/quiz/components/shared/confetti/confetti';
 import QuizScreenMusic from '@/features/quiz/components/shared/quiz-screen-music/quiz-screen-music';
+import { useEnding } from '@/features/quiz/hooks/use-ending';
+import { standings } from '@/features/quiz/utils/ending';
 import { useBem } from '@/shared/hooks/useBem';
-import Container from '@components/main/page/components/container';
-import TextBlock from '@components/text-block/text-block';
 
 import './podium.scss';
 
 const PODIUM_SONG_VOLUME = 0.5;
 
-const confettiPieces = [
-  { left: 12, delay: '0s', duration: '2.1s', color: 'var(--quiz-red-600)' },
-  { left: 24, delay: '0.15s', duration: '2.35s', color: 'var(--orange)' },
-  { left: 36, delay: '0.25s', duration: '2s', color: 'var(--blue)' },
-  { left: 48, delay: '0.1s', duration: '2.25s', color: 'var(--brown-600)' },
-  { left: 60, delay: '0.18s', duration: '2.15s', color: 'var(--yellow)' },
-  { left: 72, delay: '0.3s', duration: '2.4s', color: 'var(--quiz-red-600)' },
-  { left: 84, delay: '0.12s', duration: '2.05s', color: 'var(--blue)' },
-] as const;
+/** Left to right as on a real podium: second, first, third. */
+const STAGE_ORDER = [2, 1, 3] as const;
+const PLACE_KEY = { 1: 'first', 2: 'second', 3: 'third' } as const;
 
+/**
+ * The end of the game: the top three by their final score (after the plot twists) on a podium, revealed one place at
+ * a time (3rd, 2nd, 1st). Once the winner is out, a line tells what the twists did for them and the other teams follow
+ * as chips.
+ */
 const Podium = () => {
-  const { bemClassName, bemClassNames } = useBem('podium');
-  const t = useTranslations('quiz.team-overview');
+  const { bemClassName, bemClassNames } = useBem('screen-podium');
+  const t = useTranslations('quiz.podium');
+  const tResults = useTranslations('quiz.team-overview');
+  const tScreen = useTranslations('quiz.screen');
   const { clientSessions, serverSession, music } = useQuizServerContext();
-  const { revealPositions } = serverSession ?? {};
+  const { data: ending } = useEnding(serverSession?.id, true);
+  const revealPositions = serverSession?.revealPositions;
+  const winnerShown = Boolean(revealPositions?.first);
 
-  const sortedSessions = useMemo(
-    () => (clientSessions ? [...clientSessions].sort((a, b) => b.score - a.score) : []),
-    [clientSessions],
-  );
+  const final = useMemo(() => standings(clientSessions, ending?.totals), [clientSessions, ending?.totals]);
+  const twistsPlayed = ending?.twists.filter(({ status }) => status === 'revealed').length ?? 0;
+  // The winner's place before the twists, by the scores from the questions alone.
+  const placeBefore = useMemo(() => {
+    const before = [...(clientSessions ?? [])].sort((a, b) => b.score - a.score);
 
-  const podiumTeams = useMemo(() => [...sortedSessions].slice(0, 3).reverse(), [sortedSessions]);
+    return final[0] ? before.findIndex(({ id }) => id === final[0].id) + 1 : 0;
+  }, [clientSessions, final]);
 
-  if (podiumTeams.length === 0) {
-    return null;
-  }
+  // Wait for the totals, so the podium never shows the order from before the twists.
+  if (final.length === 0 || !ending) return null;
 
   return (
-    <QuizPage theme={QuizThemeEnum.Purple} className={'podium--animating'}>
-      <QuizScreenMusic song={music?.podium} songVolume={PODIUM_SONG_VOLUME} />
-      <Container flex centered>
-        <div className={bemClassName('title')}>
-          <TextBlock title={t('final-results')} />
-        </div>
-        <motion.div className={bemClassName()} layout transition={{ layout: { duration: 0.2, ease: 'easeInOut' } }}>
-          <div className={bemClassName('content')}>
-            <AnimatePresence initial={false}>
-              {podiumTeams.map((team, index) => {
-                const rank = podiumTeams.length - index;
-                const isRevealed =
-                  rank === 1 ? revealPositions?.first : rank === 2 ? revealPositions?.second : revealPositions?.third;
+    <ScreenFrame
+      label={serverSession?.quizTitle}
+      aside={
+        twistsPlayed > 0 ? (
+          <span className="screen__pill">{t('after-twists', { count: twistsPlayed })}</span>
+        ) : undefined
+      }>
+      {/* The podium song, then the winner's song once first place is out. */}
+      <QuizScreenMusic
+        key={winnerShown ? 'winner' : 'podium'}
+        song={winnerShown ? (music?.ultimateWinner ?? music?.podium) : music?.podium}
+        songVolume={PODIUM_SONG_VOLUME}
+      />
+      <div className={bemClassName()}>
+        <h1 className={bemClassName('title')}>{tResults('final-results')}</h1>
+        <div className={bemClassName('stage')}>
+          {STAGE_ORDER.filter((place) => place <= final.length).map((place) => {
+            const team = final[place - 1];
+            const revealed = Boolean(revealPositions?.[PLACE_KEY[place]]);
 
-                if (!isRevealed) {
-                  return null;
-                }
-
-                const isWinner = rank === 1;
-                const placeModifier = rank === 1 ? 'first' : rank === 2 ? 'second' : 'third';
-                const medalModifier = rank === 1 ? 'gold' : rank === 2 ? 'silver' : 'bronze';
-                const entryDelay = (podiumTeams.length - rank) * 0.32;
-
-                return (
-                  <motion.article
-                    key={team.id}
-                    className={bemClassNames(bemClassName('card'), bemClassName('card', placeModifier))}
-                    initial={{ opacity: 0, scale: 0.82, rotate: -3 }}
-                    animate={{
-                      opacity: 1,
-                      scale: rank === 1 ? 1.06 : rank === 2 ? 1.03 : 1,
-                      rotate: 0,
-                      y: [0, isWinner ? -8 : -5, 0],
-                    }}
-                    transition={{
-                      opacity: { delay: entryDelay, duration: 0.62, ease: [0.2, 0.95, 0.25, 1] },
-                      scale: { delay: entryDelay, duration: 0.62, ease: [0.2, 0.95, 0.25, 1] },
-                      rotate: { delay: entryDelay, duration: 0.62, ease: [0.2, 0.95, 0.25, 1] },
-                      y: {
-                        delay: entryDelay + 0.65,
-                        duration: 2.2 + rank * 0.35,
-                        ease: 'easeInOut',
-                        repeat: Infinity,
-                      },
-                    }}>
-                    {isWinner && (
-                      <span className={bemClassName('confetti')} aria-hidden="true">
-                        {confettiPieces.map(({ left, delay, duration, color }, confettiIndex) => (
-                          <span
-                            key={`${team.id}-confetti-${confettiIndex}`}
-                            className={bemClassName('confetti-piece')}
-                            style={{
-                              left: `${left}%`,
-                              animationDelay: delay,
-                              animationDuration: duration,
-                              backgroundColor: color,
-                            }}
-                          />
-                        ))}
-                      </span>
-                    )}
+            return (
+              <div
+                key={place}
+                className={bemClassNames(bemClassName('column'), bemClassName('column', PLACE_KEY[place]))}>
+                <AnimatePresence mode="wait">
+                  {revealed ? (
                     <motion.div
-                      className={bemClassName('card-content')}
-                      animate={isWinner ? { rotate: [0, -1.2, 1.2, -0.8, 0.8, 0] } : undefined}
-                      transition={
-                        isWinner
-                          ? {
-                              delay: entryDelay + 0.7,
-                              duration: 1.35,
-                              ease: 'easeInOut',
-                              repeat: Infinity,
-                              repeatDelay: 1.15,
-                            }
-                          : undefined
-                      }>
-                      <span className={bemClassNames(bemClassName('rank'), bemClassName('rank', medalModifier))}>
-                        {rank}.
-                      </span>
+                      key="team"
+                      className={bemClassNames('screen__card', bemClassName('team'))}
+                      initial={{ opacity: 0, y: 30, scale: 0.85 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.6, ease: [0.2, 0.95, 0.25, 1] }}>
+                      {place === 1 && <Confetti />}
+                      {place === 1 && (
+                        <span className={bemClassName('trophy')} aria-hidden="true">
+                          🏆
+                        </span>
+                      )}
                       <span className={bemClassName('name')}>{team.name}</span>
-                      <span className={bemClassNames(bemClassName('score'), bemClassName('score', medalModifier))}>
-                        {team.score} pts.
-                      </span>
+                      <span className={bemClassName('score')}>{tScreen('points', { count: team.score })}</span>
                     </motion.div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        </motion.div>
-      </Container>
-    </QuizPage>
+                  ) : (
+                    <motion.div
+                      key="mystery"
+                      className={bemClassName('mystery')}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: 0.2 }}>
+                      ?
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <div className={bemClassName('plinth')}>{place}</div>
+              </div>
+            );
+          })}
+        </div>
+        {winnerShown && (
+          <motion.div
+            className={bemClassName('after')}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.5 }}>
+            {twistsPlayed > 0 && placeBefore > 0 && (
+              <p className={bemClassName('story')}>
+                {placeBefore > 1 ? t('climbed', { place: placeBefore }) : t('held-on')}
+              </p>
+            )}
+            {final.length > 3 && (
+              <ul className={`screen__chips ${bemClassName('rest')}`}>
+                {final.slice(3).map((team, index) => (
+                  <li key={team.id} className="screen__chip">
+                    <strong>{index + 4}</strong>
+                    {team.name}
+                    <span className={bemClassName('chip-score')}>{team.score}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </motion.div>
+        )}
+      </div>
+    </ScreenFrame>
   );
 };
 

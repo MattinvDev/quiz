@@ -1,5 +1,6 @@
 import { relations, sql } from 'drizzle-orm';
 import {
+  type AnyPgColumn,
   boolean,
   char,
   check,
@@ -15,6 +16,9 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
+
+import type { PlotTwistKey, PlotTwistSettings } from '@/types/plot-twists';
+import type { QuizBackground } from '@/types/quiz-backgrounds';
 
 import { user } from './auth';
 
@@ -32,6 +36,8 @@ export type QuizTheme = {
   backgroundImageUrl?: string;
   /** How the big screen lays out a question: answers under the question (`stage`) or beside it (`split`). */
   screenLayout?: 'stage' | 'split';
+  /** Background colour of the game screens, a key of `QUIZ_BACKGROUNDS`. */
+  background?: QuizBackground;
 };
 
 /** A quiz as its owner builds it in the dashboard. Playing it creates a `games` row. */
@@ -49,6 +55,8 @@ export const quizzes = pgTable(
       .notNull()
       .default(sql`ARRAY['en']::text[]`),
     theme: jsonb().$type<QuizTheme>().notNull().default({}),
+    /** Which plot twists end the quiz and what they are worth; missing twists use their defaults. */
+    plotTwists: jsonb().$type<PlotTwistSettings>().notNull().default({}),
     ...timestamps,
   },
   (table) => [index().on(table.ownerId)],
@@ -77,6 +85,12 @@ export type QuestionMedia = {
   endThumbnailUrl?: string;
 };
 
+/**
+ * The picture of an ABCD question, shown beside the answers on the big screen. Uploads live in the private Blob store
+ * and are served by `/api/media/questions/[questionId]/image`; a `url` picture loads straight from its link.
+ */
+export type QuestionImage = { provider: 'upload'; url: string; pathname: string } | { provider: 'url'; url: string };
+
 export const questions = pgTable(
   'questions',
   {
@@ -90,6 +104,7 @@ export const questions = pgTable(
     durationSeconds: integer().notNull().default(20),
     correctAnswerIndex: integer().notNull(),
     media: jsonb().$type<QuestionMedia>(),
+    image: jsonb().$type<QuestionImage>(),
     ...timestamps,
   },
   (table) => [
@@ -115,15 +130,19 @@ export const questionTranslations = pgTable(
 
 export const gameStatus = pgEnum('game_status', ['lobby', 'running', 'finished']);
 
-/** Which podium places and extras the host has revealed on the big screen. */
+/** How far the end of the game is: the plot twists the host has played and the podium places revealed. */
 export type RevealPositions = {
   first?: boolean;
   second?: boolean;
   third?: boolean;
-  slowest?: boolean;
-  fastest?: boolean;
-  correction?: boolean;
-  ultimateWinner?: boolean;
+  /** Index of the current plot twist in the game's active twists; set once the twists start. */
+  twist?: number;
+  /** The current twist's result is shown. */
+  twistRevealed?: boolean;
+  /** Twists the host skipped: they change no scores. */
+  skippedTwists?: PlotTwistKey[];
+  /** Every plot twist has been played (or there were none): the podium shows the final scores. */
+  twistsDone?: boolean;
 };
 
 /** One play-through of a quiz, driven by the host. Holds the live state that the screens poll or subscribe to. */
@@ -146,6 +165,10 @@ export const games = pgTable(
     showAnswers: boolean().notNull().default(false),
     showRankings: boolean().notNull().default(false),
     revealPositions: jsonb().$type<RevealPositions>().notNull().default({}),
+    /** The quiz's plot twists when the game started, so editing the quiz can't change a running game. */
+    plotTwists: jsonb().$type<PlotTwistSettings>().notNull().default({}),
+    /** Teams are placing their final wager (between the last two questions). */
+    bettingOpen: boolean().notNull().default(false),
     finishedAt: timestamp({ withTimezone: true }),
     ...timestamps,
   },
@@ -167,6 +190,10 @@ export const teams = pgTable(
     name: varchar({ length: 100 }).notNull(),
     language: text(),
     tokenHash: char({ length: 64 }).notNull(),
+    /** Points bet on the last question (final wager twist); `null` when the team did not bet. */
+    wager: integer(),
+    /** The rival this team voted for in the sabotage twist. */
+    sabotageVoteId: uuid().references((): AnyPgColumn => teams.id, { onDelete: 'set null' }),
     createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [index().on(table.gameId)],

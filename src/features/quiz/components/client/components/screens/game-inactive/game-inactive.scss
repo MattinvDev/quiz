@@ -1,0 +1,39 @@
+// The phone once the game is over (`PlayerLayout`): the recap reuses the podium's look (`player-podium`); a phone
+// without a team gets one centred card.
+.player-ended {
+  &__link {
+    display: block;
+    max-inline-size: 400px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  &--recap &__link {
+    max-inline-size: none;
+  }
+
+  &__card {
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  &__icon {
+    inline-size: 36px;
+    block-size: 36px;
+    opacity: 0.85;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  &__body {
+    opacity: 0.8;
+    line-height: 1.45;
+  }
+}

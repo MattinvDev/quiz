@@ -13,7 +13,7 @@ import '@/features/quiz/styling/quiz-variables.scss';
 const sen = Sen({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-primary' });
 
 export const metadata: Metadata = {
-  title: 'Quiz',
+  title: 'Quizzy Battles',
   description: 'Host live quizzes for your party: players join with their phone, the big screen shows the questions.',
 };
 

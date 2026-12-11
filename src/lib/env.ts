@@ -15,5 +15,12 @@ export const env = z
       .string()
       .optional()
       .transform((value) => value || undefined),
+    /** Resend (resend.com) sends the password-reset emails. Without it, development prints them to the terminal. */
+    RESEND_API_KEY: z
+      .string()
+      .optional()
+      .transform((value) => value || undefined),
+    /** Sender of those emails; its domain must be verified in Resend. */
+    MAIL_FROM: z.string().default('Quizzy Battles <noreply@martijnvarenhout.nl>'),
   })
   .parse(process.env);

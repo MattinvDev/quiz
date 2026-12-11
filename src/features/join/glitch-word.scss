@@ -1,0 +1,17 @@
+// The invisible copy of the word sets the width; the visible text floats on top of it from the start, so a shorter word
+// never moves the text around it and a wider scramble spills to the end, never into the space before it.
+.glitch-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+
+  &__sizer {
+    visibility: hidden;
+  }
+
+  &__shown {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+}

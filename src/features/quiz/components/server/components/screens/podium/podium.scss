@@ -1,245 +1,155 @@
-@use '../../../../../styling/quiz-glass' as quiz;
-
-.podium {
-  inline-size: 100%;
+// The end of the game on the big screen: three columns (2nd, 1st, 3rd), each a glass plinth with the team's card on top. The
+// winner's card is white, like the top three's badges elsewhere. Sizes are multiples of `--u`.
+.screen-podium {
   display: flex;
-  justify-content: center;
-  margin-top: var(--gap-spacing);
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 2.5);
+  min-block-size: 0;
+  padding-block-start: calc(var(--u) * 1.5);
 
   &__title {
-    h1 {
-      animation-name: quirky-title;
-      animation-duration: 1s;
-      animation-timing-function: ease-out;
-      animation-iteration-count: 1;
-      animation-fill-mode: both;
-      animation-delay: 0.2s;
-      color: var(--white) !important;
-    }
-
-    @keyframes quirky-title {
-      0% {
-        transform: scale(1) rotate(0deg);
-      }
-
-      100% {
-        opacity: 1;
-        transform: scale(1.5) rotate(0deg);
-        letter-spacing: normal;
-      }
-    }
-  }
-
-  &__content {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas: 'second first third';
-    align-items: end;
-    gap: var(--gap-spacing);
-    margin-top: calc(var(--gap-spacing) / 2);
-    block-size: 240px;
-    inline-size: 100%;
-  }
-
-  &__card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 5px;
-    border-radius: 26px;
-    overflow: hidden;
-    isolation: isolate;
-    // Own compositor layer so the infinite y-bob animation is pure GPU
-    // transform work, independent of sibling cards.
-    will-change: transform;
-    text-align: center;
-    block-size: 100%;
-
-    &--first {
-      grid-area: first;
-      block-size: 240px;
-      margin-block-end: 40px;
-      background: linear-gradient(155deg, #fff6da 0%, var(--gold-300) 35%, #cf9a2e 72%, #8a5f12 100%);
-      // Kept tight enough to stay clear of neighboring cards - a glow radius
-      // that spills into an adjacent card's paint area forces the browser to
-      // "squash" both onto one shared layer, killing the transform's GPU
-      // acceleration and making the animation stutter/appear stuck.
-      box-shadow: 0 0 18px rgba(223, 171, 38, 0.4);
-    }
-
-    &--second {
-      grid-area: second;
-      block-size: 220px;
-      background: linear-gradient(155deg, #ffffff 0%, var(--silver-300) 35%, #b9c0d6 72%, #6d7690 100%);
-      box-shadow: 0 0 14px rgba(183, 191, 209, 0.4);
-    }
-
-    &--third {
-      grid-area: third;
-      block-size: 200px;
-      background: linear-gradient(155deg, #ffe9d4 0%, var(--bronze-300) 35%, #c98a5c 72%, #7a4a2c 100%);
-      box-shadow: 0 0 12px rgba(181, 117, 79, 0.4);
-    }
-  }
-
-  &__card-content {
-    @include quiz.quiz-glass($tint: 35%, $opacity: 78%, $blur: 16px, $border-opacity: 60%);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 20px 14px 16px;
-    border-radius: 21px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    inline-size: 100%;
-    block-size: 100%;
-
-    .podium__card--first & {
-      @include quiz.quiz-glass(
-        $base-color: var(--gold-300),
-        $tint: 45%,
-        $opacity: 78%,
-        $blur: 16px,
-        $border-opacity: 60%
-      );
-      color: var(--gold-700);
-    }
-
-    .podium__card--second & {
-      @include quiz.quiz-glass(
-        $base-color: var(--silver-300),
-        $tint: 45%,
-        $opacity: 78%,
-        $blur: 16px,
-        $border-opacity: 60%
-      );
-      color: var(--silver-700);
-    }
-
-    .podium__card--third & {
-      @include quiz.quiz-glass(
-        $base-color: var(--bronze-300),
-        $tint: 45%,
-        $opacity: 78%,
-        $blur: 16px,
-        $border-opacity: 60%
-      );
-      color: var(--bronze-700);
-    }
-  }
-
-  &__rank {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 52px;
-    block-size: 52px;
-    border-radius: 999px;
-    background: var(--brown-600);
-    color: var(--beige-200);
-    font-size: clamp(1rem, 0.5vw + 0.75rem, 1.5rem);
+    font-size: calc(var(--u) * 4.4);
     font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__stage {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    gap: calc(var(--u) * 2);
+    inline-size: 100%;
+    min-block-size: 0;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--u) * 1.4);
+    inline-size: calc(var(--u) * 24);
+  }
+
+  &__team,
+  &__mystery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-block-size: calc(var(--u) * 11);
+  }
+
+  &__team {
+    position: relative;
+    gap: calc(var(--u) * 0.8);
+    padding: calc(var(--u) * 1.8) calc(var(--u) * 1.4);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  &__mystery {
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+    border-radius: calc(var(--u) * 1.8);
+    font-size: calc(var(--u) * 4);
+    font-weight: 700;
+    opacity: 0.5;
+  }
+
+  &__trophy {
+    font-size: calc(var(--u) * 3.6);
     line-height: 1;
-
-    &--gold {
-      background: linear-gradient(180deg, var(--gold-300) 0%, #dfab26 100%);
-      color: var(--gold-700);
-      /* 0 offset on X and Y creates the glow */
-      box-shadow: 0 0 18px rgba(173, 124, 4, 0.5);
-    }
-
-    &--silver {
-      background: linear-gradient(180deg, var(--silver-300) 0%, #b7bfd1 100%);
-      color: var(--silver-700);
-      box-shadow: 0 0 18px rgba(104, 114, 140, 0.4);
-    }
-
-    &--bronze {
-      background: linear-gradient(180deg, var(--bronze-300) 0%, #b5754f 100%);
-      color: var(--bronze-700);
-      box-shadow: 0 0 18px rgba(129, 77, 47, 0.45);
-    }
   }
 
   &__name {
-    inline-size: 100%;
-    padding-inline: 6px;
-    font-size: clamp(1.125rem, 0.65vw + 0.95rem, 1.75rem);
+    max-inline-size: 100%;
+    overflow: hidden;
+    font-size: calc(var(--u) * 2.3);
     font-weight: 700;
-    line-height: 1.25;
-    text-wrap: balance;
-    color: currentColor;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 
   &__score {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 14px;
+    padding: calc(var(--u) * 0.4) calc(var(--u) * 1.2);
     border-radius: 999px;
-    background: var(--brown-600);
-    color: var(--beige-200);
-    font-size: clamp(0.75rem, 0.2vw + 0.65rem, 0.875rem);
+    font-size: calc(var(--u) * 1.5);
     font-weight: 700;
-    line-height: 1;
-    margin-block: auto 0;
-
-    &--gold {
-      background: linear-gradient(180deg, #ffd85f 0%, #d59a17 100%);
-      color: #5a3f0f;
-      box-shadow: 0 6px 14px rgba(173, 124, 4, 0.32);
-    }
-
-    &--silver {
-      background: linear-gradient(180deg, #f0f3ff 0%, #aeb7cb 100%);
-      color: #414a5e;
-      box-shadow: 0 6px 14px rgba(104, 114, 140, 0.25);
-    }
-
-    &--bronze {
-      background: linear-gradient(180deg, #f4d2b7 0%, #aa6d48 100%);
-      color: #5e3720;
-      box-shadow: 0 6px 14px rgba(129, 77, 47, 0.25);
-    }
+    background: rgba(255, 255, 255, 0.14);
   }
 
-  &__confetti {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
+  &__plinth {
+    display: grid;
+    place-items: start center;
+    padding-block-start: calc(var(--u) * 1.2);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-block-end: none;
+    border-radius: calc(var(--u) * 1.4) calc(var(--u) * 1.4) 0 0;
+    font-size: calc(var(--u) * 5);
+    font-weight: 800;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
 
-  &__confetti-piece {
-    position: absolute;
-    top: -18px;
-    inline-size: 10px;
-    block-size: 18px;
-    border-radius: 999px;
-    opacity: 0;
-    animation-name: podium-confetti-fall;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-fill-mode: forwards;
+  &__column--first &__plinth {
+    block-size: calc(var(--u) * 15);
+  }
+
+  &__column--second &__plinth {
+    block-size: calc(var(--u) * 10.5);
+  }
+
+  &__column--third &__plinth {
+    block-size: calc(var(--u) * 7.5);
+  }
+
+  &__column--first &__team {
+    border-color: #fff;
+    color: var(--quiz-ink);
+    background: #fff;
+    box-shadow: 0 24px 60px -20px rgba(157, 162, 255, 0.7);
+  }
+
+  &__column--first &__score {
+    color: #fff;
+    background: var(--quiz-ink);
   }
 }
 
-@keyframes podium-confetti-fall {
-  0% {
-    opacity: 0;
-    transform: translateY(-16px) rotate(0deg);
+// Under the podium once the winner is out: what the twists did for them, and the other teams.
+.screen-podium {
+  &__after {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 1.2);
+    padding-block-end: calc(var(--u) * 1);
   }
 
-  10% {
-    opacity: 1;
+  &__story {
+    font-size: calc(var(--u) * 1.9);
+    font-weight: 700;
+    color: #5fe0ab;
   }
 
-  100% {
-    opacity: 0;
-    transform: translateY(180px) rotate(720deg);
+  &__rest {
+    justify-content: center;
+    max-inline-size: 85%;
+
+    strong {
+      font-weight: 800;
+      opacity: 0.7;
+    }
+  }
+
+  &__chip-score {
+    font-weight: 700;
+    opacity: 0.7;
   }
 }

@@ -4,7 +4,7 @@ import Overview from '@/features/dashboard/overview/overview';
 import { requirePageUser } from '@/lib/auth/require-user';
 import { getTeamTotal, listGames, listQuizSummaries } from '@/lib/quizzes/dashboard-data';
 
-export const metadata: Metadata = { title: 'Overview | Quiz' };
+export const metadata: Metadata = { title: 'Overview | Quizzy Battles' };
 
 const RECENT_GAMES = 5;
 

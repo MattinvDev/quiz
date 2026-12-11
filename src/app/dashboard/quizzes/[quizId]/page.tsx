@@ -8,7 +8,7 @@ import { requirePageUser } from '@/lib/auth/require-user';
 import { listGames } from '@/lib/quizzes/dashboard-data';
 import { getEditorQuiz } from '@/lib/quizzes/quizzes';
 
-export const metadata: Metadata = { title: 'Edit quiz | Quiz' };
+export const metadata: Metadata = { title: 'Edit quiz | Quizzy Battles' };
 
 const loadEditor = async (quizId: string, userId: string) => {
   try {

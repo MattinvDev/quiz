@@ -431,7 +431,10 @@
     aspect-ratio: 16 / 9;
     padding: 8%;
     border-radius: 8px;
-    background: radial-gradient(circle at 15% 10%, #4a4f80, transparent 60%), #252a55;
+    // `--swatch`: the quiz's background colour, so the preview matches the game.
+    background:
+      radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--swatch, #252a55) 75%, white 25%), transparent 60%),
+      var(--swatch, #252a55);
   }
 
   &__question {
@@ -474,5 +477,119 @@
     .screen-layouts__answers {
       flex: 1;
     }
+  }
+}
+
+// Background colours of the game screens: a round swatch with its name per colour.
+.quiz-backgrounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  &__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border: 1px solid var(--a-border);
+    border-radius: 999px;
+    background: var(--a-surface);
+    cursor: pointer;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--a-accent) 45%, var(--a-border));
+    }
+
+    &--active {
+      border-color: var(--a-accent);
+      box-shadow: 0 0 0 1px var(--a-accent);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--a-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__swatch {
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--swatch) 70%, white 30%), var(--swatch) 70%);
+  }
+}
+
+// The plot twists that end the quiz: a row per twist with its switch, what it does, and its points.
+.plot-twists {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 12px;
+    border: 1px solid var(--a-border);
+    border-radius: 12px;
+    background: var(--a-surface);
+    transition:
+      border-color 150ms,
+      background 150ms;
+
+    &--on {
+      border-color: color-mix(in srgb, var(--a-accent) 45%, var(--a-border));
+      background: var(--a-accent-soft);
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 12px;
+    min-inline-size: 240px;
+    cursor: pointer;
+
+    input {
+      flex: none;
+      inline-size: 18px;
+      block-size: 18px;
+      margin-block-start: 3px;
+      accent-color: var(--a-accent);
+      cursor: pointer;
+    }
+  }
+
+  &__emoji {
+    flex: none;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__note {
+    font-size: 0.85rem;
+    color: var(--a-accent-text);
+  }
+
+  &__points {
+    flex: none;
+    inline-size: 150px;
   }
 }

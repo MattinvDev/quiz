@@ -1,0 +1,49 @@
+.account {
+  max-inline-size: 860px;
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+      color: var(--a-accent);
+    }
+  }
+
+  // Two equal columns (one on a phone). The current password sits alone in its row, at the width of one column.
+  &__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    max-inline-size: 640px;
+
+    > .admin-notice,
+    > .account__actions {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__row-start {
+    grid-column-start: 1;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__muted {
+    font-size: 13px;
+    color: var(--a-text-3);
+  }
+}

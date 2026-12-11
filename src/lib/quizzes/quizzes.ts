@@ -6,6 +6,7 @@ import { db } from '@/db';
 import { games, questions, questionTranslations, quizzes } from '@/db/schema';
 import { HttpError } from '@/lib/api/server';
 import { getSession } from '@/lib/auth/session';
+import { assertOwnImageUpload, imageUploadPrefix, imageUploadsEnabled, releaseImages } from '@/lib/media/images';
 import {
   ANSWER_COUNT,
   createQuizPayloadSchema,
@@ -15,10 +16,12 @@ import {
   UpdateQuestionPayload,
   updateQuizPayloadSchema,
 } from '@/types/editor';
+import { resolvePlotTwists } from '@/types/plot-twists';
+import { DEFAULT_QUIZ_BACKGROUND } from '@/types/quiz-backgrounds';
 
 type QuestionRow = typeof questions.$inferSelect & { translations: (typeof questionTranslations.$inferSelect)[] };
 
-const requireUserId = async () => {
+export const requireUserId = async () => {
   const session = await getSession();
 
   if (!session) throw new HttpError(401, 'Sign in to edit quizzes.');
@@ -36,7 +39,7 @@ export const requireQuizOwner = async (quizId: string) => {
   return quiz;
 };
 
-const requireQuestionOwner = async (questionId: string) => {
+export const requireQuestionOwner = async (questionId: string) => {
   const userId = await requireUserId();
   const question = await db.query.questions.findFirst({ where: eq(questions.id, questionId), with: { quiz: true } });
 
@@ -69,6 +72,7 @@ export const toEditorQuestion = (row: QuestionRow): EditorQuestion => ({
   durationSeconds: row.durationSeconds,
   correctAnswerIndex: row.correctAnswerIndex,
   media: row.media,
+  image: row.image,
   translations: Object.fromEntries(
     row.translations.map(({ language, text, answers }) => [
       language,
@@ -78,7 +82,7 @@ export const toEditorQuestion = (row: QuestionRow): EditorQuestion => ({
   ),
 });
 
-const loadQuestions = (quizId: string): Promise<QuestionRow[]> =>
+export const loadQuestions = (quizId: string): Promise<QuestionRow[]> =>
   db.query.questions.findMany({
     where: eq(questions.quizId, quizId),
     orderBy: [asc(questions.position)],
@@ -93,7 +97,10 @@ export const getEditorQuiz = async (quizId: string): Promise<EditorQuiz> => {
     title: quiz.title,
     languages: quiz.languages,
     screenLayout: quiz.theme.screenLayout ?? 'stage',
+    background: quiz.theme.background ?? DEFAULT_QUIZ_BACKGROUND,
+    plotTwists: resolvePlotTwists(quiz.plotTwists),
     hasRunningGame: await hasRunningGame(quiz.id),
+    imageFolder: imageUploadsEnabled() ? imageUploadPrefix(quiz.ownerId) : null,
     questions: (await loadQuestions(quiz.id)).map(toEditorQuestion),
   };
 };
@@ -130,7 +137,17 @@ export const updateQuiz = async (quizId: string, input: z.infer<typeof updateQui
       .set({
         ...(input.title ? { title: input.title } : {}),
         ...(languages ? { languages } : {}),
-        ...(input.screenLayout ? { theme: { ...quiz.theme, screenLayout: input.screenLayout } } : {}),
+        ...(input.screenLayout || input.background
+          ? {
+              theme: {
+                ...quiz.theme,
+                ...(input.screenLayout ? { screenLayout: input.screenLayout } : {}),
+                ...(input.background ? { background: input.background } : {}),
+              },
+            }
+          : {}),
+        // A running game keeps the copy it took when it started.
+        ...(input.plotTwists ? { plotTwists: { ...quiz.plotTwists, ...input.plotTwists } } : {}),
       })
       .where(eq(quizzes.id, quizId));
 
@@ -154,7 +171,11 @@ export const updateQuiz = async (quizId: string, input: z.infer<typeof updateQui
 /** Deletes the quiz with all its questions and games. */
 export const deleteQuiz = async (quizId: string) => {
   await requireQuizOwner(quizId);
+
+  const pictures = await db.select({ image: questions.image }).from(questions).where(eq(questions.quizId, quizId));
+
   await db.delete(quizzes).where(eq(quizzes.id, quizId));
+  await releaseImages(pictures.map(({ image }) => image));
 };
 
 const touchQuiz = (tx: Pick<typeof db, 'update'>, quizId: string) =>
@@ -208,6 +229,7 @@ export const duplicateQuestion = async (questionId: string) => {
         durationSeconds: source.durationSeconds,
         correctAnswerIndex: source.correctAnswerIndex,
         media: source.media,
+        image: source.image,
       })
       .returning({ id: questions.id });
 
@@ -226,6 +248,11 @@ export const duplicateQuestion = async (questionId: string) => {
 export const updateQuestion = async (questionId: string, input: UpdateQuestionPayload) => {
   const question = await requireQuestionOwner(questionId);
   const languages = question.quiz.languages;
+  // Only ABCD questions show a picture; a video question has its clips.
+  const image = input.type === 'abcd' ? input.image : null;
+  const imageChanged = (image?.url ?? null) !== (question.image?.url ?? null);
+
+  if (image && imageChanged) assertOwnImageUpload(question.quiz.ownerId, image);
 
   await db.transaction(async (tx) => {
     await tx
@@ -236,6 +263,7 @@ export const updateQuestion = async (questionId: string, input: UpdateQuestionPa
         correctAnswerIndex: input.correctAnswerIndex,
         // An ABCD question has no clips; switching back to video starts from scratch.
         media: input.type === 'video' ? input.media : null,
+        image,
       })
       .where(eq(questions.id, questionId));
 
@@ -255,6 +283,8 @@ export const updateQuestion = async (questionId: string, input: UpdateQuestionPa
 
     await touchQuiz(tx, question.quizId);
   });
+
+  if (imageChanged) await releaseImages([question.image]);
 };
 
 export const deleteQuestion = async (questionId: string) => {
@@ -269,6 +299,7 @@ export const deleteQuestion = async (questionId: string) => {
       .where(and(eq(questions.quizId, question.quizId), gt(questions.position, question.position)));
     await touchQuiz(tx, question.quizId);
   });
+  await releaseImages([question.image]);
 };
 
 /** Sets the order of all questions of a quiz; `questionIds` must list each of them exactly once. */

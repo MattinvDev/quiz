@@ -1,11 +1,12 @@
 'use client';
 
-import { Gamepad2, LayoutDashboard, ListChecks, LogOut, Menu, Music, Video, X, Zap } from 'lucide-react';
+import { Gamepad2, LayoutDashboard, ListChecks, LogOut, Menu, Music, UserRound, Video, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useState } from 'react';
 
+import LogoMark from '@/components/logo-mark/logo-mark';
 import { authClient } from '@/lib/auth/auth-client';
 import { useBem } from '@/shared/hooks/useBem';
 
@@ -21,7 +22,10 @@ const NAV = [
   { href: '/dashboard/music', key: 'music', icon: Music },
 ] as const;
 
-const SETTINGS_NAV = [{ href: '/dashboard/settings', key: 'video-sources', icon: Video }] as const;
+const SETTINGS_NAV = [
+  { href: '/dashboard/account', key: 'account', icon: UserRound },
+  { href: '/dashboard/settings', key: 'video-sources', icon: Video },
+] as const;
 
 /** Back-office frame: sidebar navigation (a drawer on small screens) around every `/dashboard` page. */
 const AdminShell = ({ user, children }: AdminShellProps) => {
@@ -40,7 +44,7 @@ const AdminShell = ({ user, children }: AdminShellProps) => {
   }: {
     href: string;
     key: string;
-    icon: typeof Zap;
+    icon: typeof Menu;
     exact?: boolean;
   }) => (
     <Link
@@ -66,9 +70,9 @@ const AdminShell = ({ user, children }: AdminShellProps) => {
         </button>
         <span className={bemClassName('brand')}>
           <span className={bemClassName('logo')}>
-            <Zap aria-hidden="true" />
+            <LogoMark variant="bare" />
           </span>
-          Quiz
+          <span className={bemClassName('name')}>Quizzy Battles</span>
         </span>
       </header>
       {menuOpen && (
@@ -83,9 +87,9 @@ const AdminShell = ({ user, children }: AdminShellProps) => {
         <div className={bemClassName('sidebar-head')}>
           <Link href="/dashboard" className={bemClassName('brand')}>
             <span className={bemClassName('logo')}>
-              <Zap aria-hidden="true" />
+              <LogoMark variant="bare" />
             </span>
-            Quiz
+            <span className={bemClassName('name')}>Quizzy Battles</span>
           </Link>
           <button
             type="button"

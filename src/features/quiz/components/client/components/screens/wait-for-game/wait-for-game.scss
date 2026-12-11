@@ -1,4 +1,110 @@
-.wait-for-game {
-  gap: var(--gap-spacing);
-  padding-block-end: calc(var(--gap-spacing) * 10);
+// The phone while the team waits for the first question (`PlayerLayout`): a "you're in" card and the teams so far.
+.player-wait {
+  &.player__main {
+    gap: 14px;
+  }
+
+  &__card {
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  &__check {
+    display: grid;
+    place-items: center;
+    inline-size: 52px;
+    block-size: 52px;
+    margin-block-end: 4px;
+    border-radius: 50%;
+    color: #14402f;
+    background: #5fe0ab;
+    box-shadow: 0 10px 30px -10px rgba(95, 224, 171, 0.7);
+
+    svg {
+      inline-size: 26px;
+      block-size: 26px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+
+  &__body {
+    opacity: 0.8;
+  }
+
+  &__dots {
+    display: flex;
+    gap: 6px;
+    margin-block-start: 4px;
+
+    span {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: player-wait-dot 1.2s ease-in-out infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+
+  &__teams {
+    gap: 12px;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.12);
+
+    &--own {
+      font-weight: 700;
+      color: var(--quiz-ink);
+      background: #fff;
+    }
+  }
+}
+
+@keyframes player-wait-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-wait__dots span {
+    animation: none;
+    opacity: 0.7;
+  }
 }

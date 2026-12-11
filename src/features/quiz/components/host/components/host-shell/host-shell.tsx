@@ -1,9 +1,10 @@
 'use client';
 
-import { ListOrdered, Users, X, Zap } from 'lucide-react';
+import { ListOrdered, Users, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { ReactNode, useRef } from 'react';
 
+import LogoMark from '@/components/logo-mark/logo-mark';
 import useQuizHostContext from '@/features/quiz/components/host/context/use-quiz-host-context';
 import { useBem } from '@/shared/hooks/useBem';
 
@@ -32,7 +33,7 @@ const HostShell = ({ eyebrow, title, children, actions }: HostShellProps) => {
   const { serverSession, isFinalQuestion, clientSessions } = useQuizHostContext();
   const runSheetRef = useRef<HTMLDialogElement>(null);
   const teamsRef = useRef<HTMLDialogElement>(null);
-  const onScreen = getOnScreen(serverSession, isFinalQuestion, clientSessions);
+  const onScreen = getOnScreen(serverSession, isFinalQuestion);
   const onScreenLabel =
     onScreen.view === 'question' ? t('view-question', { number: onScreen.number }) : t(`view-${onScreen.view}`);
 
@@ -58,7 +59,7 @@ const HostShell = ({ eyebrow, title, children, actions }: HostShellProps) => {
     <div className={bemClassName()}>
       <header className={bemClassName('top')}>
         <span className={bemClassName('mark')}>
-          <Zap aria-hidden="true" />
+          <LogoMark />
         </span>
         <span className={bemClassName('quiz')}>{serverSession?.quizTitle}</span>
         <span className="host__chip">

@@ -17,7 +17,8 @@
     "db:studio": "drizzle-kit studio",
     "auth:generate": "auth generate --config src/lib/auth/auth.ts --output src/db/schema/auth.ts --yes",
     "prepare": "git config core.hooksPath .githooks || exit 0",
-    "import:quiz": "tsx scripts/import-quiz.ts"
+    "import:quiz": "tsx scripts/import-quiz.ts",
+    "auth:reset-password": "tsx scripts/reset-password.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
@@ -34,6 +35,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-qr-code": "^2.2.0",
+    "resend": "^6.43.2",
     "sass": "^1.109.0",
     "server-only": "^0.0.1",
     "zod": "^4.6.7"

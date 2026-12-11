@@ -1,73 +1,24 @@
-$card-width: 400px; // same as the card in player-layout.scss
-
 // The home page's own parts; the frame, card and button come from player-layout.scss.
 .home {
   &__intro {
     margin-block-end: 12px;
   }
 
-  &__host {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    inline-size: min(100%, $card-width);
-    padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 16px;
+  // One quiet line under the card for hosts who already have an account.
+  &__sign-in {
     font-size: 0.95rem;
-    text-align: start;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.07);
-    transition: background 150ms;
+    opacity: 0.75;
 
-    &:hover {
-      background: rgba(255, 255, 255, 0.13);
-    }
-
-    &:hover .home__host-cta svg {
-      transform: translateX(2px);
-    }
-  }
-
-  &__host-icon {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    inline-size: 34px;
-    block-size: 34px;
-    border-radius: 10px;
-    background: rgba(157, 162, 255, 0.25);
-
-    svg {
-      inline-size: 17px;
-      block-size: 17px;
-    }
-  }
-
-  &__host-text {
-    flex: 1;
-    opacity: 0.9;
-
-    strong {
+    a {
       font-weight: 700;
-    }
-  }
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.4);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 150ms;
 
-  &__host-cta {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 4px;
-    padding: 5px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 999px;
-    font-weight: 600;
-    white-space: nowrap;
-
-    svg {
-      inline-size: 15px;
-      block-size: 15px;
-      transition: transform 150ms;
+      &:hover {
+        text-decoration-color: #fff;
+      }
     }
   }
 }

@@ -23,7 +23,7 @@ src/features/quiz/  the game screens, ported from the wedding quiz: client (play
                     (big screen), shared; hooks (React Query) -> services/quiz-service.ts -> /api
 src/features/dashboard/  the back-office: shell (sidebar layout), ui (its design system: tokens, buttons, fields,
                     table, pills, dialog), overview, quizzes, games, editor (question editor, clip picker,
-                    autosave, music tab), music (song library, uploads), settings (video sources)
+                    autosave, music tab, ending tab with the plot twists), music (song library, uploads), settings (video sources)
 src/features/       also join (home + join form), auth (sign in/up)
 src/types/quiz.ts   zod schemas: the game API contract, used by route handlers and screens alike
 src/types/editor.ts zod schemas of the editor API (quizzes, questions, Jellyfin search) and `questionIssues`
@@ -40,8 +40,8 @@ drizzle/            generated SQL migrations, committed
 ```
 
 Routes: `/` (enter code), `/join/<code>`, `/play/<teamId>` (player), `/games/<id>/host` and `/games/<id>/screen` (owner
-only), `/sign-in`, `/sign-up`, and the back-office under `/dashboard` (overview, `/quizzes`, `/quizzes/<id>` editor,
-`/games`, `/music` for the song library, `/settings` for video sources). A game is one play-through of a quiz; the dashboard starts one.
+only), `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, and the back-office under `/dashboard` (overview, `/quizzes`, `/quizzes/<id>` editor,
+`/games`, `/music` for the song library, `/settings` for video sources, `/account` for the user's name and password). A game is one play-through of a quiz; the dashboard starts one.
 
 ## Run it
 
@@ -63,6 +63,7 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
 | Regenerate auth schema | `npm run auth:generate` (after changing auth config/plugins) |
 | Browse the database    | `npm run db:studio`                                          |
 | Import a quiz (JSON)   | `npm run import:quiz -- <file.json> <owner-email>`           |
+| Reset a password       | `npm run auth:reset-password -- <email> [new-password]`      |
 
 - There is **no test suite** yet. Verify with lint, fmt:check, typecheck and by using the app.
 - The pre-push hook runs lint, fmt:check and typecheck. Skip once with `git push --no-verify`.
@@ -87,13 +88,22 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
   streamed through `/api/media/jellyfin/<questionId>/<start|end>/...`, which adds the owner's key server-side and strips
   it from playlists), `youtube` (video id, optional start/end seconds; YouTube IFrame API) or `url` (MP4/HLS). The
   questions API turns them into a `MediaClip` (Jellyfin becomes a proxy `url`); `MediaPlayer` picks the player.
+- Question pictures (`questions.image`, ABCD only): a private Blob upload (`images/<userId>/...`, token from
+  `/api/images/upload`, shrunk to 1920px WebP in the browser first) or a link. The big screen loads uploads through the
+  owner-only `/api/media/questions/<id>/image` and always uses the split layout for them. A duplicated question shares
+  the file; `releaseImages` only deletes a file once no question uses it.
+- Export/import: a quiz as a `.quiz.json` file (`types/quiz-file.ts`, `lib/quizzes/quiz-file.ts`): settings, twists and
+  questions, picture links but no uploads and no music. Import always creates a new quiz and still reads the older
+  `scripts/import-quiz.ts` format; bump `QUIZ_FILE_VERSION` when the format changes in a way old files can't follow.
 - Jellyfin API keys have full admin rights on the user's server: they live encrypted in `integrations`
   (`SECRETS_ENCRYPTION_KEY`, AES-256-GCM) and must never reach a browser or a log. Every outbound fetch to a
   user-entered URL goes through `assertAllowedServerUrl` (https, no private addresses in production).
 - Back-office styling: only the `--a-*` tokens and classes of `features/dashboard/ui/ui.scss` (light and dark follow
   the system). Never the quiz's glass styles there; the game screens keep their own look.
 - Game screens: the player pages use `PlayerLayout` (`features/join`), the big screen uses `ScreenFrame`
-  (`server/components/screen-frame`), both on the night-blue background with glass cards. The host uses `HostShell`
+  (`server/components/screen-frame`), both with glass cards on the quiz's background colour (`quizzes.theme.background`,
+  a key of `QUIZ_BACKGROUNDS`; the screen providers pass it to `QuizPage`). Tint glass and text on white with
+  `--quiz-glass` and `--quiz-ink`, never a fixed blue. The host uses `HostShell`
   (`host/components/host-shell`): a dark control room on a PC that folds into a phone remote below 1024px, with one
   bright `host__go` button per step. Host and big screen always poll, so several devices stay in step. Big-screen
   sizes are multiples of `--u` (1% of a 16:9 stage), so a beamer and a 4K TV look alike. Its question layout
@@ -114,5 +124,15 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
 - The big screen gets its songs from the owner-only `/api/games/<id>/music`: each screen's songs are shuffled with the
   game id as seed, question N plays song N of that order, every other screen the first. So the pick never changes on
   a reload, and no song repeats until all have played. The public game state never carries song URLs.
+- Plot twists come after the last question, before the podium, which then shows the final scores
+  (`types/plot-twists.ts`, rules in `lib/games/plot-twist-rules.ts`). A quiz stores which are on and their points
+  (`quizzes.plot_twists`); a game copies that when it starts, so editing the quiz never changes a running game.
+  Results are never stored: `/api/games/<id>/ending` works them out from the answers, bets (`teams.wager`) and votes
+  (`teams.sabotage_vote_id`) each time, in a fixed order, and only the owner sees a twist's result before the host
+  reveals it. Twist progress (current twist, revealed, skipped, `twistsDone`) lives in `revealPositions`. The final
+  wager has its own step between the last two questions (`games.betting_open`).
+- Forgot password: `/forgot-password` asks Better Auth for a link (same answer whether the address has an account or
+  not), the email goes out through Resend (`lib/mail`) after the response, and `/reset-password` saves the new password
+  and signs the account out everywhere. Without `RESEND_API_KEY`, development prints the email in the terminal.
 - Server-only environment goes through `src/lib/env.ts` (zod-validated). Don't commit `.env*` files except
   `.env.example`.

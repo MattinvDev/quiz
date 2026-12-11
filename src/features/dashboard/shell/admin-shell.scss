@@ -86,18 +86,28 @@ $drawer-breakpoint: 900px;
     text-decoration: none;
   }
 
+  // Centred on the fighters rather than on the whole mark: the bolt above them would otherwise lift the name.
+  &__name {
+    transform: translateY(3px);
+  }
+
+  // The bare logo straight on the sidebar, in the back-office colours so it reads in light and dark mode.
   &__logo {
+    --logo-rival: var(--a-accent);
+    --logo-bolt: #f2b534;
+
     display: grid;
+    flex: none;
     place-items: center;
-    inline-size: 30px;
-    block-size: 30px;
-    border-radius: 9px;
-    color: var(--a-on-accent);
-    background: linear-gradient(135deg, var(--a-accent), var(--a-accent-hover));
+    color: var(--a-text);
 
     svg {
-      inline-size: 17px;
-      block-size: 17px;
+      inline-size: auto;
+      block-size: 34px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      --logo-bolt: #ffd166;
     }
   }
 

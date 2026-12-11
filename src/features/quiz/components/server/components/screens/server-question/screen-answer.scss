@@ -9,7 +9,7 @@
   font-size: calc(var(--answer-size, 1.9) * var(--u) * var(--fit, 1));
   font-weight: 600;
   line-height: 1.25;
-  background: rgba(20, 22, 52, 0.42);
+  background: color-mix(in srgb, var(--quiz-glass) 42%, transparent);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   transition:

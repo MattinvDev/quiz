@@ -1,6 +1,6 @@
-import { Zap } from 'lucide-react';
 import { ReactNode } from 'react';
 
+import LogoMark from '@/components/logo-mark/logo-mark';
 import QuizPage from '@/features/quiz/components/shared/main/quiz-page/quiz-page';
 import { useBem } from '@/shared/hooks/useBem';
 
@@ -18,7 +18,7 @@ type ScreenFrameProps = {
 };
 
 /**
- * Frame of the big screen (lobby, questions, teams): the night-blue quiz background, a top bar and a 16:9-friendly
+ * Frame of the big screen (lobby, questions, teams): the animated background in the quiz's colour, a top bar and a 16:9-friendly
  * stage. Sizes follow `--u`, one hundredth of the usable width, so the screen looks the same on any TV.
  */
 const ScreenFrame = ({ label, aside, freezeBackground, className, children }: ScreenFrameProps) => {
@@ -30,7 +30,7 @@ const ScreenFrame = ({ label, aside, freezeBackground, className, children }: Sc
         <header className={bemClassName('top')}>
           <span className={bemClassName('label')}>
             <span className={bemClassName('logo-mark')}>
-              <Zap aria-hidden="true" />
+              <LogoMark />
             </span>
             {label}
           </span>

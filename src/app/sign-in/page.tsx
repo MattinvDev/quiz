@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 
 import AuthForm from '@/features/auth/auth-form';
 
-export const metadata: Metadata = { title: 'Sign in | Quiz' };
+export const metadata: Metadata = { title: 'Sign in | Quizzy Battles' };
 
 export default function Page() {
   // AuthForm reads ?next=, which needs a Suspense boundary.

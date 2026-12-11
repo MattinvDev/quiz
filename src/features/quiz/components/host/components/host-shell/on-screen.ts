@@ -1,30 +1,18 @@
-import { ClientSession, ServerSession } from '@/types/quiz';
+import { ServerSession } from '@/types/quiz';
 
 export type OnScreen =
-  | { view: 'lobby' | 'teams' | 'ranking' | 'podium' | 'speed' | 'corrections' | 'winner' | 'answers' }
+  | { view: 'lobby' | 'teams' | 'ranking' | 'podium' | 'betting' | 'twist' | 'answers' }
   | { view: 'question'; number: number };
 
-const basicRevealDone = (serverSession: ServerSession, teamCount: number) => {
-  const { first, second, third } = serverSession.revealPositions ?? {};
-  const shown = Math.min(teamCount, 3);
-
-  return shown >= 3 ? !!(first && second && third) : shown === 2 ? !!(first && second) : shown === 1 && !!first;
-};
-
 /** What the big screen shows right now; mirrors the order in the big screen's `ScreenProvider`. */
-export const getOnScreen = (
-  serverSession: ServerSession | undefined,
-  isFinalQuestion: boolean,
-  clientSessions: ClientSession[] | undefined,
-): OnScreen => {
+export const getOnScreen = (serverSession: ServerSession | undefined, isFinalQuestion: boolean): OnScreen => {
   if (!serverSession) return { view: 'lobby' };
 
   const { showRankings, revealPositions, showTeams, currentQuestion, showAnswers } = serverSession;
 
+  if (serverSession.bettingOpen) return { view: 'betting' };
   if (isFinalQuestion && showRankings) return { view: 'podium' };
-  if (isFinalQuestion && revealPositions?.ultimateWinner) return { view: 'winner' };
-  if (isFinalQuestion && revealPositions?.correction) return { view: 'corrections' };
-  if (isFinalQuestion && basicRevealDone(serverSession, clientSessions?.length ?? 0)) return { view: 'speed' };
+  if (isFinalQuestion && revealPositions?.twist !== undefined) return { view: 'twist' };
   if (showRankings) return { view: 'ranking' };
   if (showTeams) return { view: 'teams' };
   if (currentQuestion == undefined) return { view: 'lobby' };

@@ -4,6 +4,9 @@
   --_quiz-glass-light: color-mix(in srgb, var(--_quiz-theme-color) 75%, white 25%);
   --_quiz-glass-dark: color-mix(in srgb, var(--_quiz-theme-color) 80%, black 20%);
   --_quiz-glass-pop: color-mix(in srgb, var(--_quiz-theme-color) 55%, white 45%);
+  // Glass cards and the text on white rows follow the quiz's background colour.
+  --quiz-glass: color-mix(in srgb, var(--_quiz-theme-color) 55%, black);
+  --quiz-ink: var(--_quiz-theme-color);
 
   position: relative;
 
