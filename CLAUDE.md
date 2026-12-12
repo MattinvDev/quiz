@@ -95,8 +95,8 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
 - Export/import: a quiz as a `.quiz.json` file (`types/quiz-file.ts`, `lib/quizzes/quiz-file.ts`): settings, twists and
   questions, picture links but no uploads and no music. Import always creates a new quiz and still reads the older
   `scripts/import-quiz.ts` format; bump `QUIZ_FILE_VERSION` when the format changes in a way old files can't follow.
-- Jellyfin API keys have full admin rights on the user's server: they live encrypted in `integrations`
-  (`SECRETS_ENCRYPTION_KEY`, AES-256-GCM) and must never reach a browser or a log. Every outbound fetch to a
+- Jellyfin API keys have full admin rights on the user's server: they live encrypted in `integrations` (as do Spotify
+  refresh tokens; `SECRETS_ENCRYPTION_KEY`, AES-256-GCM) and must never reach a browser or a log. Every outbound fetch to a
   user-entered URL goes through `assertAllowedServerUrl` (https, no private addresses in production).
 - Back-office styling: only the `--a-*` tokens and classes of `features/dashboard/ui/ui.scss` (light and dark follow
   the system). Never the quiz's glass styles there; the game screens keep their own look.
@@ -122,6 +122,14 @@ npm run dev                  # http://localhost:3001 (3000 is the martijnvarenho
   library must have room); `POST /api/songs` then checks the blob with `head()` and stores its real size. Uploads and
   Jellyfin songs stream through the owner-only `/api/media/songs/<id>`. Without `BLOB_READ_WRITE_TOKEN` uploads are
   off and the library takes only links and Jellyfin.
+- Spotify songs (`source.provider: 'spotify'`, a track id) never stream through us: the big screen turns into a
+  Spotify device with the owner's account (Web Playback SDK, `quiz-screen-music/spotify-player.ts`, needs Premium) and
+  starts tracks on it through the Web API. Both music hooks drive songs through `ScreenSongPlayer` (`song-audio.ts`),
+  so fades, the start offset and looping work the same for files and Spotify. Connecting goes through Spotify's sign-in
+  (`/api/integrations/spotify/connect` → `callback`); the callback finds the user from the encrypted `state`, not the
+  session, because Spotify only allows `127.0.0.1` (not `localhost`) as a local redirect. The refresh token (and a
+  cached access token) live encrypted in `integrations`; the browser only ever gets a short-lived access token from
+  `/api/integrations/spotify/token`. Without `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` the Spotify option is hidden.
 - The big screen gets its songs from the owner-only `/api/games/<id>/music`: each screen's songs are shuffled with the
   game id as seed, question N plays song N of that order, every other screen the first. So the pick never changes on
   a reload, and no song repeats until all have played. The public game state never carries song URLs.

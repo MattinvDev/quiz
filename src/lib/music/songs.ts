@@ -8,6 +8,7 @@ import { quizSongs, songs, SongSource } from '@/db/schema';
 import { HttpError } from '@/lib/api/server';
 import { getSession } from '@/lib/auth/session';
 import { env } from '@/lib/env';
+import { getSpotifyTrack } from '@/lib/media/spotify';
 import { requireQuizOwner } from '@/lib/quizzes/quizzes';
 import {
   CreateSongPayload,
@@ -50,8 +51,12 @@ export const requireSongOwner = async (songId: string, userId?: string) => {
 /** Our streaming route for songs a browser can't load directly (private uploads, Jellyfin). */
 export const songMediaPath = (songId: string) => `/api/media/songs/${songId}`;
 
-export const songPlayUrl = (song: Pick<SongRow, 'id' | 'source'>) =>
-  song.source.provider === 'url' ? song.source.url : songMediaPath(song.id);
+export const songPlayUrl = (song: Pick<SongRow, 'id' | 'source'>) => {
+  if (song.source.provider === 'url') return song.source.url;
+  if (song.source.provider === 'spotify') return `https://open.spotify.com/track/${song.source.trackId}`;
+
+  return songMediaPath(song.id);
+};
 
 const toSong = (row: SongRow, quizCount: number): Song => ({
   id: row.id,
@@ -60,6 +65,8 @@ const toSong = (row: SongRow, quizCount: number): Song => ({
   provider: row.source.provider,
   playUrl: songPlayUrl(row),
   jellyfinItemId: row.source.provider === 'jellyfin' ? row.source.itemId : null,
+  spotifyTrackId: row.source.provider === 'spotify' ? row.source.trackId : null,
+  coverUrl: row.source.provider === 'spotify' ? row.source.imageUrl : null,
   sizeBytes: row.source.provider === 'upload' ? row.source.sizeBytes : null,
   startSeconds: row.startSeconds,
   durationSeconds: row.durationSeconds,
@@ -120,8 +127,17 @@ export const assertCanUpload = async (userId: string, pathname: string) => {
   return Math.min(MAX_SONG_BYTES, MAX_LIBRARY_BYTES - bytes);
 };
 
-/** Turns the payload into what is stored; an upload is looked up in Blob, so its size can't be faked. */
+/**
+ * Turns the payload into what is stored: an upload is looked up in Blob, so its size can't be faked; a Spotify track is
+ * looked up on Spotify (with the user's connected account), so it exists and gets its album art.
+ */
 const resolveSource = async (userId: string, source: CreateSongPayload['source']): Promise<SongSource> => {
+  if (source.provider === 'spotify') {
+    const track = await getSpotifyTrack(userId, source.trackId);
+
+    return { provider: 'spotify', trackId: track.id, imageUrl: track.imageUrl };
+  }
+
   if (source.provider !== 'upload') return source;
 
   await assertCanUpload(userId, source.pathname);

@@ -2,7 +2,7 @@ import 'server-only';
 import { and, eq } from 'drizzle-orm';
 
 import { db } from '@/db';
-import { integrations } from '@/db/schema';
+import { integrations, type JellyfinConfig } from '@/db/schema';
 import { HttpError } from '@/lib/api/server';
 import { decryptSecret } from '@/lib/crypto/secrets';
 
@@ -24,7 +24,10 @@ export const requireJellyfinCredentials = async (userId: string) => {
 
   if (!integration) throw new HttpError(404, 'No Jellyfin server is connected to this account.');
 
-  return { serverUrl: integration.config.serverUrl, apiKey: decryptSecret(integration.secretEncrypted) };
+  return {
+    serverUrl: (integration.config as JellyfinConfig).serverUrl,
+    apiKey: decryptSecret(integration.secretEncrypted),
+  };
 };
 
 /** Calls Jellyfin with the key in a header (not in the URL, so it stays out of logs). */

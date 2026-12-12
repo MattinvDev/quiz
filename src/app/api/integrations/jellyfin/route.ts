@@ -2,7 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 
 import { db } from '@/db';
-import { integrations } from '@/db/schema';
+import { integrations, type JellyfinConfig } from '@/db/schema';
 import { HttpError, handle, readBody } from '@/lib/api/server';
 import { getSession } from '@/lib/auth/session';
 import { encryptSecret } from '@/lib/crypto/secrets';
@@ -25,7 +25,11 @@ export const GET = handle(async () => {
   return Response.json(
     jellyfinStatusSchema.parse(
       integration
-        ? { connected: true, serverUrl: integration.config.serverUrl, keyHint: integration.secretHint }
+        ? {
+            connected: true,
+            serverUrl: (integration.config as JellyfinConfig).serverUrl,
+            keyHint: integration.secretHint,
+          }
         : { connected: false },
     ),
   );

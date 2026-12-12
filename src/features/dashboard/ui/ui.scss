@@ -82,7 +82,8 @@
     margin: 0;
   }
 
-  a {
+  // Links follow the text; link-buttons keep their own colours.
+  a:not(.admin-button) {
     color: inherit;
   }
 

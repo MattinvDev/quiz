@@ -371,7 +371,7 @@
     }
   },
   "settings": {
-    "title": "Video sources",
+    "title": "Video and music sources",
     "jellyfin-intro": "Connect your own Jellyfin server to play its videos in video questions. Your API key is stored encrypted and only used by our server to stream clips to your big screen; it never reaches a browser.",
     "jellyfin-connected": "Connected to {server} (key ending in {hint}).",
     "server-url": "Server URL",
@@ -380,7 +380,21 @@
     "connect": "Connect",
     "replace": "Replace",
     "disconnect": "Disconnect",
-    "youtube-intro": "YouTube needs no setup: use public or unlisted videos, optionally with a start and end time per clip."
+    "youtube-intro": "YouTube needs no setup: use public or unlisted videos, optionally with a start and end time per clip.",
+    "spotify": {
+      "intro": "Connect your Spotify account to play Spotify songs on the big screen. The big screen then becomes a Spotify player with your account, so it needs Spotify Premium.",
+      "unavailable": "Spotify is not set up on this server yet.",
+      "connected-as": "Connected as {name}.",
+      "not-premium": "This account has no Spotify Premium, so the big screen cannot play its songs.",
+      "connect": "Connect Spotify",
+      "reconnect": "Connect again",
+      "disconnect": "Disconnect",
+      "security": "Only a Spotify sign-in token is stored, encrypted. The big screen gets a short-lived token for your own account.",
+      "outcome-denied": "Spotify was not connected: the access was not allowed.",
+      "outcome-expired": "The Spotify sign-in took too long. Try connecting again.",
+      "outcome-error": "Spotify could not be connected. Try again.",
+      "outcome-unavailable": "Spotify is not set up on this server yet."
+    }
   },
   "admin": {
     "common": {
@@ -394,7 +408,7 @@
       "games": "Games",
       "settings": "Settings",
       "account": "Account",
-      "video-sources": "Video sources",
+      "video-sources": "Video & music",
       "open-menu": "Open menu",
       "close-menu": "Close menu",
       "sign-out": "Sign out",
@@ -639,7 +653,7 @@
       "points-robinHood": "Points"
     },
     "video-sources": {
-      "description": "Where the clips of your video questions come from. You choose the source per clip in the question editor.",
+      "description": "Where the clips of your video questions and the songs on the big screen come from. You choose the source per clip in the question editor and per song in your music library.",
       "connected": "Connected",
       "not-connected": "Not connected",
       "security": "Your key is encrypted and only used on our server; browsers never see it.",
@@ -694,7 +708,7 @@
       "save": "Save",
       "jellyfin-not-connected": "Jellyfin is not connected",
       "jellyfin-not-connected-body": "Connect your server to add songs from it.",
-      "to-settings": "Go to video sources",
+      "to-settings": "Go to video and music sources",
       "jellyfin-search": "Search songs on Jellyfin",
       "jellyfin-none": "No songs found.",
       "added": "Added",
@@ -703,7 +717,14 @@
       "link-hint": "A public MP3, M4A or OGG file. It plays straight from that address.",
       "link-invalid": "Not a valid link.",
       "add-title": "Add a song",
-      "source": "Source"
+      "source": "Source",
+      "provider-spotify": "Spotify",
+      "open-spotify": "Open in Spotify",
+      "spotify-not-connected": "Spotify is not connected",
+      "spotify-not-connected-body": "Connect your Spotify Premium account to add its songs.",
+      "spotify-search": "Search Spotify or paste a song link",
+      "spotify-none": "No songs found.",
+      "spotify-hint": "Type a song or artist, or paste a link from Share → Copy song link."
     },
     "quiz-music": {
       "intro": "Choose which songs from your library each screen may play. Each game shuffles them in its own order: questions get a different song each, until all have played.",

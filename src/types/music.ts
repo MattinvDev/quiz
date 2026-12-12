@@ -24,6 +24,8 @@ export const MAX_SONG_BYTES = 20 * 1024 * 1024;
 export const MAX_LIBRARY_BYTES = 250 * 1024 * 1024;
 export const MAX_SONGS = 300;
 
+const SPOTIFY_ID = /^[0-9A-Za-z]{22}$/;
+
 const JELLYFIN_ID = /^[0-9a-f]{32}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const songTextSchema = {
@@ -33,7 +35,7 @@ const songTextSchema = {
   durationSeconds: z.number().int().min(0).max(86_400).nullable().optional(),
 };
 
-/** A new song: a file the browser just uploaded to Blob, a link, or a Jellyfin audio item. */
+/** A new song: a file the browser just uploaded to Blob, a link, a Jellyfin audio item or a Spotify track. */
 export const createSongPayloadSchema = z.object({
   ...songTextSchema,
   source: z.discriminatedUnion('provider', [
@@ -44,6 +46,7 @@ export const createSongPayloadSchema = z.object({
     }),
     z.object({ provider: z.literal('url'), url: z.url({ protocol: /^https?$/ }).max(2000) }),
     z.object({ provider: z.literal('jellyfin'), itemId: z.string().regex(JELLYFIN_ID, 'Not a Jellyfin item id.') }),
+    z.object({ provider: z.literal('spotify'), trackId: z.string().regex(SPOTIFY_ID, 'Not a Spotify track id.') }),
   ]),
 });
 
@@ -51,17 +54,23 @@ export type CreateSongPayload = z.infer<typeof createSongPayloadSchema>;
 
 export const updateSongPayloadSchema = z.object(songTextSchema).partial();
 
-export const songProviderSchema = z.enum(['upload', 'url', 'jellyfin']);
+export const songProviderSchema = z.enum(['upload', 'url', 'jellyfin', 'spotify']);
 
 export const songSchema = z.object({
   id: z.uuid(),
   title: z.string(),
   artist: z.string().nullable(),
   provider: songProviderSchema,
-  /** Where the dashboard can preview it: our media route for uploads and Jellyfin, the link itself otherwise. */
+  /**
+   * Where the dashboard can preview it: our media route for uploads and Jellyfin, the link itself for links. Spotify
+   * songs can't play outside Spotify's player: this is the track's page on open.spotify.com.
+   */
   playUrl: z.string(),
   /** Jellyfin item, for its album art. */
   jellyfinItemId: z.string().nullable(),
+  /** Spotify track, and its album art. */
+  spotifyTrackId: z.string().nullable(),
+  coverUrl: z.string().nullable(),
   sizeBytes: z.number().nullable(),
   startSeconds: z.number().int(),
   durationSeconds: z.number().int().nullable(),
@@ -93,8 +102,14 @@ export const updateQuizMusicPayloadSchema = z.object({
   songIds: z.array(z.uuid()).max(MAX_SONGS),
 });
 
-/** One song as the big screen plays it. */
-export const screenSongSchema = z.object({ url: z.string(), startSeconds: z.number().int() });
+/**
+ * One song as the big screen plays it: an audio file (`url`) for the browser's own audio, or a Spotify track for the
+ * Spotify player that the big screen opens with the owner's account.
+ */
+export const screenSongSchema = z.discriminatedUnion('provider', [
+  z.object({ provider: z.literal('audio'), url: z.string(), startSeconds: z.number().int() }),
+  z.object({ provider: z.literal('spotify'), trackId: z.string(), startSeconds: z.number().int() }),
+]);
 
 export type ScreenSong = z.infer<typeof screenSongSchema>;
 

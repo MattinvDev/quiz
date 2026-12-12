@@ -373,7 +373,7 @@
     }
   },
   "settings": {
-    "title": "Videobronnen",
+    "title": "Video- en muziekbronnen",
     "jellyfin-intro": "Koppel je eigen Jellyfin-server om de video's daarvan in videovragen af te spelen. Je API-sleutel wordt versleuteld opgeslagen en alleen door onze server gebruikt om clips naar je grote scherm te streamen; hij komt nooit in een browser.",
     "jellyfin-connected": "Gekoppeld aan {server} (sleutel eindigt op {hint}).",
     "server-url": "Server-URL",
@@ -382,7 +382,21 @@
     "connect": "Koppelen",
     "replace": "Vervangen",
     "disconnect": "Ontkoppelen",
-    "youtube-intro": "YouTube werkt zonder instellingen: gebruik openbare of verborgen video's, eventueel met een begin- en eindtijd per clip."
+    "youtube-intro": "YouTube werkt zonder instellingen: gebruik openbare of verborgen video's, eventueel met een begin- en eindtijd per clip.",
+    "spotify": {
+      "intro": "Koppel je Spotify-account om Spotify-nummers op het grote scherm af te spelen. Het grote scherm wordt dan een Spotify-speler met jouw account, dus je hebt Spotify Premium nodig.",
+      "unavailable": "Spotify is nog niet ingesteld op deze server.",
+      "connected-as": "Gekoppeld als {name}.",
+      "not-premium": "Dit account heeft geen Spotify Premium, dus het grote scherm kan de nummers niet afspelen.",
+      "connect": "Spotify koppelen",
+      "reconnect": "Opnieuw koppelen",
+      "disconnect": "Ontkoppelen",
+      "security": "Alleen een Spotify-inlogtoken wordt opgeslagen, versleuteld. Het grote scherm krijgt een kortlevend token voor je eigen account.",
+      "outcome-denied": "Spotify is niet gekoppeld: de toegang is niet toegestaan.",
+      "outcome-expired": "Het inloggen bij Spotify duurde te lang. Probeer opnieuw te koppelen.",
+      "outcome-error": "Spotify kon niet worden gekoppeld. Probeer het opnieuw.",
+      "outcome-unavailable": "Spotify is nog niet ingesteld op deze server."
+    }
   },
   "admin": {
     "common": {
@@ -396,7 +410,7 @@
       "games": "Spellen",
       "settings": "Instellingen",
       "account": "Account",
-      "video-sources": "Videobronnen",
+      "video-sources": "Video & muziek",
       "open-menu": "Menu openen",
       "close-menu": "Menu sluiten",
       "sign-out": "Uitloggen",
@@ -641,7 +655,7 @@
       "points-robinHood": "Punten"
     },
     "video-sources": {
-      "description": "Waar de clips van je videovragen vandaan komen. Je kiest de bron per clip in de vragen-editor.",
+      "description": "Waar de clips van je videovragen en de nummers op het grote scherm vandaan komen. Je kiest de bron per clip in de vraageditor en per nummer in je muziekbibliotheek.",
       "connected": "Gekoppeld",
       "not-connected": "Niet gekoppeld",
       "security": "Je sleutel wordt versleuteld en alleen op onze server gebruikt; browsers zien hem nooit.",
@@ -696,7 +710,7 @@
       "save": "Opslaan",
       "jellyfin-not-connected": "Jellyfin is niet gekoppeld",
       "jellyfin-not-connected-body": "Koppel je server om er nummers uit toe te voegen.",
-      "to-settings": "Naar videobronnen",
+      "to-settings": "Naar video- en muziekbronnen",
       "jellyfin-search": "Zoek nummers op Jellyfin",
       "jellyfin-none": "Geen nummers gevonden.",
       "added": "Toegevoegd",
@@ -705,7 +719,14 @@
       "link-hint": "Een openbaar MP3-, M4A- of OGG-bestand. Het speelt direct vanaf dat adres.",
       "link-invalid": "Geen geldige link.",
       "add-title": "Nummer toevoegen",
-      "source": "Bron"
+      "source": "Bron",
+      "provider-spotify": "Spotify",
+      "open-spotify": "Openen in Spotify",
+      "spotify-not-connected": "Spotify is niet gekoppeld",
+      "spotify-not-connected-body": "Koppel je Spotify Premium-account om nummers toe te voegen.",
+      "spotify-search": "Zoek in Spotify of plak een link naar een nummer",
+      "spotify-none": "Geen nummers gevonden.",
+      "spotify-hint": "Typ een nummer of artiest, of plak een link via Delen → Link naar nummer kopiëren."
     },
     "quiz-music": {
       "intro": "Kies welke nummers uit je bibliotheek elk scherm mag spelen. Elk spel schudt ze in een eigen volgorde: elke vraag krijgt een ander nummer, tot ze allemaal geweest zijn.",

@@ -49,6 +49,9 @@ export const GET = handle(async (request: NextRequest, ctx: RouteContext<'/api/m
     return mediaResponse(blob.stream, blob.headers, blob.blob.contentType);
   }
 
+  // Spotify plays in Spotify's own player on the big screen; there is no file to stream.
+  if (source.provider === 'spotify') throw new HttpError(404, 'Spotify songs play through Spotify.');
+
   if (!JELLYFIN_ITEM_ID.test(source.itemId)) throw new HttpError(404, 'Not found.');
 
   const { serverUrl, apiKey } = await requireJellyfinCredentials(userId);

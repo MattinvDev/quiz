@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { createSongAudio } from '@/features/quiz/components/shared/quiz-screen-music/song-audio';
+import {
+  createScreenSongPlayer,
+  type ScreenSongPlayer,
+} from '@/features/quiz/components/shared/quiz-screen-music/song-audio';
 import type { ScreenSong } from '@/types/music';
 
 type UseQuizCountdownSoundParams = {
@@ -34,15 +37,12 @@ const useCountdownSound = ({
   songFadeOutThresholdSeconds,
   withLastFiveSecondsCue,
 }: UseQuizCountdownSoundParams) => {
-  const songRef = useRef<HTMLAudioElement | null>(null);
+  const songRef = useRef<ScreenSongPlayer | null>(null);
   const songFadeIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const shouldFadeOutSongRef = useRef(false);
   const cueAudioContextRef = useRef<AudioContext | null>(null);
   const lastCueSecondRef = useRef<number | null>(null);
   const initialSecondsRef = useRef<number>(0);
-
-  const songUrl = screenSong?.url;
-  const songStartSeconds = screenSong?.startSeconds ?? 0;
 
   const clearSongFadeInterval = useCallback(() => {
     if (!songFadeIntervalRef.current) return;
@@ -87,8 +87,7 @@ const useCountdownSound = ({
 
     if (!song) return;
 
-    song.pause();
-    song.currentTime = 0;
+    song.stop();
     songRef.current = null;
     shouldFadeOutSongRef.current = false;
   }, [clearSongFadeInterval]);
@@ -108,24 +107,18 @@ const useCountdownSound = ({
 
   const startSong = useCallback(
     (maxDurationSeconds: number) => {
-      if (songRef.current || !songUrl) return;
+      if (songRef.current || !screenSong) return;
 
-      const song = createSongAudio(songUrl, songStartSeconds);
+      const song = createScreenSongPlayer(screenSong);
 
       songRef.current = song;
       shouldFadeOutSongRef.current = false;
-
-      const play = () => {
-        void song.play().catch(() => undefined);
-      };
-
-      song.addEventListener('canplay', play, { once: true });
-      play();
+      song.play();
 
       const fadeInSeconds = songFadeInSeconds ?? Math.min(1.25, Math.max(0.2, maxDurationSeconds * 0.12));
       fadeSongTo(clamp(songVolume, 0, 1), fadeInSeconds);
     },
-    [fadeSongTo, songFadeInSeconds, songStartSeconds, songUrl, songVolume],
+    [fadeSongTo, screenSong, songFadeInSeconds, songVolume],
   );
 
   const getCueAudioContext = useCallback(() => {

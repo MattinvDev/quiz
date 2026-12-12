@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, Film, Link2, Music, Plus, Search } from 'lucide-react';
+import { Check, Disc3, Film, Link2, Music, Plus, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { ReactNode, useEffect, useRef, useState } from 'react';
@@ -9,7 +9,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { apiRequest } from '@/lib/api/client';
 import { useBem } from '@/shared/hooks/useBem';
 import { jellyfinItemsSchema, JellyfinItem } from '@/types/editor';
-import { jellyfinStatusSchema } from '@/types/integrations';
+import { jellyfinStatusSchema, spotifyStatusSchema, spotifyTracksSchema, SpotifyTrack } from '@/types/integrations';
 import { Song, SongLibrary, createSongPayloadSchema } from '@/types/music';
 
 import { formatTime, parseTime } from '../editor/clip-picker';
@@ -149,24 +149,23 @@ const useDebounced = (value: string) => {
   return debounced;
 };
 
-export const JellyfinCover = ({ itemId, className }: { itemId: string; className?: string }) => {
+/** Album art, or a note icon when there is none or it fails to load. */
+export const CoverImage = ({ src, className }: { src: string | null; className?: string }) => {
   const [failed, setFailed] = useState(false);
 
-  return failed ? (
+  return failed || !src ? (
     <span className={className}>
       <Music aria-hidden="true" />
     </span>
   ) : (
-    // oxlint-disable-next-line nextjs/no-img-element -- streamed through our own authenticated proxy, not optimisable
-    <img
-      src={`/api/integrations/jellyfin/items/${itemId}/image`}
-      alt=""
-      loading="lazy"
-      className={className}
-      onError={() => setFailed(true)}
-    />
+    // oxlint-disable-next-line nextjs/no-img-element -- our authenticated proxy or Spotify's CDN, not optimisable
+    <img src={src} alt="" loading="lazy" className={className} onError={() => setFailed(true)} />
   );
 };
+
+export const JellyfinCover = ({ itemId, className }: { itemId: string; className?: string }) => (
+  <CoverImage src={`/api/integrations/jellyfin/items/${itemId}/image`} className={className} />
+);
 
 const JellyfinSongs = ({ library }: { library: SongLibrary | undefined }) => {
   const { bemClassName } = useBem('add-song');
@@ -257,6 +256,83 @@ const JellyfinSongs = ({ library }: { library: SongLibrary | undefined }) => {
   );
 };
 
+/** Spotify search (or a pasted track link), as the Jellyfin list: add several in a row. */
+const SpotifySongs = ({ library, connected }: { library: SongLibrary | undefined; connected: boolean }) => {
+  const { bemClassName } = useBem('add-song');
+  const t = useTranslations('admin.music');
+  const upsert = useUpsertSongInCache();
+  const [search, setSearch] = useState('');
+  const term = useDebounced(search.trim());
+  const results = useQuery({
+    queryKey: ['spotify-search', term],
+    queryFn: () => apiRequest('/api/integrations/spotify/tracks', spotifyTracksSchema, { query: { search: term } }),
+    enabled: connected && term.length > 0,
+    staleTime: 60_000,
+  });
+  const add = useMutation({
+    mutationFn: (track: SpotifyTrack) =>
+      createSong({
+        title: track.title.slice(0, 200),
+        artist: track.artist?.slice(0, 200) ?? null,
+        durationSeconds: track.durationSeconds,
+        source: { provider: 'spotify', trackId: track.id },
+      }),
+    onSuccess: upsert,
+  });
+  const added = new Set(library?.songs.map(({ spotifyTrackId }) => spotifyTrackId).filter(Boolean));
+
+  if (!connected) {
+    return (
+      <Notice tone="info" title={t('spotify-not-connected')}>
+        {t('spotify-not-connected-body')} <Link href="/dashboard/settings">{t('to-settings')}</Link>
+      </Notice>
+    );
+  }
+
+  return (
+    <div className="admin-stack">
+      <div className={bemClassName('search')}>
+        <Search aria-hidden="true" />
+        <input
+          className="admin-control"
+          type="search"
+          placeholder={t('spotify-search')}
+          aria-label={t('spotify-search')}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+      </div>
+      {results.isError && <ErrorNotice error={results.error} />}
+      {add.isError && <ErrorNotice error={add.error} />}
+      <ul className={bemClassName('results')}>
+        {results.data?.tracks.map((track) => {
+          const isAdded = added.has(track.id);
+
+          return (
+            <li key={track.id} className={bemClassName('result')}>
+              <CoverImage src={track.imageUrl} className={bemClassName('cover')} />
+              <span className={bemClassName('result-text')}>
+                <strong>{track.title}</strong>
+                <span>{[track.artist, formatTime(track.durationSeconds)].filter(Boolean).join(' · ')}</span>
+              </span>
+              <AdminButton
+                size="sm"
+                variant={isAdded ? 'ghost' : 'secondary'}
+                icon={isAdded ? Check : Plus}
+                disabled={isAdded || (add.isPending && add.variables?.id === track.id)}
+                onClick={() => add.mutate(track)}>
+                {isAdded ? t('added') : t('add')}
+              </AdminButton>
+            </li>
+          );
+        })}
+      </ul>
+      {term && results.data?.tracks.length === 0 && <p className={bemClassName('muted')}>{t('spotify-none')}</p>}
+      {!term && <p className={bemClassName('muted')}>{t('spotify-hint')}</p>}
+    </div>
+  );
+};
+
 const LinkSong = ({ onAdded }: { onAdded: () => void }) => {
   const t = useTranslations('admin.music');
   const upsert = useUpsertSongInCache();
@@ -318,7 +394,7 @@ const LinkSong = ({ onAdded }: { onAdded: () => void }) => {
   );
 };
 
-/** Adds songs from Jellyfin (several in a row) or one from a link. Uploads have their own button. */
+/** Adds songs from Jellyfin or Spotify (several in a row) or one from a link. Uploads have their own button. */
 export const AddSongDialog = ({
   open,
   onClose,
@@ -330,7 +406,13 @@ export const AddSongDialog = ({
 }) => {
   const t = useTranslations('admin.music');
   const tCommon = useTranslations('admin.common');
-  const [provider, setProvider] = useState<'jellyfin' | 'url'>('jellyfin');
+  const [provider, setProvider] = useState<'jellyfin' | 'spotify' | 'url'>('jellyfin');
+  // Spotify only shows when the server has a Spotify app set up.
+  const spotify = useQuery({
+    queryKey: ['spotify'],
+    queryFn: () => apiRequest('/api/integrations/spotify', spotifyStatusSchema),
+    enabled: open,
+  });
 
   return (
     <Dialog open={open} onClose={onClose} wide>
@@ -342,10 +424,13 @@ export const AddSongDialog = ({
           onChange={setProvider}
           options={[
             { value: 'jellyfin', label: 'Jellyfin', icon: Film },
+            ...(spotify.data?.enabled ? [{ value: 'spotify' as const, label: 'Spotify', icon: Disc3 }] : []),
             { value: 'url', label: t('provider-url'), icon: Link2 },
           ]}
         />
-        {provider === 'jellyfin' ? <JellyfinSongs library={library} /> : <LinkSong onAdded={onClose} />}
+        {provider === 'jellyfin' && <JellyfinSongs library={library} />}
+        {provider === 'spotify' && <SpotifySongs library={library} connected={!!spotify.data?.connected} />}
+        {provider === 'url' && <LinkSong onAdded={onClose} />}
         <div className="admin-dialog__actions">
           <AdminButton onClick={onClose}>{tCommon('close')}</AdminButton>
         </div>

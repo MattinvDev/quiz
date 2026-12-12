@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CircleAlert, CloudUpload, Film, Link2, Music, Pencil, Plus, Trash2, Upload } from 'lucide-react';
+import { CircleAlert, CloudUpload, Disc3, Film, Link2, Music, Pencil, Plus, Trash2, Upload } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { DragEvent, useRef, useState } from 'react';
 
@@ -18,7 +18,7 @@ import { ErrorNotice, Notice } from '../ui/notice';
 import PageHeader from '../ui/page-header';
 import Pill from '../ui/pill';
 import { deleteSong, getSongLibrary, SongFileError, songsQueryKey, uploadSong } from './music-api';
-import { AddSongDialog, EditSongDialog, JellyfinCover, useUpsertSongInCache } from './song-dialogs';
+import { AddSongDialog, CoverImage, EditSongDialog, JellyfinCover, useUpsertSongInCache } from './song-dialogs';
 import { PreviewButton, useSongPreview } from './song-preview';
 
 import './music-library.scss';
@@ -27,7 +27,7 @@ type UploadItem = { key: string; name: string; progress: number; error?: string 
 
 const megabytes = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} MB`;
 
-const PROVIDER_ICONS = { upload: Upload, url: Link2, jellyfin: Film };
+const PROVIDER_ICONS = { upload: Upload, url: Link2, jellyfin: Film, spotify: Disc3 };
 
 /** Uploads files one after another (each shows its own progress) and adds them to the library. */
 const useSongUploads = (userId: string) => {
@@ -244,12 +244,18 @@ const MusicLibrary = ({ userId }: { userId: string }) => {
                     return (
                       <tr key={song.id}>
                         <td className={bemClassName('play-cell')}>
-                          <PreviewButton playing={preview.playingId === song.id} onClick={() => preview.toggle(song)} />
+                          <PreviewButton
+                            playing={preview.playingId === song.id}
+                            external={song.provider === 'spotify'}
+                            onClick={() => preview.toggle(song)}
+                          />
                         </td>
                         <td>
                           <span className={bemClassName('song')}>
                             {song.jellyfinItemId ? (
                               <JellyfinCover itemId={song.jellyfinItemId} className={bemClassName('cover')} />
+                            ) : song.coverUrl ? (
+                              <CoverImage src={song.coverUrl} className={bemClassName('cover')} />
                             ) : (
                               <span className={bemClassName('cover')}>
                                 <Music aria-hidden="true" />

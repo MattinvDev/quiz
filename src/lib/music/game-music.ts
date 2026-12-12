@@ -40,8 +40,14 @@ const seededShuffle = (items: SongRow[], seed: string) => {
   return shuffled;
 };
 
-const toScreenSong = (song: SongRow | undefined): ScreenSong | null =>
-  song ? { url: songPlayUrl(song), startSeconds: song.startSeconds } : null;
+const toScreenSong = (song: SongRow | undefined): ScreenSong | null => {
+  if (!song) return null;
+  if (song.source.provider === 'spotify') {
+    return { provider: 'spotify', trackId: song.source.trackId, startSeconds: song.startSeconds };
+  }
+
+  return { provider: 'audio', url: songPlayUrl(song), startSeconds: song.startSeconds };
+};
 
 /**
  * The songs a game plays. Each screen's songs are shuffled with the game id as seed: question N gets song N of that

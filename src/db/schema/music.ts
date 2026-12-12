@@ -19,12 +19,14 @@ import { quizzes } from './quiz';
 /**
  * Where a song comes from. `upload` is a private Vercel Blob (streamed through `/api/media/songs/<id>`, so only the
  * owner can play it), `jellyfin` an audio item on the owner's server (same route, key added server-side), `url` any
- * public MP3/OGG/M4A link that the big screen loads directly.
+ * public MP3/OGG/M4A link that the big screen loads directly, `spotify` a track the big screen plays through the
+ * Spotify player with the owner's (Premium) account.
  */
 export type SongSource =
   | { provider: 'upload'; url: string; pathname: string; sizeBytes: number }
   | { provider: 'url'; url: string }
-  | { provider: 'jellyfin'; itemId: string };
+  | { provider: 'jellyfin'; itemId: string }
+  | { provider: 'spotify'; trackId: string; imageUrl: string | null };
 
 /** A song in a user's music library. Quizzes pick songs from it per screen (`quiz_songs`). */
 export const songs = pgTable(

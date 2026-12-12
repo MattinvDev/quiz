@@ -14,16 +14,18 @@ import { InputField } from '../ui/field';
 import { ErrorNotice, Notice } from '../ui/notice';
 import PageHeader from '../ui/page-header';
 import Pill from '../ui/pill';
+import SpotifyConnection, { type SpotifyOutcome } from './spotify-connection';
 
 import './video-sources.scss';
 
 const ENDPOINT = '/api/integrations/jellyfin';
 
 /**
- * Connects the account to a Jellyfin server, so video questions can play clips from it. The key is checked against
+ * The account's video and music sources: Jellyfin (clips and songs), YouTube and links, and Spotify (songs on the big
+ * screen, see `SpotifyConnection`). Connects the account to a Jellyfin server, so video questions can play clips from it. The key is checked against
  * Jellyfin, stored encrypted and never shown again (only its last 4 characters).
  */
-const VideoSources = () => {
+const VideoSources = ({ spotifyOutcome }: { spotifyOutcome?: SpotifyOutcome }) => {
   const t = useTranslations('settings');
   const tAdmin = useTranslations('admin.video-sources');
   const queryClient = useQueryClient();
@@ -136,6 +138,7 @@ const VideoSources = () => {
             <p className="video-sources__muted">{tAdmin('url-body')}</p>
           </Card>
         </div>
+        <SpotifyConnection outcome={spotifyOutcome} />
       </div>
     </>
   );

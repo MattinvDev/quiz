@@ -371,7 +371,7 @@
     }
   },
   "settings": {
-    "title": "视频来源",
+    "title": "视频和音乐来源",
     "jellyfin-intro": "连接你自己的 Jellyfin 服务器，在视频题中播放其中的视频。你的 API 密钥会加密保存，仅由我们的服务器用于向大屏幕串流片段，绝不会发送到浏览器。",
     "jellyfin-connected": "已连接到 {server}（密钥结尾为 {hint}）。",
     "server-url": "服务器地址",
@@ -380,7 +380,21 @@
     "connect": "连接",
     "replace": "替换",
     "disconnect": "断开连接",
-    "youtube-intro": "YouTube 无需设置：使用公开或不公开列出的视频，每个片段可设置开始和结束时间。"
+    "youtube-intro": "YouTube 无需设置：使用公开或不公开列出的视频，每个片段可设置开始和结束时间。",
+    "spotify": {
+      "intro": "连接你的 Spotify 账户，即可在大屏幕上播放 Spotify 歌曲。大屏幕会以你的账户成为 Spotify 播放器，因此需要 Spotify Premium。",
+      "unavailable": "此服务器尚未设置 Spotify。",
+      "connected-as": "已连接为 {name}。",
+      "not-premium": "此账户没有 Spotify Premium，大屏幕无法播放其歌曲。",
+      "connect": "连接 Spotify",
+      "reconnect": "重新连接",
+      "disconnect": "断开连接",
+      "security": "只会加密保存 Spotify 登录令牌。大屏幕只会获得你自己账户的短期令牌。",
+      "outcome-denied": "未连接 Spotify：访问未被允许。",
+      "outcome-expired": "Spotify 登录时间过长，请重新连接。",
+      "outcome-error": "无法连接 Spotify，请重试。",
+      "outcome-unavailable": "此服务器尚未设置 Spotify。"
+    }
   },
   "admin": {
     "common": {
@@ -394,7 +408,7 @@
       "games": "游戏",
       "settings": "设置",
       "account": "账户",
-      "video-sources": "视频来源",
+      "video-sources": "视频和音乐",
       "open-menu": "打开菜单",
       "close-menu": "关闭菜单",
       "sign-out": "退出登录",
@@ -639,7 +653,7 @@
       "points-robinHood": "分数"
     },
     "video-sources": {
-      "description": "视频题片段的来源。你可以在题目编辑器中为每个片段选择来源。",
+      "description": "视频题中的片段和大屏幕上的歌曲来自哪里。你可以在题目编辑器中为每个片段、在音乐库中为每首歌选择来源。",
       "connected": "已连接",
       "not-connected": "未连接",
       "security": "你的密钥经过加密，只在我们的服务器上使用，浏览器永远看不到。",
@@ -694,7 +708,7 @@
       "save": "保存",
       "jellyfin-not-connected": "未连接 Jellyfin",
       "jellyfin-not-connected-body": "连接你的服务器以从中添加歌曲。",
-      "to-settings": "前往视频来源",
+      "to-settings": "前往视频和音乐来源",
       "jellyfin-search": "在 Jellyfin 上搜索歌曲",
       "jellyfin-none": "未找到歌曲。",
       "added": "已添加",
@@ -703,7 +717,14 @@
       "link-hint": "公开的 MP3、M4A 或 OGG 文件，将直接从该地址播放。",
       "link-invalid": "链接无效。",
       "add-title": "添加歌曲",
-      "source": "来源"
+      "source": "来源",
+      "provider-spotify": "Spotify",
+      "open-spotify": "在 Spotify 中打开",
+      "spotify-not-connected": "未连接 Spotify",
+      "spotify-not-connected-body": "连接你的 Spotify Premium 账户以添加歌曲。",
+      "spotify-search": "搜索 Spotify 或粘贴歌曲链接",
+      "spotify-none": "未找到歌曲。",
+      "spotify-hint": "输入歌曲或歌手，或粘贴通过“分享 → 复制歌曲链接”得到的链接。"
     },
     "quiz-music": {
       "intro": "选择每个画面可以播放曲库中的哪些歌曲。每局游戏会以各自的顺序打乱：每道题播放不同的歌曲，直到全部播放过。",

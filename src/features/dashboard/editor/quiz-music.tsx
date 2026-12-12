@@ -175,7 +175,11 @@ const QuizMusicTab = ({ quizId }: { quizId: string }) => {
                   <ul className={bemClassName('songs')}>
                     {selected.map((song) => (
                       <li key={song.id} className={bemClassName('song')}>
-                        <PreviewButton playing={preview.playingId === song.id} onClick={() => preview.toggle(song)} />
+                        <PreviewButton
+                          playing={preview.playingId === song.id}
+                          external={song.provider === 'spotify'}
+                          onClick={() => preview.toggle(song)}
+                        />
                         <span className={bemClassName('song-label')}>{songLabel(song)}</span>
                         <AdminButton
                           size="sm"

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 import type { ScreenSong } from '@/types/music';
 
-import { createSongAudio } from './song-audio';
+import { createScreenSongPlayer, type ScreenSongPlayer } from './song-audio';
 
 type QuizScreenMusicProps = {
   /** The song this screen plays (from the game's music); nothing plays without one. */
@@ -22,7 +22,7 @@ const QuizScreenMusic = ({
   songFadeInSeconds = 0.8,
   songFadeOutSeconds = 0.4,
 }: QuizScreenMusicProps) => {
-  const songRef = useRef<HTMLAudioElement | null>(null);
+  const songRef = useRef<ScreenSongPlayer | null>(null);
   const songFadeIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const clearSongFadeInterval = useCallback(() => {
@@ -39,8 +39,7 @@ const QuizScreenMusic = ({
 
     if (!song) return;
 
-    song.pause();
-    song.currentTime = 0;
+    song.stop();
     songRef.current = null;
   }, [clearSongFadeInterval]);
 
@@ -73,26 +72,17 @@ const QuizScreenMusic = ({
     [clearSongFadeInterval],
   );
 
-  const songUrl = screenSong?.url;
-  const songStartSeconds = screenSong?.startSeconds ?? 0;
-
   useEffect(() => {
-    if (!songUrl) {
+    if (!screenSong) {
       disposeSong();
       return;
     }
 
     disposeSong();
 
-    const song = createSongAudio(songUrl, songStartSeconds);
+    const song = createScreenSongPlayer(screenSong);
     songRef.current = song;
-
-    const play = () => {
-      void song.play().catch(() => undefined);
-    };
-
-    song.addEventListener('canplay', play, { once: true });
-    play();
+    song.play();
 
     fadeSongTo(clamp(songVolume, 0, 1), songFadeInSeconds);
 
@@ -101,7 +91,7 @@ const QuizScreenMusic = ({
         disposeSong();
       });
     };
-  }, [disposeSong, fadeSongTo, songFadeInSeconds, songFadeOutSeconds, songStartSeconds, songUrl, songVolume]);
+  }, [disposeSong, fadeSongTo, screenSong, songFadeInSeconds, songFadeOutSeconds, songVolume]);
 
   return null;
 };

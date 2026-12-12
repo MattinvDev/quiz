@@ -1,6 +1,6 @@
 'use client';
 
-import { Pause, Play } from 'lucide-react';
+import { ExternalLink, Pause, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -8,7 +8,10 @@ import type { Song } from '@/types/music';
 
 import AdminButton from '../ui/admin-button';
 
-/** One shared audio element for the dashboard: playing a song stops the one before it. */
+/**
+ * One shared audio element for the dashboard: playing a song stops the one before it. Spotify songs only play in
+ * Spotify's own player, so they open on open.spotify.com instead.
+ */
 export const useSongPreview = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -20,7 +23,12 @@ export const useSongPreview = () => {
   }, []);
 
   const toggle = useCallback(
-    (song: Pick<Song, 'id' | 'playUrl' | 'startSeconds'>) => {
+    (song: Pick<Song, 'id' | 'playUrl' | 'startSeconds' | 'provider'>) => {
+      if (song.provider === 'spotify') {
+        window.open(song.playUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
       const wasPlaying = playingId === song.id;
 
       stop();
@@ -50,16 +58,25 @@ export const useSongPreview = () => {
   return { playingId, toggle, stop };
 };
 
-export const PreviewButton = ({ playing, onClick }: { playing: boolean; onClick: () => void }) => {
+/** Play/pause, or for a Spotify song (`external`) a button that opens it in Spotify. */
+export const PreviewButton = ({
+  playing,
+  external = false,
+  onClick,
+}: {
+  playing: boolean;
+  external?: boolean;
+  onClick: () => void;
+}) => {
   const t = useTranslations('admin.music');
 
   return (
     <AdminButton
       size="sm"
       variant={playing ? 'primary' : 'ghost'}
-      icon={playing ? Pause : Play}
+      icon={external ? ExternalLink : playing ? Pause : Play}
       iconOnly
-      label={playing ? t('pause') : t('play')}
+      label={external ? t('open-spotify') : playing ? t('pause') : t('play')}
       onClick={onClick}
     />
   );
