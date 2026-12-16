@@ -1,8 +1,8 @@
 import { loadEnvConfig } from '@next/env';
 import { defineConfig } from 'drizzle-kit';
 
-// Same .env files as Next.js (.env.local in development).
-loadEnvConfig(process.cwd());
+// Same .env files as `next dev` (.env.local); never .env.production.local, so a stray production file can't be picked up.
+loadEnvConfig(process.cwd(), true);
 
 export default defineConfig({
   dialect: 'postgresql',
